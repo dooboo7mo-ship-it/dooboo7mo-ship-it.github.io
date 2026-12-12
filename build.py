@@ -46,6 +46,9 @@ SITE = {
     "adsense_slots": {"top": "", "mid": "", "bottom": ""},
     # 선택: 구글 애널리틱스(GA4) 측정 ID. 비워 두면 스크립트를 넣지 않습니다(속도 우선).
     "ga4": "",
+    # 구글 서치콘솔 소유 확인: 메타태그 content 값과 인증 파일 이름
+    "gsc_verification": "laQ5vLT5wUXf4g3AGI1ToZznUiIE_gjTJGajQG4w0U4",
+    "gsc_file": "googleb181b422c60ae896.html",
 }
 
 NAV = [
@@ -292,6 +295,7 @@ def page_shell(*, title, description, canonical, content, og_type="website",
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
+{('<meta name="google-site-verification" content="' + SITE["gsc_verification"] + '">') if SITE.get("gsc_verification") else ''}
 <link rel="canonical" href="{canonical}">
 <meta name="theme-color" content="#16697a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -634,7 +638,10 @@ def write_rss(posts):
 # ---------------------------------------------------------------- main
 def main():
     if "--clean" in sys.argv:
+        keep = {ROOT / SITE["gsc_file"]} if SITE.get("gsc_file") else set()
         for p in list(ROOT.glob("*.html")) + [ROOT / "sitemap.xml", ROOT / "rss.xml"]:
+            if p in keep:
+                continue
             p.unlink(missing_ok=True)
         shutil.rmtree(ROOT / "posts", ignore_errors=True)
 
@@ -656,6 +663,10 @@ def main():
 
     # 정적 파일
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
+    if SITE.get("gsc_file"):
+        (ROOT / SITE["gsc_file"]).write_text(
+            f"google-site-verification: {SITE['gsc_file']}\n", encoding="utf-8"
+        )
     write_sitemap(posts, pages)
     write_robots()
     write_rss(posts)
