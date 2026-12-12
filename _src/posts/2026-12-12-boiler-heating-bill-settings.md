@@ -40,6 +40,41 @@ faq:
 
 문제는 체감입니다. 온도를 1℃ 낮추면 춥게 느껴지므로, 대신 **내복·수면양말·러그**로 체감온도를 올리는 것이 공식 안내가 권하는 순서입니다. 실내에서 내복이나 기능성 내의를 입으면 체감온도가 3℃ 이상 올라간다고 안내됩니다.
 
+<div class="calc-box" id="heating-calc">
+  <h3>우리 집 보일러 난방비 절약 계산기</h3>
+  <p class="calc-sub">슬라이더를 움직여 지난겨울 가스비와 실내 온도를 맞춰 보세요.</p>
+  <div class="calc-grid">
+    <div class="calc-row">
+      <label for="hc-bill">지난겨울 월평균 가스비 <span id="hc-bill-val">120,000원</span></label>
+      <input type="range" id="hc-bill" min="30000" max="400000" step="10000" value="120000">
+    </div>
+    <div class="calc-row">
+      <label for="hc-cur">현재 설정온도 <span id="hc-cur-val">23℃</span></label>
+      <input type="range" id="hc-cur" min="19" max="27" step="1" value="23">
+    </div>
+    <div class="calc-row">
+      <label for="hc-tgt">목표 설정온도 <span id="hc-tgt-val">20℃</span></label>
+      <input type="range" id="hc-tgt" min="18" max="23" step="1" value="20">
+    </div>
+  </div>
+  <div class="calc-result">
+    <div class="calc-stat">
+      <small>예상 절감률</small>
+      <strong id="hc-pct">21%</strong>
+    </div>
+    <div class="calc-stat">
+      <small>월 예상 절약액</small>
+      <strong id="hc-month">25,200원</strong>
+    </div>
+    <div class="calc-stat accent">
+      <small>겨울 4개월 절약 + 캐시백</small>
+      <strong id="hc-winter">약 120,800원</strong>
+    </div>
+  </div>
+  <p class="calc-note">한국에너지공단(1℃당 약 7% 절감)과 K-가스캐시백 지급단가(1㎥당 약 1,000원 어림, 최대 30% 인정)를 바탕으로 계산한 참고치입니다.</p>
+</div>
+<script>(function(){var b=document.getElementById('hc-bill'),c=document.getElementById('hc-cur'),t=document.getElementById('hc-tgt');function fmt(n){return n.toLocaleString('ko-KR')+'원';}function update(){var bill=+b.value,cur=+c.value,tgt=+t.value;document.getElementById('hc-bill-val').textContent=fmt(bill);document.getElementById('hc-cur-val').textContent=cur+'℃';document.getElementById('hc-tgt-val').textContent=tgt+'℃';var diff=Math.max(0,cur-tgt),pct=Math.min(35,diff*7),mSave=Math.round(bill*pct/100),wSave=mSave*4,estM3=Math.round(bill/1000)*4,cbPct=Math.min(30,pct),rate=cbPct>=20?200:cbPct>=10?100:cbPct>=3?50:0,cb=Math.round(estM3*(cbPct/100))*rate;document.getElementById('hc-pct').textContent=pct+'%';document.getElementById('hc-month').textContent=fmt(mSave);document.getElementById('hc-winter').textContent='약 '+fmt(wSave+cb)+(cb>0?' (캐시백 '+fmt(cb)+' 포함)':'');}b.addEventListener('input',update);c.addEventListener('input',update);t.addEventListener('input',update);update();})();</script>
+
 ## 외출 모드와 그냥 끄기는 무엇이 다른가?
 
 가장 많이 갈리는 질문입니다. 결론부터 말하면 **외출 모드는 "낮은 온도로 유지"가 아니라 "난방을 멈추고 동파만 막는" 설정**인 제품이 많습니다. 경동나비엔 콘덴싱 보일러(NCB384) 설명서는 "외출 설정을 하면 보일러는 온수 기능과 동절기 동파 방지 기능만 작동합니다"라고 적고, 같은 설명서는 온수 전용과 외출이 사실상 같은 기능이라고 못 박습니다. NCB311 설명서도 "난방은 되지 않고 온수만 사용할 수 있다"고 안내합니다.

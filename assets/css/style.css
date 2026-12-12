@@ -152,3 +152,17 @@ h1,h2,h3,h4{color:var(--ink);line-height:1.35;letter-spacing:-.01em}
 
 /* 체크리스트 */
 .post-body li.check{list-style:none;margin-left:-1.15em}
+
+/* 인터랙티브 계산기 위젯 */
+.calc-box{margin:26px 0;padding:20px 18px;background:#f4f9fa;border:1.5px solid #cde2e6;border-radius:var(--radius)}
+.calc-box h3{margin:0 0 4px;font-size:1.12rem;color:var(--brand-dark)}
+.calc-sub{margin:0 0 16px;font-size:.88rem;color:var(--muted)}
+.calc-grid{display:grid;gap:14px}
+.calc-row label{display:flex;justify-content:space-between;align-items:center;font-size:.93rem;font-weight:600;color:var(--ink);margin-bottom:4px}
+.calc-row label span{color:var(--brand);font-weight:700}
+.calc-row input[type=range]{width:100%;accent-color:var(--brand);cursor:pointer;height:6px}
+.calc-result{margin-top:18px;padding:14px 16px;background:#fff;border:1px solid #d9e7ea;border-radius:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.calc-stat small{display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}
+.calc-stat strong{font-size:1.15rem;color:var(--brand-dark)}
+.calc-stat.accent strong{color:var(--accent)}
+.calc-note{margin:10px 0 0;font-size:.78rem;color:var(--muted)}
