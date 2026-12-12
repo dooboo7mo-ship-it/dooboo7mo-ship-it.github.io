@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /_src/
+Disallow: /build.py
+Disallow: /.git/
+
+Sitemap: https://dooboo7mo-ship-it.github.io/sitemap.xml
