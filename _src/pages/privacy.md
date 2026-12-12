@@ -37,9 +37,9 @@ updated: 2026-12-12
 
 - 구글을 포함한 제3자 광고 사업자는 **쿠키를 사용하여 이전 방문 기록에 기반한 광고를 게재**할 수 있습니다.
 - 구글은 광고 게재를 위해 **DoubleClick 쿠키** 또는 이와 유사한 기술을 사용할 수 있으며, 이를 통해 블로그 및 다른 사이트 방문 기록에 기반한 맞춤 광고가 표시될 수 있습니다.
-- 방문자는 **구글 광고 설정(https://www.google.com/settings/ads)** 에서 맞춤 광고를 사용 중지할 수 있습니다.
-- 제3자 광고 사업자의 맞춤 광고를 한 번에 사용 중지하려면 **www.aboutads.info** 를 이용할 수 있습니다.
-- 구글의 광고 관련 데이터 처리 방식은 **구글 개인정보처리방침(https://policies.google.com/privacy)** 과 **광고 정책(https://policies.google.com/technologies/ads)** 에서 확인할 수 있습니다.
+- 방문자는 [구글 광고 설정](https://www.google.com/settings/ads)에서 맞춤 광고를 사용 중지할 수 있습니다.
+- 제3자 광고 사업자의 맞춤 광고를 한 번에 사용 중지하려면 [www.aboutads.info](https://www.aboutads.info)를 이용할 수 있습니다.
+- 구글의 광고 관련 데이터 처리 방식은 [구글 개인정보처리방침](https://policies.google.com/privacy)과 [광고 정책](https://policies.google.com/technologies/ads)에서 확인할 수 있습니다.
 
 블로그는 **방문자의 개인정보를 판매하지 않으며**, 광고 사업자에게 이름·이메일 같은 개인 식별 정보를 제공하지 않습니다. 광고는 페이지 내용과 무관하게 자동으로 선택되며, 블로그 운영자는 개별 광고의 내용을 지정하지 않습니다.
 
