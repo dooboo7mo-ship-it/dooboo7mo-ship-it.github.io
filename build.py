@@ -523,6 +523,19 @@ def build_posts_page(posts):
     )
 
 
+def build_404(posts):
+    content = """<div class="wrap wrap--narrow section">
+  <h1 class="page-title">페이지를 찾을 수 없습니다 (404)</h1>
+  <p class="page-desc">주소가 바뀌었거나 글이 이동했을 수 있습니다. 아래에서 다시 찾아보세요.</p>
+  <p><a class="btn btn--primary" href="/">홈으로</a> <a class="btn" href="/posts.html">글 전체 보기</a></p>
+</div>"""
+    return page_shell(
+        title=f"페이지를 찾을 수 없습니다 | {SITE['name']}",
+        description="요청한 페이지를 찾을 수 없습니다.",
+        canonical=SITE["url"] + "/404.html", content=content,
+    )
+
+
 def build_static_page(path: Path, posts):
     meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
     slug = meta.get("slug") or path.stem
@@ -628,6 +641,7 @@ def main():
 
     (ROOT / "index.html").write_text(build_index(posts), encoding="utf-8")
     (ROOT / "posts.html").write_text(build_posts_page(posts), encoding="utf-8")
+    (ROOT / "404.html").write_text(build_404(posts), encoding="utf-8")
 
     pages = {}
     for path in sorted(PAGES_DIR.glob("*.md")):
