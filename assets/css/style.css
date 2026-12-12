@@ -116,6 +116,9 @@ h1,h2,h3,h4{color:var(--ink);line-height:1.35;letter-spacing:-.01em}
 .post-body blockquote p{margin:0;color:#3f4852}
 .post-body hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 .post-body img{border-radius:10px;margin:18px auto}
+.post-body figure{margin:22px 0}
+.post-body figure img{display:block;margin:0 auto}
+.post-body figcaption{margin-top:8px;font-size:.86rem;line-height:1.6;color:var(--muted);text-align:center;word-break:keep-all}
 .post-body .table-wrap{overflow-x:auto;margin:8px 0 20px;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
 .post-body table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:420px}
 .post-body th,.post-body td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
