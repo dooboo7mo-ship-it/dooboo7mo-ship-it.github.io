@@ -362,6 +362,11 @@ def load_posts():
             "image_alt": meta.get("image_alt", ""),
             "tags": meta.get("tags", []) if isinstance(meta.get("tags"), list) else [],
             "faq": meta.get("faq", []) if isinstance(meta.get("faq"), list) else [],
+            "notice": meta.get("notice") or (
+                f"이 글은 {ko_date(meta.get('date', '2026-01-01'))} 기준 공식 자료를 확인해 정리했습니다. "
+                "상태와 조건은 개별 차이에 따라 달라질 수 있으니 최종 판단은 해당 제품의 취급설명서와 "
+                "전문가 점검을 우선하세요."
+            ),
             "body": body,
             "path": path,
             "minutes": reading_minutes(body),
@@ -464,7 +469,7 @@ def build_post(post):
     {ad_slot('bottom')}
     <div class="post-foot">
       <p class="tags">{''.join(f'<span class="tag">{esc(t)}</span>' for t in post['tags'])}</p>
-      <p class="notice">이 글은 {ko_date(post['date'])} 기준 공식 자료를 확인해 정리했습니다. 차량·가전의 상태는 개별 차이(연식·주행거리·장착 배터리 종류)에 따라 달라질 수 있으니 최종 판단은 차종별 취급설명서와 전문 정비사 점검을 우선하세요.</p>
+      <p class="notice">{post['notice']}</p>
       <p><a class="btn" href="/posts.html">다른 글 더 보기</a></p>
     </div>
   </div>
