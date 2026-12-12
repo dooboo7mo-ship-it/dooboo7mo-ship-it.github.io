@@ -49,6 +49,8 @@ SITE = {
     # 구글 서치콘솔 소유 확인: 메타태그 content 값과 인증 파일 이름
     "gsc_verification": "laQ5vLT5wUXf4g3AGI1ToZznUiIE_gjTJGajQG4w0U4",
     "gsc_file": "googleb181b422c60ae896.html",
+    # 네이버 서치어드바이저 소유 확인: 메타태그 content 값
+    "naver_verification": "9aeb5db2cb0eaf9969bb19d26e644a8a1536d464",
 }
 
 NAV = [
@@ -296,6 +298,7 @@ def page_shell(*, title, description, canonical, content, og_type="website",
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 {('<meta name="google-site-verification" content="' + SITE["gsc_verification"] + '">') if SITE.get("gsc_verification") else ''}
+{('<meta name="naver-site-verification" content="' + SITE["naver_verification"] + '">') if SITE.get("naver_verification") else ''}
 <link rel="canonical" href="{canonical}">
 <meta name="theme-color" content="#16697a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
