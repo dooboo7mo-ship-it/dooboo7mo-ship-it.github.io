@@ -575,6 +575,8 @@ def write_sitemap(posts, pages):
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
     (ROOT / "sitemap.xml").write_text(xml, encoding="utf-8")
+    # 구글 서치콘솔 사이트맵 판독기가 sitemap.xml을 읽지 못할 때를 위한 같은 내용의 별도 파일
+    (ROOT / "sitemaps.xml").write_text(xml, encoding="utf-8")
 
 
 def write_robots():
@@ -639,6 +641,7 @@ def write_rss(posts):
 def main():
     if "--clean" in sys.argv:
         keep = {ROOT / SITE["gsc_file"]} if SITE.get("gsc_file") else set()
+        keep.add(ROOT / "sitemaps.xml")
         for p in list(ROOT.glob("*.html")) + [ROOT / "sitemap.xml", ROOT / "rss.xml"]:
             if p in keep:
                 continue
