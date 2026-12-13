@@ -2,7 +2,7 @@
 title: 겨울철 가정용 보일러 난방비 절약 설정 — 외출 모드와 온도 유지, 분배기 공기 빼기 비교 (2026)
 slug: boiler-heating-bill-settings-2026
 date: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 description: 겨울철 실내 적정온도 18~20℃와 1℃당 7% 절감의 근거, 외출 모드와 전원 끄기의 차이, 비우는 시간별 정답, 분배기 공기 빼기를 직접 해도 되는 집과 맡겨야 하는 집, 2026년 동절기 도시가스 캐시백 지급단가까지 공식 자료로 정리했습니다.
 image: /assets/images/boiler-heating-hero.jpg
 image_alt: 아파트 보일러실에 설치된 벽걸이 가스보일러와 난방 분배기, 정리된 빨래 바구니와 화분
@@ -74,6 +74,8 @@ faq:
   <p class="calc-note">한국에너지공단(1℃당 약 7% 절감)과 K-가스캐시백 지급단가(1㎥당 약 1,000원 어림, 최대 30% 인정)를 바탕으로 계산한 참고치입니다.</p>
 </div>
 <script>(function(){var b=document.getElementById('hc-bill'),c=document.getElementById('hc-cur'),t=document.getElementById('hc-tgt');function fmt(n){return n.toLocaleString('ko-KR')+'원';}function update(){var bill=+b.value,cur=+c.value,tgt=+t.value;document.getElementById('hc-bill-val').textContent=fmt(bill);document.getElementById('hc-cur-val').textContent=cur+'℃';document.getElementById('hc-tgt-val').textContent=tgt+'℃';var diff=Math.max(0,cur-tgt),pct=Math.min(35,diff*7),mSave=Math.round(bill*pct/100),wSave=mSave*4,estM3=Math.round(bill/1000)*4,cbPct=Math.min(30,pct),rate=cbPct>=20?200:cbPct>=10?100:cbPct>=3?50:0,cb=Math.round(estM3*(cbPct/100))*rate;document.getElementById('hc-pct').textContent=pct+'%';document.getElementById('hc-month').textContent=fmt(mSave);document.getElementById('hc-winter').textContent='약 '+fmt(wSave+cb)+(cb>0?' (캐시백 '+fmt(cb)+' 포함)':'');}b.addEventListener('input',update);c.addEventListener('input',update);t.addEventListener('input',update);update();})();</script>
+
+세 계산기를 한 화면에서 쓰려면 [계산기 모음](/tools.html)에 모아 두었습니다. 가습기 유지비, 수도 동파·감면 계산기도 같은 페이지에 있습니다.
 
 ## 외출 모드와 그냥 끄기는 무엇이 다른가?
 

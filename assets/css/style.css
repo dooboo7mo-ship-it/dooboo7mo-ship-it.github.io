@@ -166,3 +166,33 @@ h1,h2,h3,h4{color:var(--ink);line-height:1.35;letter-spacing:-.01em}
 .calc-stat strong{font-size:1.15rem;color:var(--brand-dark)}
 .calc-stat.accent strong{color:var(--accent)}
 .calc-note{margin:10px 0 0;font-size:.78rem;color:var(--muted)}
+
+/* 계산기 위젯 확장 — 방식별 비교·숫자 입력·선택 상자 */
+.calc-row select{width:100%;padding:8px 10px;border:1px solid #cde2e6;border-radius:8px;background:#fff;font:inherit;font-size:.9rem;color:var(--ink)}
+.calc-h{margin:20px 0 10px!important;font-size:1rem!important;color:var(--brand-dark)!important}
+.calc-h:first-of-type{margin-top:4px!important}
+.calc-types{display:grid;gap:10px;margin-top:14px}
+@media(min-width:620px){.calc-types{grid-template-columns:repeat(3,1fr)}}
+.calc-type{background:#fff;border:1px solid #d9e7ea;border-radius:10px;padding:12px}
+.calc-type-name{margin:0 0 8px;font-weight:700;color:var(--brand-dark);font-size:.95rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 6px}
+.calc-type-tag{font-weight:500;color:var(--muted);font-size:.72rem}
+.calc-type label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);margin:0 0 6px}
+.calc-type input[type=number]{width:96px;padding:5px 8px;border:1px solid #cde2e6;border-radius:8px;font:inherit;font-size:.85rem;text-align:right;color:var(--ink);background:#fff;-moz-appearance:textfield}
+.calc-result--types{align-items:stretch}
+.calc-result--types .calc-stat{padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.calc-result--types .calc-stat.is-best{background:#fff8ec;border-color:#f0dfc2}
+.calc-lines{display:block;margin-top:4px;font-size:.75rem;color:var(--muted);line-height:1.5}
+.calc-best-tag{display:none;margin-top:6px;font-size:.72rem;font-weight:700;color:var(--accent)}
+.calc-stat.is-best .calc-best-tag{display:inline-block}
+
+/* 계산기 모음 페이지 */
+.calc-index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.calc-index a{display:inline-block;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.9rem;font-weight:600;color:var(--brand-dark)}
+.calc-index a:hover{border-color:var(--brand);text-decoration:none}
+.calc-sec{padding:24px 0 10px;border-top:1px solid var(--line)}
+.calc-sec:first-of-type{border-top:0;padding-top:6px}
+.calc-sec h2{font-size:1.2rem;margin:0 0 6px;letter-spacing:-.01em}
+.calc-desc{color:var(--muted);font-size:.93rem;margin:0 0 4px;max-width:52em}
+.calc-src{margin:12px 0 0;font-size:.9rem}
+.calc-src a{font-weight:600}
+.calc-sec .calc-box{margin-top:16px}

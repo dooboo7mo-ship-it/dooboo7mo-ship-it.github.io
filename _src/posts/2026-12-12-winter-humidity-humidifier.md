@@ -2,7 +2,7 @@
 title: 겨울철 실내 적정 습도 40~50%와 가습기 3종 비교 — 초음파·가열식·기화식 세척과 유지비 (2026)
 slug: winter-humidity-humidifier-2026
 date: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 description: 질병관리청 기준 겨울철 적정 습도 40~50%와 온도 18~20℃, 과습의 위험, 초음파식·가열식·기화식의 가습량·소음·세균·화상 위험 비교, 한국소비자원 13종 시험의 연간 유지관리비(4,640원~91,070원), 세척 주기와 가습기에 넣으면 안 되는 것까지 정리했습니다.
 image: /assets/images/humidifier-hero.jpg
 image_alt: 겨울 아파트 거실, 소파 옆에서 수증기를 내뿜는 가습기와 빈 눈금판의 습도계, 담요와 화분
@@ -88,6 +88,71 @@ faq:
 4. 필터가 있는 제품은 1년 교체 횟수 × 필터 가격을 더한다.
 
 가열식 300W를 하루 8시간, 6개월 쓰면 약 430kWh로, 위 시험 기준 전기요금만 7만 원 안팎이 됩니다. 초음파식 25W는 같은 조건에서 약 36kWh, 6천 원 안팎입니다.
+
+아래 계산기에 우리 집 가동 시간과 제품 표시 소비전력, 필터 가격·교체 주기를 넣으면 세 방식을 같은 조건에서 나란히 비교할 수 있습니다. 기본값은 소비자원 시험 제품의 중간값(초음파 25W, 가열식 300W, 기화식 20W)을 넣어 두었으니, 우리 제품 표시값으로 바꿔 보세요.
+
+<div class="calc-box" id="humidity-calc">
+  <h3>가습기 3종 유지비 비교 계산기</h3>
+  <p class="calc-sub">하루 가동 시간과 전기요금 누진 구간을 맞추고, 제품 표시의 소비전력과 소모품 조건을 넣으면 세 방식의 월 전기요금·소모품비·겨울 4개월 합계가 나옵니다.</p>
+  <div class="calc-grid">
+    <div class="calc-row">
+      <label for="hm-hours">하루 가동 시간 <span id="hm-hours-val">8시간</span></label>
+      <input type="range" id="hm-hours" min="1" max="24" step="1" value="8">
+    </div>
+    <div class="calc-row">
+      <label for="hm-rate">전기요금 단가(주택용 저압 누진) <span id="hm-rate-val">214.6원/kWh</span></label>
+      <select id="hm-rate">
+        <option value="120">1단계 120.0원/kWh (200kWh 이하)</option>
+        <option value="214.6" selected>2단계 214.6원/kWh (201~400kWh)</option>
+        <option value="307.3">3단계 307.3원/kWh (400kWh 초과)</option>
+      </select>
+    </div>
+  </div>
+  <div class="calc-types">
+    <div class="calc-type">
+      <p class="calc-type-name">초음파식 <span class="calc-type-tag">필터 없음</span></p>
+      <label>소비전력(W) <input type="number" id="hm-w0" value="25" min="0" max="1500" step="5"></label>
+      <label>소모품 1회(원) <input type="number" id="hm-c0" value="0" min="0" max="300000" step="1000"></label>
+      <label>교체 주기(개월) <input type="number" id="hm-i0" value="0" min="0" max="36" step="1"></label>
+    </div>
+    <div class="calc-type">
+      <p class="calc-type-name">가열식 <span class="calc-type-tag">전기요금 주의</span></p>
+      <label>소비전력(W) <input type="number" id="hm-w1" value="300" min="0" max="1500" step="10"></label>
+      <label>소모품 1회(원) <input type="number" id="hm-c1" value="12000" min="0" max="300000" step="1000"></label>
+      <label>교체 주기(개월) <input type="number" id="hm-i1" value="6" min="0" max="36" step="1"></label>
+    </div>
+    <div class="calc-type">
+      <p class="calc-type-name">기화식 <span class="calc-type-tag">필터값 변동</span></p>
+      <label>소비전력(W) <input type="number" id="hm-w2" value="20" min="0" max="1500" step="5"></label>
+      <label>소모품 1회(원) <input type="number" id="hm-c2" value="15000" min="0" max="300000" step="1000"></label>
+      <label>교체 주기(개월) <input type="number" id="hm-i2" value="3" min="0" max="36" step="1"></label>
+    </div>
+  </div>
+  <div class="calc-result calc-result--types">
+    <div class="calc-stat" id="hm-box0">
+      <small>초음파식 · 겨울 4개월</small>
+      <strong id="hm-total0">-</strong>
+      <span class="calc-lines" id="hm-line0">-</span>
+      <span class="calc-best-tag">4개월 기준 가장 저렴</span>
+    </div>
+    <div class="calc-stat" id="hm-box1">
+      <small>가열식 · 겨울 4개월</small>
+      <strong id="hm-total1">-</strong>
+      <span class="calc-lines" id="hm-line1">-</span>
+      <span class="calc-best-tag">4개월 기준 가장 저렴</span>
+    </div>
+    <div class="calc-stat" id="hm-box2">
+      <small>기화식 · 겨울 4개월</small>
+      <strong id="hm-total2">-</strong>
+      <span class="calc-lines" id="hm-line2">-</span>
+      <span class="calc-best-tag">4개월 기준 가장 저렴</span>
+    </div>
+  </div>
+  <p class="calc-note" id="hm-note">하루 가동 시간 기준으로 계산합니다.</p>
+</div>
+<script>(function(){var h=document.getElementById('hm-hours'),r=document.getElementById('hm-rate'),W=[],C=[],I=[],N=['초음파식','가열식','기화식'];for(var k=0;k<3;k++){W.push(document.getElementById('hm-w'+k));C.push(document.getElementById('hm-c'+k));I.push(document.getElementById('hm-i'+k));}function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}function update(){var hrs=+h.value,rate=+r.value;document.getElementById('hm-hours-val').textContent=hrs+'시간';document.getElementById('hm-rate-val').textContent=rate+'원/kWh';var tot=[],el=[],fi=[];for(var k=0;k<3;k++){var w=Math.max(0,+(W[k].value||0)),c=Math.max(0,+(C[k].value||0)),cy=Math.max(0,+(I[k].value||0));el[k]=(w/1000)*hrs*30*rate;fi[k]=(c>0&&cy>0)?c/cy:0;tot[k]=el[k]*4+((c>0&&cy>0)?c*(4/cy):0);document.getElementById('hm-total'+k).textContent='약 '+won(tot[k]);document.getElementById('hm-line'+k).textContent='월 전기 '+won(el[k])+' · 월 소모품 '+won(fi[k]);}var b=0;for(var k=1;k<3;k++){if(tot[k]<tot[b]){b=k;}}for(var k=0;k<3;k++){var box=document.getElementById('hm-box'+k);if(box){if(k===b){box.classList.add('is-best');}else{box.classList.remove('is-best');}}}document.getElementById('hm-note').textContent='하루 '+hrs+'시간, 한 달 30일, 겨울 4개월(120일) 기준입니다. 지금 조건에서 4개월 유지비가 가장 낮은 방식은 '+N[b]+' 약 '+won(tot[b])+'입니다. 소모품 값을 0으로 두면 전기요금만 비교합니다.';}for(var k=0;k<3;k++){W[k].addEventListener('input',update);C[k].addEventListener('input',update);I[k].addEventListener('input',update);}h.addEventListener('input',update);r.addEventListener('change',update);update();})();</script>
+
+세 계산기를 한 화면에서 쓰려면 [계산기 모음](/tools.html)에 모아 두었습니다. 전기요금 단가 기본값은 한국전력 주택용(저압) 전력량요금 2단계(214.6원/kWh)이고, 기후환경요금(9원/kWh)·연료비조정액·부가세는 넣지 않은 값입니다. 소비자원 시험은 1kWh당 160원을 기준으로 했으니, 같은 조건으로 맞추려면 단가를 낮춰 보세요.
 
 ## 세척은 며칠에 한 번, 어떻게?
 

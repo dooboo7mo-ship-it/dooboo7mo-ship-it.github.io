@@ -56,6 +56,7 @@ SITE = {
 NAV = [
     ("/", "홈"),
     ("/posts.html", "글 전체"),
+    ("/tools.html", "계산기 모음"),
     ("/about.html", "블로그 소개"),
     ("/contact.html", "문의"),
     ("/privacy.html", "개인정보처리방침"),
@@ -341,7 +342,7 @@ def page_shell(*, title, description, canonical, content, og_type="website",
   <div class="wrap">
     <p class="footer-brand"><strong>{esc(SITE['name'])}</strong> — {esc(SITE['tagline'])}</p>
     <nav class="footer-nav" aria-label="바닥 메뉴">
-      <a href="/">홈</a><a href="/posts.html">글 전체</a><a href="/about.html">블로그 소개</a>
+      <a href="/">홈</a><a href="/posts.html">글 전체</a><a href="/tools.html">계산기 모음</a><a href="/about.html">블로그 소개</a>
       <a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/rss.xml">RSS</a>
     </nav>
     <p class="footer-note">본 블로그의 글은 공식 자료와 제조사 안내를 확인해 정리한 정보이며, 차량·가전의 최종 판단은 차종별 취급설명서와 전문 정비사 확인을 우선하세요.</p>
@@ -548,6 +549,98 @@ def build_404(posts):
     )
 
 
+# ---------------------------------------------------------------- 계산기 모음
+# 계산기 위젯은 각 가이드 글 본문에 한 번만 적고(단일 원본),
+# 모음 페이지는 그 HTML 블록을 글에서 그대로 추출해 같은 계산기를 보여 준다.
+CALC_SOURCES = [
+    {
+        "id": "heating-calc",
+        "post": "2026-12-12-boiler-heating-bill-settings.md",
+        "num": "1",
+        "title": "보일러 난방비 절약 계산기",
+        "desc": (
+            "지난겨울 월평균 가스비와 현재·목표 설정온도를 넣으면 예상 절감률, 월 절약액, "
+            "겨울 4개월 절약액과 도시가스 캐시백까지 계산합니다."
+        ),
+        "link": "/posts/boiler-heating-bill-settings-2026.html",
+        "link_title": "겨울철 가정용 보일러 난방비 절약 설정 — 외출 모드와 온도 유지",
+    },
+    {
+        "id": "humidity-calc",
+        "post": "2026-12-12-winter-humidity-humidifier.md",
+        "num": "2",
+        "title": "가습기 3종 유지비 비교 계산기",
+        "desc": (
+            "하루 가동 시간과 전기요금 누진 구간, 제품 소비전력과 필터값·교체 주기를 넣어 "
+            "초음파식·가열식·기화식의 월 전기요금, 월 필터비, 겨울 4개월 총 유지비를 비교합니다."
+        ),
+        "link": "/posts/winter-humidity-humidifier-2026.html",
+        "link_title": "겨울철 실내 적정 습도 40~50%와 가습기 3종 비교 — 세척과 유지비",
+    },
+    {
+        "id": "water-calc",
+        "post": "2026-12-13-water-meter-freeze-prevention.md",
+        "num": "3",
+        "title": "수도 동파 방지 · 누수 감면 계산기",
+        "desc": (
+            "동파 방지로 물을 틀어 두는 날·시간에 따른 추가 수도요금과, 동파·지하 누수 때 "
+            "직전 3개월 평균 초과분의 감면 예상액(무안군 조례 50%)을 계산합니다."
+        ),
+        "link": "/posts/water-meter-freeze-prevention-2026.html",
+        "link_title": "겨울철 수도계량기 동파 예방 — 채우기·틀기·녹이기와 수도요금 감면",
+    },
+]
+CALC_SLUGS = {"boiler-heating-bill-settings-2026", "winter-humidity-humidifier-2026",
+              "water-meter-freeze-prevention-2026"}
+
+
+def extract_calc(post_file: str, calc_id: str) -> str:
+    """글 본문에서 계산기 블록(<div class="calc-box" id="..."> ~ </script>)을 추출한다."""
+    text = (POSTS_DIR / post_file).read_text(encoding="utf-8")
+    start = text.find(f'<div class="calc-box" id="{calc_id}">')
+    if start == -1:
+        raise RuntimeError(f"계산기 블록을 찾지 못했습니다: {post_file} #{calc_id}")
+    end = text.find("</script>", start)
+    if end == -1:
+        raise RuntimeError(f"계산기 스크립트 끝을 찾지 못했습니다: {post_file} #{calc_id}")
+    return text[start:end + len("</script>")]
+
+
+def build_tools_page(posts):
+    index = "".join(
+        f'<a href="#{c["id"]}">{c["num"]}. {esc(c["title"])}</a>' for c in CALC_SOURCES
+    )
+    sections = []
+    for c in CALC_SOURCES:
+        sections.append(f"""<section class="calc-sec">
+  <h2>{c['num']}. {esc(c['title'])}</h2>
+  <p class="calc-desc">{esc(c['desc'])}</p>
+{extract_calc(c['post'], c['id'])}
+  <p class="calc-src">계산 근거와 공식 자료는 가이드 글에서 확인하세요: <a href="{c['link']}">{esc(c['link_title'])}</a></p>
+</section>""")
+    content = f"""<div class="wrap section">
+  <h1 class="page-title">계산기 모음</h1>
+  <p class="page-desc">겨울 집 관리에 바로 쓰는 계산기 3종입니다. 숫자를 움직이면 그 자리에서 결과가 바뀝니다. 계산에 쓴 공식과 근거는 각 계산기 아래의 가이드 글에 정리해 두었습니다.</p>
+  <nav class="calc-index" aria-label="계산기 바로가기">{index}</nav>
+  {''.join(sections)}
+  <p class="calc-note" style="margin-top:26px">계산 결과는 입력한 조건에 따른 참고치입니다. 전기요금·수도요금 단가는 우리 집 고지서와 관할 사업소 요금표로 확인하고, 기기 설정은 제품 취급설명서를 우선하세요.</p>
+</div>"""
+    jsonld = (
+        '<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage",'
+        '"name":"계산기 모음","description":"보일러 난방비·가습기 유지비·수도 동파 감면 계산기 모음",'
+        f'"url":"{SITE["url"]}/tools.html","inLanguage":"ko-KR",'
+        f'"isPartOf":{{"@type":"WebSite","name":"{SITE["name"]}","url":"{SITE["url"]}/"}}}}</script>'
+    )
+    return page_shell(
+        title=f"계산기 모음 — 난방비·가습기 유지비·수도 동파 감면 계산기 | {SITE['name']}",
+        description=(
+            "보일러 난방비 절약, 가습기 3종(초음파·가열식·기화식) 유지비 비교, 수도계량기 동파 방지 물 틀기 "
+            "요금과 누수 감면 예상액을 바로 계산하는 도구 모음입니다."
+        ),
+        canonical=SITE["url"] + "/tools.html", content=content, jsonld=jsonld,
+    )
+
+
 def build_static_page(path: Path, posts):
     meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
     slug = meta.get("slug") or path.stem
@@ -566,8 +659,11 @@ def build_static_page(path: Path, posts):
 
 # ---------------------------------------------------------------- feeds
 def write_sitemap(posts, pages):
-    urls = [(SITE["url"] + "/", datetime.now().strftime("%Y-%m-%d"))]
+    today = datetime.now().strftime("%Y-%m-%d")
+    urls = [(SITE["url"] + "/", today)]
     urls.append((SITE["url"] + "/posts.html", posts[0]["updated"] if posts else "2026-01-01"))
+    calc_updated = max((p["updated"] for p in posts if p["slug"] in CALC_SLUGS), default=today)
+    urls.append((SITE["url"] + "/tools.html", calc_updated))
     for slug, meta in pages.items():
         urls.append((f"{SITE['url']}/{slug}.html", meta.get("updated", meta.get("date", datetime.now().strftime("%Y-%m-%d")))))
     for p in posts:
@@ -656,6 +752,7 @@ def main():
 
     (ROOT / "index.html").write_text(build_index(posts), encoding="utf-8")
     (ROOT / "posts.html").write_text(build_posts_page(posts), encoding="utf-8")
+    (ROOT / "tools.html").write_text(build_tools_page(posts), encoding="utf-8")
     (ROOT / "404.html").write_text(build_404(posts), encoding="utf-8")
 
     pages = {}
@@ -675,7 +772,7 @@ def main():
     write_rss(posts)
     write_ads_txt()
 
-    print(f"빌드 완료: 글 {len(posts)}개, 페이지 {len(pages)}개")
+    print(f"빌드 완료: 글 {len(posts)}개, 페이지 {len(pages)+1}개(계산기 모음 포함)")
     for p in posts:
         print(f"  · {p['date']}  {p['title']}  →  {p['url']}")
 

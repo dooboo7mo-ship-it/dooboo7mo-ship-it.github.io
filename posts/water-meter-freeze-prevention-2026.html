@@ -41,7 +41,7 @@
       <img src="/assets/favicon.svg" alt="" width="30" height="30">
       <span class="brand-text"><strong>생활과 패밀리카 노트</strong><small>40대 직장인·가족 생활·자동차·가전 정보관</small></span>
     </a>
-    <nav class="site-nav" aria-label="주 메뉴"><a href="/">홈</a><a href="/posts.html">글 전체</a><a href="/about.html">블로그 소개</a><a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a></nav>
+    <nav class="site-nav" aria-label="주 메뉴"><a href="/">홈</a><a href="/posts.html">글 전체</a><a href="/tools.html">계산기 모음</a><a href="/about.html">블로그 소개</a><a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a></nav>
   </div>
 </header>
 <main id="main">
@@ -50,7 +50,7 @@
     <nav class="breadcrumb" aria-label="위치"><a href="/">홈</a> <span>/</span> <a href="/posts.html">글 전체</a> <span>/</span> <span>겨울철 수도관리</span></nav>
     <header class="post-head">
       <h1>겨울철 수도계량기 동파 예방 — 영하 10도 이틀 기준 &#x27;채우기·틀기·녹이기&#x27;와 수도요금 감면 (2026)</h1>
-      <div class="post-meta"><time datetime="2026-12-13">2026년 12월 13일</time><span>·</span><span>약 11분 분량</span><span>·</span><span>생활과 패밀리카 노트 편집실</span></div>
+      <div class="post-meta"><time datetime="2026-12-13">2026년 12월 13일</time><span>·</span><span>약 20분 분량</span><span>·</span><span>생활과 패밀리카 노트 편집실</span></div>
       <p class="post-lead">영하 몇 도부터 계량기가 얼는지(동파 예보 4단계), 계량기함 보온재 채우는 법, 종이컵 한 잔 기준으로 물 틀어 두는 양, 50℃를 넘기지 않는 녹이는 순서, 동파·누수 때 수도요금 감면 대상과 90일 신청 기한, 계량기 교체비 부담 주체까지 정리했습니다.</p>
     </header>
   </div>
@@ -103,6 +103,81 @@
 </ul>
 <p>요금이 걱정된다면 숫자로 보면 됩니다. 서울시 기준으로 위 정도의 물을 10시간 흘려도 가정용 수도요금으로 <strong>300원 미만</strong>입니다. 한 달 내내 틀어 두는 것이 아니라, 영하 10도 아래가 이틀 이상 이어지는 날에만 하면 됩니다.</p>
 <p>틀어 두는 것보다 중요한 것이 하나 있습니다. <strong>물을 쓰는 것 자체가 예방</strong>입니다. 아침에 세수하고, 설거지하고, 화장실을 쓰는 일상 사용이 배관 안 물을 계속 움직이게 합니다. 집을 비우는 날이 위험한 이유입니다.</p>
+<p>아래 계산기에 물줄기 세기와 틀어 두는 날·시간을 넣으면 한 달에 물이 얼마나 더 지나가고 요금이 얼마 붙는지 나옵니다. 아래쪽 ②번은 동파·누수로 요금이 튀었을 때 감면이 얼마나 되는지 미리 계산하는 칸입니다.</p>
+<div class="calc-box" id="water-calc">
+  <h3>동파 방지 물 틀기 · 누수 감면 계산기</h3>
+  <p class="calc-sub">물을 가늘게 틀어 두면 요금이 얼마나 붙는지, 누수가 났을 때 감면으로 얼마를 돌려받는지 따로 계산합니다.</p>
+  <h4 class="calc-h">① 물 틀어 두기 — 추가 수도요금</h4>
+  <div class="calc-grid">
+    <div class="calc-row">
+      <label for="wm-flow">물줄기 세기 <span id="wm-flow-val">22L/시간</span></label>
+      <input type="range" id="wm-flow" min="4" max="40" step="1" value="22">
+    </div>
+    <div class="calc-row">
+      <label for="wm-hours">하루 틀어 두는 시간 <span id="wm-hours-val">10시간</span></label>
+      <input type="range" id="wm-hours" min="1" max="24" step="1" value="10">
+    </div>
+    <div class="calc-row">
+      <label for="wm-days">한 달 중 그렇게 하는 날 <span id="wm-days-val">10일</span></label>
+      <input type="range" id="wm-days" min="0" max="31" step="1" value="10">
+    </div>
+    <div class="calc-row">
+      <label for="wm-price">수도요금 단가(상수도+하수도) <span id="wm-price-val">900원/㎥</span></label>
+      <input type="range" id="wm-price" min="300" max="2500" step="50" value="900">
+    </div>
+  </div>
+  <div class="calc-result">
+    <div class="calc-stat">
+      <small>월 추가 사용량</small>
+      <strong id="wm-m3">-</strong>
+    </div>
+    <div class="calc-stat">
+      <small>월 추가 수도요금</small>
+      <strong id="wm-cost">-</strong>
+    </div>
+    <div class="calc-stat accent">
+      <small>겨울 4개월 누적</small>
+      <strong id="wm-winter">-</strong>
+    </div>
+  </div>
+  <p class="calc-note" id="wm-note">-</p>
+  <h4 class="calc-h">② 동파·누수 시 3개월 평균 초과분 감면 예상액</h4>
+  <div class="calc-grid">
+    <div class="calc-row">
+      <label for="wm-avg">직전 3개월 평균 사용량 <span id="wm-avg-val">18㎥</span></label>
+      <input type="range" id="wm-avg" min="1" max="60" step="1" value="18">
+    </div>
+    <div class="calc-row">
+      <label for="wm-leak">누수 발생 달 사용량 <span id="wm-leak-val">80㎥</span></label>
+      <input type="range" id="wm-leak" min="1" max="200" step="1" value="80">
+    </div>
+    <div class="calc-row">
+      <label for="wm-disc">감면율(조례 기준) <span id="wm-disc-val">50%</span></label>
+      <input type="range" id="wm-disc" min="0" max="100" step="10" value="50">
+    </div>
+  </div>
+  <div class="calc-result">
+    <div class="calc-stat">
+      <small>평균 초과 사용량</small>
+      <strong id="wm-over">-</strong>
+    </div>
+    <div class="calc-stat">
+      <small>초과분 요금</small>
+      <strong id="wm-overcost">-</strong>
+    </div>
+    <div class="calc-stat accent">
+      <small>감면 예상액</small>
+      <strong id="wm-relief">-</strong>
+    </div>
+    <div class="calc-stat">
+      <small>감면 후 부담</small>
+      <strong id="wm-pay">-</strong>
+    </div>
+  </div>
+  <p class="calc-note" id="wm-note2">-</p>
+  <p class="calc-note">단가는 상수도·하수도를 합친 어림값입니다. 실제 요금은 관할 상수도사업소 요금표로 확인하세요. 감면은 감면월 직전 3개월 평균 사용량을 넘는 부분에만 적용되고, 대상은 발견이 어려운 지하·벽체 매설 배관 누수로 한정됩니다(무안군 수도급수 조례 제40조·시행규칙 제23조: 50%, 2개월 이내, 고지서 받은 날부터 90일 이내 신청).</p>
+</div>
+<script>(function(){var f=document.getElementById('wm-flow'),h=document.getElementById('wm-hours'),d=document.getElementById('wm-days'),p=document.getElementById('wm-price'),a=document.getElementById('wm-avg'),l=document.getElementById('wm-leak'),dc=document.getElementById('wm-disc');function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}function m3(n){return (Math.round(n*100)/100).toLocaleString('ko-KR')+'㎥';}function u1(){var flow=+f.value,hrs=+h.value,days=+d.value,price=+p.value;document.getElementById('wm-flow-val').textContent=flow+'L/시간';document.getElementById('wm-hours-val').textContent=hrs+'시간';document.getElementById('wm-days-val').textContent=days+'일';document.getElementById('wm-price-val').textContent=price+'원/㎥';var use=flow*hrs*days/1000,cost=use*price;document.getElementById('wm-m3').textContent=m3(use);document.getElementById('wm-cost').textContent='약 '+won(cost);document.getElementById('wm-winter').textContent='약 '+won(cost*4);document.getElementById('wm-note').textContent='시간당 '+flow+'L로 하루 '+hrs+'시간, 한 달 '+days+'일 틀면 '+m3(use)+'가 더 지나갑니다. '+price+'원/㎥ 기준 월 약 '+won(cost)+', 겨울 4개월이면 약 '+won(cost*4)+'입니다. 종이컵 한 잔(200mL)이 33초에 차는 정도가 시간당 약 22L입니다.';}function u2(){var avg=+a.value,leak=+l.value,disc=+dc.value,pv=+p.value;document.getElementById('wm-avg-val').textContent=avg+'㎥';document.getElementById('wm-leak-val').textContent=leak+'㎥';document.getElementById('wm-disc-val').textContent=disc+'%';var over=Math.max(0,leak-avg),cost=over*pv,relief=cost*disc/100;document.getElementById('wm-over').textContent=m3(over);document.getElementById('wm-overcost').textContent='약 '+won(cost);document.getElementById('wm-relief').textContent='약 '+won(relief);document.getElementById('wm-pay').textContent='약 '+won(cost-relief);document.getElementById('wm-note2').textContent=(over===0)?'누수 달 사용량이 평균보다 적으면 초과분이 없어 감면 대상 금액도 0원입니다.':'평균 '+avg+'㎥를 넘는 '+m3(over)+'가 대상이고, '+disc+'%를 깎으면 약 '+won(relief)+'이 줄어 실제 부담은 약 '+won(cost-relief)+'입니다.';}f.addEventListener('input',u1);h.addEventListener('input',u1);d.addEventListener('input',u1);p.addEventListener('input',function(){u1();u2();});a.addEventListener('input',u2);l.addEventListener('input',u2);dc.addEventListener('input',u2);u1();u2();})();</script>
 <h2>3단계 '녹이기' — 50℃가 마지노선입니다</h2>
 <p>물이 안 나올 때 가장 많이 하는 실수가 끓는 물을 붓는 것입니다. 계량기 유리와 내부 부품은 뜨거운 물에 견디지 못합니다.</p>
 <figure class="photo">
@@ -131,6 +206,7 @@
 <tr><td>감면 방식</td><td>직전 3~4개월 평균 사용량을 넘는 초과분의 50%를 깎는 경우가 일반적. 하수도 요금은 누수량을 아예 빼 주는 지자체도 있음</td></tr>
 </tbody></table></div>
 <p>무안군 조례(수도급수 조례 제40조·시행규칙 제23조)를 보면 누수 감면은 <strong>감면월 직전 3개월 평균 사용량을 넘는 부분의 50%</strong>, 감면 기간은 2개월을 초과할 수 없고, 신청은 고지서를 받은 날부터 90일 이내입니다. 같은 조례에 누수 신고 포상금(1~5만원) 규정도 있지만, 본인 대지 안 급수관 누수를 스스로 신고한 경우 등은 제외됩니다.</p>
+<p>미리 금액을 가늠해 보려면 위 계산기 ②번에 직전 3개월 평균 사용량과 이번 달 사용량을 넣어 보세요. 세 계산기를 한 화면에서 쓰려면 <a href="/tools.html">계산기 모음</a>에 모아 두었습니다.</p>
 <p>주의할 점이 있습니다. <strong>동파로 계량기가 깨진 것과, 동파로 배관에서 물이 샌 것은 다른 문제</strong>입니다. 계량기 파손은 요금 감면 대상이 아니라 교체·복구 문제이고, 요금 감면은 누수가 발생한 경우에 신청하는 것입니다. 신청 전에 고지서 사용량이 평소와 얼마나 차이 나는지, 누수 지점이 어디였는지(사진)를 정리해 두면 심사가 빠릅니다.</p>
 <h2>계량기 교체비는 누가 내나</h2>
 <ul>
@@ -198,7 +274,7 @@
   <div class="wrap">
     <p class="footer-brand"><strong>생활과 패밀리카 노트</strong> — 40대 직장인·가족 생활·자동차·가전 정보관</p>
     <nav class="footer-nav" aria-label="바닥 메뉴">
-      <a href="/">홈</a><a href="/posts.html">글 전체</a><a href="/about.html">블로그 소개</a>
+      <a href="/">홈</a><a href="/posts.html">글 전체</a><a href="/tools.html">계산기 모음</a><a href="/about.html">블로그 소개</a>
       <a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/rss.xml">RSS</a>
     </nav>
     <p class="footer-note">본 블로그의 글은 공식 자료와 제조사 안내를 확인해 정리한 정보이며, 차량·가전의 최종 판단은 차종별 취급설명서와 전문 정비사 확인을 우선하세요.</p>
