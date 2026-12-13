@@ -92,7 +92,7 @@
   <p class="calc-desc">하루 가동 시간과 전기요금 누진 구간, 제품 소비전력과 필터값·교체 주기를 넣어 초음파식·가열식·기화식의 월 전기요금, 월 필터비, 겨울 4개월 총 유지비를 비교합니다.</p>
 <div class="calc-box" id="humidity-calc">
   <h3>가습기 3종 유지비 비교 계산기</h3>
-  <p class="calc-sub">하루 가동 시간과 전기요금 누진 구간을 맞추고, 제품 표시의 소비전력과 소모품 조건을 넣으면 세 방식의 월 전기요금·소모품비·겨울 4개월 합계가 나옵니다.</p>
+  <p class="calc-sub">하루 가동 시간과 전기요금 누진 구간을 맞추고, 제품 표시의 소비전력과 소모품 가격·교체 주기를 넣으면 세 방식의 월 전기요금·소모품비·겨울 4개월 합계가 나옵니다. 소모품은 1회 교체 가격(원), 교체 주기는 개월 단위입니다.</p>
   <div class="calc-grid">
     <div class="calc-row">
       <label for="hm-hours">하루 가동 시간 <span id="hm-hours-val">8시간</span></label>
@@ -111,20 +111,20 @@
     <div class="calc-type">
       <p class="calc-type-name">초음파식 <span class="calc-type-tag">필터 없음</span></p>
       <label>소비전력(W) <input type="number" id="hm-w0" value="25" min="0" max="1500" step="5"></label>
-      <label>소모품 1회(원) <input type="number" id="hm-c0" value="0" min="0" max="300000" step="1000"></label>
-      <label>교체 주기(개월) <input type="number" id="hm-i0" value="0" min="0" max="36" step="1"></label>
+      <label>소모품(원) <input type="number" id="hm-c0" value="0" min="0" max="300000" step="1000"></label>
+      <label>주기(개월) <input type="number" id="hm-i0" value="0" min="0" max="36" step="1"></label>
     </div>
     <div class="calc-type">
       <p class="calc-type-name">가열식 <span class="calc-type-tag">전기요금 주의</span></p>
       <label>소비전력(W) <input type="number" id="hm-w1" value="300" min="0" max="1500" step="10"></label>
-      <label>소모품 1회(원) <input type="number" id="hm-c1" value="12000" min="0" max="300000" step="1000"></label>
-      <label>교체 주기(개월) <input type="number" id="hm-i1" value="6" min="0" max="36" step="1"></label>
+      <label>소모품(원) <input type="number" id="hm-c1" value="12000" min="0" max="300000" step="1000"></label>
+      <label>주기(개월) <input type="number" id="hm-i1" value="6" min="0" max="36" step="1"></label>
     </div>
     <div class="calc-type">
       <p class="calc-type-name">기화식 <span class="calc-type-tag">필터값 변동</span></p>
       <label>소비전력(W) <input type="number" id="hm-w2" value="20" min="0" max="1500" step="5"></label>
-      <label>소모품 1회(원) <input type="number" id="hm-c2" value="15000" min="0" max="300000" step="1000"></label>
-      <label>교체 주기(개월) <input type="number" id="hm-i2" value="3" min="0" max="36" step="1"></label>
+      <label>소모품(원) <input type="number" id="hm-c2" value="15000" min="0" max="300000" step="1000"></label>
+      <label>주기(개월) <input type="number" id="hm-i2" value="3" min="0" max="36" step="1"></label>
     </div>
   </div>
   <div class="calc-result calc-result--types">
