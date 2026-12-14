@@ -153,6 +153,13 @@ h1,h2,h3,h4{color:var(--ink);line-height:1.35;letter-spacing:-.01em}
 /* 체크리스트 */
 .post-body li.check{list-style:none;margin-left:-1.15em}
 
+/* 내부링크 목록: 모바일에서 손가락으로 누르기 쉽게 */
+.post-body li a{display:inline-block;padding:2px 0}
+@media(max-width:759px){
+  .post-body ul li{margin:0 0 5px}
+  .post-body li a{display:inline-block;padding:6px 0}
+}
+
 /* 인터랙티브 계산기 위젯 */
 .calc-box{margin:26px 0;padding:20px 18px;background:#f4f9fa;border:1.5px solid #cde2e6;border-radius:var(--radius)}
 .calc-box h3{margin:0 0 4px;font-size:1.12rem;color:var(--brand-dark)}
