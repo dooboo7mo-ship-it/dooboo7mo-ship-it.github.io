@@ -4,4 +4,4 @@ Disallow: /_src/
 Disallow: /build.py
 Disallow: /.git/
 
-Sitemap: https://dooboo7mo-ship-it.github.io/sitemap.xml
+Sitemap: https://moreinfolab.kr/sitemap.xml

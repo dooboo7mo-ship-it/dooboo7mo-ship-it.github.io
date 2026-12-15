@@ -35,7 +35,7 @@ SITE = {
         "공식 자료 기준으로 정리합니다. 겨울철 차량 관리, 패밀리카 유지비, 집안 가전 점검처럼 "
         "돈과 안전이 걸린 문제를 표와 체크리스트로 풀어 씁니다."
     ),
-    "url": "https://dooboo7mo-ship-it.github.io",  # 저장소·도메인이 바뀌면 여기만 수정
+    "url": "https://moreinfolab.kr",  # 저장소·도메인이 바뀌면 여기만 수정
     "author": "생활과 패밀리카 노트 편집실",
     "email": "dooboo7mo@gmail.com",  # 문의·개인정보처리방침 담당 연락처
     "lang": "ko",
@@ -589,9 +589,34 @@ CALC_SOURCES = [
         "link": "/posts/water-meter-freeze-prevention-2026.html",
         "link_title": "겨울철 수도계량기 동파 예방 — 채우기·틀기·녹이기와 수도요금 감면",
     },
+    {
+        "id": "warmup-calc",
+        "post": "2026-12-14-winter-car-heater-warmup-fuel.md",
+        "num": "4",
+        "title": "겨울철 공회전 예열 · 연료비 손실 계산기",
+        "desc": (
+            "하루 예열 시간과 예열하는 날 수, 냉간 공회전 연료 소모량, 유가를 넣으면 버려지는 "
+            "연료비와 한 달·겨울 4개월 손실액을 계산합니다. 히터·열선시트·열선 사용 비용도 함께 비교합니다."
+        ),
+        "link": "/posts/winter-car-heater-warmup-fuel-2026.html",
+        "link_title": "겨울철 패밀리카 히터·열선시트 연비 차이 — 공회전 예열 5분 vs 주행 예열",
+    },
+    {
+        "id": "insurance-calc",
+        "post": "2026-12-15-auto-insurance-renewal-discounts.md",
+        "num": "5",
+        "title": "자동차보험 특약 예상 절약 계산기",
+        "desc": (
+            "할인 전 보험료와 연간 주행거리, 운전자 범위를 넣고 마일리지 환급·티맵 안전운전·블랙박스·"
+            "자녀·첨단안전장치 할인을 골라 적용하면 예상 납부액과 절약액이 곱연산으로 나옵니다."
+        ),
+        "link": "/posts/auto-insurance-renewal-discounts-2026.html",
+        "link_title": "자동차보험 갱신 전 꼭 챙길 특약 5가지 — 마일리지·티맵·블랙박스·자녀할인 비교",
+    },
 ]
 CALC_SLUGS = {"boiler-heating-bill-settings-2026", "winter-humidity-humidifier-2026",
-              "water-meter-freeze-prevention-2026"}
+              "water-meter-freeze-prevention-2026", "winter-car-heater-warmup-fuel-2026",
+              "auto-insurance-renewal-discounts-2026"}
 
 
 def extract_calc(post_file: str, calc_id: str) -> str:

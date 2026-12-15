@@ -1,6 +1,6 @@
 # 생활과 패밀리카 노트
 
-40대 직장인·가족 생활·자동차·가전 정보관. GitHub Pages(`https://dooboo7mo-ship-it.github.io`)로
+40대 직장인·가족 생활·자동차·가전 정보관. GitHub Pages(`https://moreinfolab.kr`, 저장소 `dooboo7mo-ship-it/dooboo7mo-ship-it.github.io`)로
 운영하는 정적 블로그입니다. 서버·데이터베이스·외부 스크립트 없이 **생성기 + 마크다운**만으로 돌아갑니다.
 
 ## 글 추가하는 방법 (3단계)
