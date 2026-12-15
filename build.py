@@ -50,7 +50,7 @@ SITE = {
     "gsc_verification": "laQ5vLT5wUXf4g3AGI1ToZznUiIE_gjTJGajQG4w0U4",
     "gsc_file": "googleb181b422c60ae896.html",
     # 네이버 서치어드바이저 소유 확인: 메타태그 content 값
-    "naver_verification": "9aeb5db2cb0eaf9969bb19d26e644a8a1536d464",
+    "naver_verification": "e1909ce1120dcf4a98ac64d453510116542101c3",
 }
 
 NAV = [
