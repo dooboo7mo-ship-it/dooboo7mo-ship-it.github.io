@@ -38,3 +38,4 @@ updated: 2026-12-12
 
 - [글 전체 보기](/posts.html)
 - [개인정보처리방침](/privacy.html)
+- [면책조항](/disclaimer.html)

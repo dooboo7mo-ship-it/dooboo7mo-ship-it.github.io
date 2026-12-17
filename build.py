@@ -12,7 +12,8 @@
   _src/pages/*.md   고정 페이지 (about, contact, privacy ...)
   assets/           css, 이미지, 파비콘 (직접 관리)
   생성물            index.html, posts/*.html, about.html, contact.html,
-                    privacy.html, posts.html, sitemap.xml, robots.txt, rss.xml, ads.txt
+                    privacy.html, disclaimer.html, posts.html, sitemap.xml,
+                    robots.txt, rss.xml, ads.txt(애드센스 게시자 ID 입력 시)
 """
 import html
 import os
@@ -60,6 +61,7 @@ NAV = [
     ("/about.html", "블로그 소개"),
     ("/contact.html", "문의"),
     ("/privacy.html", "개인정보처리방침"),
+    ("/disclaimer.html", "면책조항"),
 ]
 
 POSTS_PER_PAGE = 20
@@ -343,7 +345,7 @@ def page_shell(*, title, description, canonical, content, og_type="website",
     <p class="footer-brand"><strong>{esc(SITE['name'])}</strong> — {esc(SITE['tagline'])}</p>
     <nav class="footer-nav" aria-label="바닥 메뉴">
       <a href="/">홈</a><a href="/posts.html">글 전체</a><a href="/tools.html">계산기 모음</a><a href="/about.html">블로그 소개</a>
-      <a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/rss.xml">RSS</a>
+      <a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/disclaimer.html">면책조항</a><a href="/rss.xml">RSS</a>
     </nav>
     <p class="footer-note">본 블로그의 글은 공식 자료와 제조사 안내를 확인해 정리한 정보이며, 차량·가전의 최종 판단은 차종별 취급설명서와 전문 정비사 확인을 우선하세요.</p>
     <p class="copy">© {datetime.now().year} {esc(SITE['name'])}. All rights reserved.</p>
@@ -645,22 +647,22 @@ def build_tools_page(posts):
 </section>""")
     content = f"""<div class="wrap section">
   <h1 class="page-title">계산기 모음</h1>
-  <p class="page-desc">겨울 집 관리에 바로 쓰는 계산기 3종입니다. 숫자를 움직이면 그 자리에서 결과가 바뀝니다. 계산에 쓴 공식과 근거는 각 계산기 아래의 가이드 글에 정리해 두었습니다.</p>
+  <p class="page-desc">겨울 집 관리에 바로 쓰는 계산기 5종입니다. 숫자를 움직이면 그 자리에서 결과가 바뀝니다. 보일러 난방비 절약, 가습기 3종 유지비, 수도 동파·누수 감면, 공회전 예열 연료비, 자동차보험 특약 절약까지 계산에 쓴 공식과 근거는 각 계산기 아래의 가이드 글에 정리해 두었습니다.</p>
   <nav class="calc-index" aria-label="계산기 바로가기">{index}</nav>
   {''.join(sections)}
   <p class="calc-note" style="margin-top:26px">계산 결과는 입력한 조건에 따른 참고치입니다. 전기요금·수도요금 단가는 우리 집 고지서와 관할 사업소 요금표로 확인하고, 기기 설정은 제품 취급설명서를 우선하세요.</p>
 </div>"""
     jsonld = (
         '<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage",'
-        '"name":"계산기 모음","description":"보일러 난방비·가습기 유지비·수도 동파 감면 계산기 모음",'
+        '"name":"계산기 모음","description":"보일러 난방비·가습기 유지비·수도 동파 감면·공회전 예열 연료비·자동차보험 특약 절약 계산기 모음",'
         f'"url":"{SITE["url"]}/tools.html","inLanguage":"ko-KR",'
         f'"isPartOf":{{"@type":"WebSite","name":"{SITE["name"]}","url":"{SITE["url"]}/"}}}}</script>'
     )
     return page_shell(
-        title=f"계산기 모음 — 난방비·가습기 유지비·수도 동파 감면 계산기 | {SITE['name']}",
+        title=f"계산기 모음 — 난방비·가습기·수도 동파·예열 연료비·자동차보험 절약 계산기 | {SITE['name']}",
         description=(
-            "보일러 난방비 절약, 가습기 3종(초음파·가열식·기화식) 유지비 비교, 수도계량기 동파 방지 물 틀기 "
-            "요금과 누수 감면 예상액을 바로 계산하는 도구 모음입니다."
+            "보일러 난방비 절약, 가습기 3종 유지비, 수도계량기 동파 방지·누수 감면, 겨울철 공회전 예열 연료비, "
+            "자동차보험 갱신 특약 절약까지 5가지 계산기를 한곳에서 바로 계산하는 도구 모음입니다."
         ),
         canonical=SITE["url"] + "/tools.html", content=content, jsonld=jsonld,
     )
@@ -715,13 +717,19 @@ def write_robots():
 
 
 def write_ads_txt():
-    txt = (
-        "# ads.txt — 구글 애드센스 승인 후 아래 안내에 따라 한 줄을 추가하세요.\n"
-        "# 형식: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n"
-        "# 'pub-' 뒤에는 애드센스 계정의 게시자 ID(숫자)를 넣고, 위 예시 줄은 지웁니다.\n"
-        "# 애드센스 > 사이트 > ads.txt 관리 화면에서 제공하는 값을 그대로 쓰면 됩니다.\n"
-    )
-    (ROOT / "ads.txt").write_text(txt, encoding="utf-8")
+    """애드센스 ads.txt — 게시자 ID(SITE["adsense_client"])가 있을 때만 실제 레코드를 배포한다.
+
+    승인·발급 전에는 레코드 없는 주석 전용 파일을 두지 않고 ads.txt를 배포하지 않는다(404가 정상).
+    애드센스 화면에서 받은 게시자 ID를 SITE["adsense_client"]에 넣고 다시 빌드하면
+    google.com, pub-…, DIRECT, f08c47fec0942fa0 한 줄이 생성된다.
+    """
+    client = SITE.get("adsense_client", "")
+    pub = client[3:] if client.startswith("ca-") else client
+    path = ROOT / "ads.txt"
+    if not pub:
+        path.unlink(missing_ok=True)
+        return
+    path.write_text(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
 
 
 def write_rss(posts):

@@ -45,7 +45,7 @@ faq:
 | --- | --- |
 | `build.py` | 생성기. 사이트 설정(SITE), 머리말 해석, 마크다운 변환, HTML·sitemap·rss 생성 |
 | `_src/posts/*.md` | 글 원본 |
-| `_src/pages/*.md` | 고정 페이지(about, contact, privacy). `slug`가 파일명이 됨 |
+| `_src/pages/*.md` | 고정 페이지(about, contact, privacy, disclaimer). `slug`가 파일명이 됨 |
 | `assets/css/style.css` | 반응형 스타일(외부 라이브러리 없음) |
 | `assets/images/` | 글 이미지, `og-default.jpg`, `apple-touch-icon.png` |
 | `assets/favicon.svg` | 사이트 아이콘 |
@@ -53,7 +53,8 @@ faq:
 ## 생성물
 
 `index.html`, `posts.html`, `posts/<slug>.html`, `about.html`, `contact.html`, `privacy.html`,
-`sitemap.xml`, `robots.txt`, `rss.xml`, `ads.txt`, `.nojekyll`
+`disclaimer.html`, `sitemap.xml`, `robots.txt`, `rss.xml`, `.nojekyll`
+(`ads.txt`는 애드센스 게시자 ID를 `SITE["adsense_client"]`에 넣었을 때만 생성됩니다)
 
 ## 애드센스 켜는 방법
 
@@ -65,7 +66,7 @@ faq:
 ```
 
 자리(슬롯)는 글 상단·본문 중간·본문 하단 3곳이며, 채우지 않으면 `hidden` 상태로 출력되지 않습니다.
-`ads.txt`에도 애드센스가 안내하는 한 줄(`google.com, pub-..., DIRECT, f08c47fec0942fa0`)을 넣어 주세요.
+`adsense_client`를 채우고 빌드하면 `ads.txt`에 애드센스가 안내하는 한 줄(`google.com, pub-..., DIRECT, f08c47fec0942fa0`)이 자동 생성됩니다. 승인 전(값이 비어 있을 때)에는 레코드 없는 `ads.txt`를 배포하지 않습니다.
 
 ## 확인 명령
 
