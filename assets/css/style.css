@@ -102,13 +102,13 @@ h1,h2,h3,h4{color:var(--ink);line-height:1.35;letter-spacing:-.01em}
 .post-hero{margin:22px auto 26px}
 .post-hero img{border-radius:var(--radius);width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg-soft)}
 .post-body{font-size:1.02rem}
-.post-body h2{font-size:1.34rem;margin:36px 0 12px;padding-top:6px;border-top:1px solid var(--line)}
+.post-body h2{font-size:1.34rem;margin:40px 0 14px;padding-top:10px;border-top:1px solid var(--line)}
 .post-body h2:first-child{margin-top:6px;border-top:0}
-.post-body h3{font-size:1.1rem;margin:26px 0 8px;color:var(--brand-dark)}
-.post-body h4{font-size:1rem;margin:20px 0 6px}
-.post-body p{margin:0 0 15px}
-.post-body ul,.post-body ol{margin:0 0 16px;padding-left:1.3em}
-.post-body li{margin:0 0 7px}
+.post-body h3{font-size:1.1rem;margin:30px 0 10px;color:var(--brand-dark)}
+.post-body h4{font-size:1rem;margin:22px 0 8px}
+.post-body p{margin:0 0 18px}
+.post-body ul,.post-body ol{margin:0 0 18px;padding-left:1.3em}
+.post-body li{margin:0 0 8px}
 .post-body strong{color:var(--ink)}
 .post-body a{text-decoration:underline;text-underline-offset:2px}
 .post-body code{background:var(--bg-soft);padding:1px 5px;border-radius:5px;font-size:.9em}
@@ -116,10 +116,10 @@ h1,h2,h3,h4{color:var(--ink);line-height:1.35;letter-spacing:-.01em}
 .post-body blockquote p{margin:0;color:#3f4852}
 .post-body hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 .post-body img{border-radius:10px;margin:18px auto}
-.post-body figure{margin:22px 0}
+.post-body figure{margin:26px 0}
 .post-body figure img{display:block;margin:0 auto}
 .post-body figcaption{margin-top:8px;font-size:.86rem;line-height:1.6;color:var(--muted);text-align:center;word-break:keep-all}
-.post-body .table-wrap{overflow-x:auto;margin:8px 0 20px;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+.post-body .table-wrap{overflow-x:auto;margin:16px 0 24px;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
 .post-body table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:420px}
 .post-body th,.post-body td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .post-body thead th{background:var(--bg-soft);color:var(--ink);font-weight:700;white-space:nowrap}
@@ -156,12 +156,20 @@ h1,h2,h3,h4{color:var(--ink);line-height:1.35;letter-spacing:-.01em}
 /* 내부링크 목록: 모바일에서 손가락으로 누르기 쉽게 */
 .post-body li a{display:inline-block;padding:2px 0}
 @media(max-width:759px){
-  .post-body ul li{margin:0 0 5px}
+  .post-body{line-height:1.85}
+  .post-body p{margin:0 0 18px}
+  .post-body h2{margin:42px 0 14px;padding-top:12px}
+  .post-body h3{margin:32px 0 10px}
+  .post-body ul,.post-body ol{margin:0 0 18px}
+  .post-body ul li{margin:0 0 9px}
+  .post-body .table-wrap{margin:16px 0 24px}
+  .post-body figure{margin:28px 0}
+  .calc-box{margin:30px 0;padding:20px 14px}
   .post-body li a{display:inline-block;padding:6px 0}
 }
 
 /* 인터랙티브 계산기 위젯 */
-.calc-box{margin:26px 0;padding:20px 18px;background:#f4f9fa;border:1.5px solid #cde2e6;border-radius:var(--radius)}
+.calc-box{margin:30px 0;padding:22px 18px;background:#f4f9fa;border:1.5px solid #cde2e6;border-radius:var(--radius)}
 .calc-box h3{margin:0 0 4px;font-size:1.12rem;color:var(--brand-dark)}
 .calc-sub{margin:0 0 16px;font-size:.88rem;color:var(--muted)}
 .calc-grid{display:grid;gap:14px}
