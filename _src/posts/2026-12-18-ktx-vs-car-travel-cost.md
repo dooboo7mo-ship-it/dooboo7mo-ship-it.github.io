@@ -26,11 +26,11 @@ faq:
     a: 하이패스 홈페이지(hipass.co.kr)의 다자녀가구 통행료 할인 신청에서 하거나 한국도로공사 영업소를 방문해 신청합니다. 주민등록등본(상세)과 가족관계증명서, 자동차등록증(리스·렌트는 계약서)이 필요하고, 승인 문자를 받은 뒤부터 적용됩니다. 토요일·일요일·공휴일에 한국도로공사가 관리하는 고속도로를 달리고 부 또는 모가 탑승해야 하며, 자녀 3명 이상은 20%, 2명은 10%입니다.
 ---
 
-12월 셋째 주말, 아이 둘을 데리고 서울에서 부산까지 다녀온다고 해 보겠습니다. KTX 편도 2시간 40분이면 닿는 거리이고, 차로는 쉬는 시간을 빼고 4시간 30분에서 5시간입니다. 문제는 값입니다. 어른 둘에 아이 둘이면 KTX 왕복이 정가로 32만원을 넘고, 자차는 기름값과 통행료를 합쳐 15만원 안팎입니다. 그래서 "다자녀 할인을 받으면 KTX가 이기나?"라는 질문이 나옵니다.
+연말에 아이 둘 데리고 고향이나 부모님 댁에 다녀올 계획이시라면, 기차와 자동차 중 어느 쪽이 나을지 고민되실 것 같습니다. 12월 셋째 주말, 아이 둘을 데리고 서울에서 부산까지 다녀온다고 해 보겠습니다. KTX 편도 2시간 40분이면 닿는 거리이고, 차로는 쉬는 시간을 빼고 4시간 30분에서 5시간입니다. 문제는 값입니다. 어른 둘에 아이 둘이면 KTX 왕복이 정가로 32만원을 넘고, 자차는 기름값과 통행료를 합쳐 15만원 안팎입니다. 그래서 "다자녀 할인을 받으면 KTX가 이기나?"라는 질문이 나옵니다.
 
 답은 조건에 따라 갈립니다. 자녀가 초등학생이면 자차가 여전히 절반 수준이고, 만 6세 미만 쌍둥이처럼 유아가 무임이면 KTX가 거의 본전까지 따라붙습니다. 이 차이를 만드는 것은 세 가지입니다. 다자녀 할인이 어른 운임에만 붙는다는 점, 어린이·유아 운임이 따로 계산된다는 점, 그리고 2026년 9월 KTX와 SRT가 합쳐지면서 운임 자체가 평균 10% 내려간 점입니다.
 
-이 글은 2026년 12월에 적용되는 조건 그대로, ① 다자녀 행복 할인의 정확한 자격과 등록·예매 절차, ② 어린이·유아 운임 계산, ③ 자차 쪽 기름값·통행료·주차비, ④ 고속도로 다자녀 감면 10~20%까지 순서대로 정리했습니다. 중간에 있는 계산기는 구간과 인원, 유종과 연비를 넣으면 KTX 왕복과 자차 왕복을 나란히 놓고 어느 쪽이 얼마 더 저렴한지 바로 판정합니다.
+그래서 이 글은 2026년 12월에 적용되는 조건 그대로, ① 다자녀 행복 할인의 정확한 자격과 등록·예매 절차, ② 어린이·유아 운임 계산, ③ 자차 쪽 기름값·통행료·주차비, ④ 고속도로 다자녀 감면 10~20%까지 순서대로 정리했습니다. 중간에 있는 계산기는 구간과 인원, 유종과 연비를 넣으면 KTX 왕복과 자차 왕복을 나란히 놓고 어느 쪽이 얼마 더 저렴한지 바로 판정합니다.
 
 ## 먼저 결론 — 4인 가족 왕복 비용은 이렇게 갈립니다
 
@@ -146,7 +146,7 @@ faq:
 
 주차비는 지역에 따라 편차가 큽니다. 부산 해운대나 서울 도심 호텔은 1박에 2만~3만원을 받고, 가족 친척 집에 머물면 0원입니다. 이 금액이 3만원만 붙어도 서울~부산 왕복에서 자차와 KTX의 차이는 10만원에서 8만원으로 줄어듭니다.
 
-## 고속도로 통행료 감면 — 다자녀는 주말에만, 경차·전기차는 상시
+## 고속도로 통행료 감면은 다자녀는 주말에만, 경차·전기차는 상시입니다
 
 2026년 7월 28일 유료도로법 시행령이 바뀌면서 다자녀 가구 통행료 할인이 새로 생겼습니다. 다만 조건이 생각보다 까다롭습니다.
 
@@ -166,7 +166,7 @@ faq:
 
 금액으로 보면 이렇습니다. 서울~부산 왕복 통행료 37,200원에서 3자녀 20%면 7,400원, 2자녀 10%면 3,700원이 줄어듭니다. 기름값 11만원 앞에서는 작은 금액이지만, 1년에 열 번 왕복하면 7만원이 넘습니다. 신청 자체는 한 번이면 되니 해 두는 쪽이 낫습니다.
 
-## 계산기 — 우리 집 숫자로 바로 비교하기
+## 계산기로 우리 집 숫자에 맞춰 바로 비교해 보세요
 
 아래 계산기는 구간을 고르면 KTX 운임과 자차 거리·통행료가 자동으로 채워집니다. 유종과 연비, 유가, 주차비, 인원, 다자녀 할인 여부를 바꾸면 KTX 왕복과 자차 왕복이 동시에 다시 계산되고, 어느 쪽이 얼마 더 저렴한지 문장으로 판정합니다. 다자녀 조건(자녀 수, 동승 3명)이 맞지 않으면 할인을 적용하지 않고 그 이유를 표시합니다.
 
@@ -279,7 +279,7 @@ faq:
 </div>
 <script>(function(){var R={busan:[403,18600,54400],mokpo:[352,17200,48300],gangneung:[220,10700,27600],daejeon:[162,8200,21600]},F={gas:[1846,13],diesel:[1835,12],hybrid:[1846,15],lpg:[1178,9]};var route=document.getElementById('ft-route'),fare=document.getElementById('ft-fare'),km=document.getElementById('ft-km'),toll=document.getElementById('ft-toll'),fuel=document.getElementById('ft-fuel'),kmpl=document.getElementById('ft-kmpl'),price=document.getElementById('ft-price'),tdisc=document.getElementById('ft-tolldisc'),park=document.getElementById('ft-park'),adult=document.getElementById('ft-adult'),child=document.getElementById('ft-child'),infant=document.getElementById('ft-infant'),disc=document.getElementById('ft-disc');function n(x){return Math.round(x).toLocaleString('ko-KR');}function won(x){return n(x)+'원';}function fr(v){var r=v%100;return v-r+(r>50?100:0);}function calc(){var a=+adult.value,c=+child.value,i=+infant.value,f=+fare.value,d=+disc.value,pax=a+c+i,kids=c+i,rate=0,msg='';if(d>0){if(pax<3){msg='등록 가족 3명 이상(어른 1명 포함)이 함께 타야 다자녀 할인이 적용됩니다. 지금은 '+pax+'명이라 정가로 계산했습니다.';}else if(d>=0.5&&kids<3){msg='3자녀 50%는 만 25세 미만 자녀 3명 이상 등록 가정에만 적용됩니다. 지금은 자녀 '+kids+'명이라 정가로 계산했습니다.';}else if(d>0&&kids<2){msg='2자녀 30%는 만 25세 미만 자녀 2명 이상 등록 가정에만 적용됩니다. 지금은 자녀 '+kids+'명이라 정가로 계산했습니다.';}else{rate=d;}}var af=rate>0?fr(f*(1-rate)):f,cf=fr(f*0.5),ktx=(a*af+c*cf)*2,full=(a*f+c*cf)*2;var k=+km.value,t=+toll.value,fv=F[fuel.value],kpl=+kmpl.value,pr=+price.value,pk=+park.value,tr=+tdisc.value;var liters=k*2/kpl,fuelCost=fr(liters*pr),tollFull=t*2,tollCost=fr(tollFull*(1-tr)),car=fuelCost+tollCost+pk;var diff=car-ktx;var parts=[];if(a>0){parts.push('어른 '+a+'명 '+(rate>0?won(af):won(f)));}if(c>0){parts.push('어린이 '+c+'명 '+won(cf));}if(i>0){parts.push('유아 '+i+'명 무임');}document.getElementById('ft-fare-val').textContent=won(f);document.getElementById('ft-km-val').textContent=n(k)+'km';document.getElementById('ft-toll-val').textContent=won(t);document.getElementById('ft-kmpl-val').textContent=kpl.toFixed(1)+'km/L';document.getElementById('ft-price-val').textContent=won(pr);document.getElementById('ft-park-val').textContent=won(pk);document.getElementById('ft-adult-val').textContent=a+'명';document.getElementById('ft-child-val').textContent=c+'명';document.getElementById('ft-infant-val').textContent=i+'명';document.getElementById('ft-ktx').textContent=won(ktx);document.getElementById('ft-car').textContent=won(car);var vd;if(Math.abs(diff)<1000){vd='거의 같음';}else if(diff>0){vd='KTX '+won(diff);}else{vd='자차 '+won(-diff);}document.getElementById('ft-verdict').textContent=vd;document.getElementById('ft-per').textContent=pax>0?won(ktx/pax):'-';var de='KTX 왕복 '+won(ktx)+' ('+parts.join('·')+') / 자차 왕복 '+won(car)+' = 기름값 '+won(fuelCost)+'(연료 '+liters.toFixed(1)+'L) + 통행료 '+won(tollCost)+' + 주차비 '+won(pk);document.getElementById('ft-detail').textContent=de;var dn;if(rate>0){dn='다자녀 할인으로 왕복 '+won(full-ktx)+' 절감했습니다. 정가 기준 왕복 '+won(full)+'입니다. 주말·인기 시간대는 할인 좌석이 일찍 동나므로 출발 2개월 전에 잡으세요.';}else if(msg){dn=msg;}else{dn='할인을 선택하면 다자녀 행복 적용 금액으로 다시 계산합니다. 등록 가족 3명 이상이 함께 타야 합니다.';}if(tr>0){dn+=' 통행료는 '+(tr*100)+'% 감면해 '+won(tollFull-tollCost)+'을 뺐습니다(정상 '+won(tollFull)+').';}document.getElementById('ft-disc-note').textContent=dn;}function preset(){var v=route.value,r=R[v];if(r){fare.value=r[2];km.value=r[0];toll.value=r[1];}calc();}route.addEventListener('change',preset);fare.addEventListener('input',function(){route.value='custom';calc();});km.addEventListener('input',function(){route.value='custom';calc();});toll.addEventListener('input',function(){route.value='custom';calc();});fuel.addEventListener('change',function(){var d=F[fuel.value];kmpl.value=d[1];price.value=d[0];calc();});kmpl.addEventListener('input',calc);price.addEventListener('input',calc);tdisc.addEventListener('change',calc);park.addEventListener('input',calc);adult.addEventListener('input',calc);child.addEventListener('input',calc);infant.addEventListener('input',calc);disc.addEventListener('change',calc);calc();})();</script>
 
-## 구간별로 다시 놓고 보면 — 어디서 갈리나
+## 구간별로 다시 놓고 보면 어디서 갈릴까요
 
 계산기 기본값(부모 2명·어린이 2명·2자녀 30%)으로 네 구간을 돌려 본 결과입니다. 자차는 휘발유 13km/L, 경유 12km/L, 하이브리드 15km/L, 주차비 0원 기준입니다.
 
@@ -305,7 +305,7 @@ faq:
 
 정리하면 이렇습니다. 혼자 가면 KTX, 둘이 가면 차, 아이가 어리면 다시 KTX, 아이가 초등학생이면 차입니다. 다자녀 할인은 이 순서를 뒤집는 카드가 아니라, 유아 무임 가정에서 KTX를 자차 수준까지 끌어내리는 카드입니다.
 
-## 숫자에 안 잡히는 것 — 운전 9시간과 눈길
+## 숫자에 안 잡히는 운전 9시간과 눈길도 함께 보세요
 
 서울~부산 왕복은 도로에서만 9시간 안팎입니다. 정체가 심한 금요일 저녁에 나서면 편도 6시간이 되는 날도 있습니다. 아이 둘을 태운 5시간 운전은 기름값 15만원보다 큰 비용일 수 있습니다. 반대로 기차는 역까지 가는 시간과 대기까지 합쳐 문전에서 문전까지 4시간 안팎이고, 그 시간에 아이와 이야기를 하거나 책을 읽을 수 있습니다.
 
@@ -313,7 +313,7 @@ faq:
 
 12월이라는 계절도 무시할 수 없습니다. 눈이 오면 고속도로 정체가 길어지고, 영동·중앙고속도로 일부 구간은 결빙으로 서행이 반복됩니다. 기차는 눈에도 시간표를 크게 벗어나지 않습니다. 연말 주말에 날씨가 나쁘다는 예보가 있다면, 돈이 조금 더 들어도 기차를 고르는 판단이 합리적일 수 있습니다.
 
-## 우리 집에 맞는 선택 — 다섯 줄 체크
+## 우리 집에 맞는 선택은 다섯 줄로 체크해 보세요
 
 - 자녀가 만 6세 미만 둘이다 → KTX 왕복이 자차와 비슷해진다. 시간까지 넣으면 KTX 쪽이 낫다.
 - 자녀가 초등학생 이상이다 → 같은 돈이면 자차. 주차비가 3만원을 넘고 시내 이동이 많다면 다시 계산한다.
@@ -321,7 +321,7 @@ faq:
 - 눈 예보가 있거나 왕복 8시간 운전이 부담스럽다 → KTX.
 - 아직 다자녀 등록을 안 했다 → 정부24에서 10분이면 끝난다. 다음 여행 전에 해 두면 어른 운임 30%가 왕복 내내 붙는다.
 
-마지막으로 한 가지만 더. 다자녀 행복은 1일 2회, 한 달 8회까지입니다. 주말마다 왕복하면 월 8회를 금방 채웁니다. 한도를 넘기면 그때부터는 정가이므로, 한 달에 네 번 이상 왕복할 계획이라면 N카드나 정기권 쪽을 함께 견줘 보세요. 코레일+의 N카드는 이용 구간과 기간, 횟수를 미리 지정해 KTX 운임을 15~40% 깎는 상품인데, 다자녀 할인과 중복되지 않으므로 둘 중 유리한 하나를 고르는 문제입니다.
+마지막으로 한 가지만 더. 다자녀 행복은 1일 2회, 한 달 8회까지입니다. 주말마다 왕복하면 월 8회를 금방 채웁니다. 한도를 넘기면 그때부터는 정가이므로, 한 달에 네 번 이상 왕복할 계획이라면 N카드나 정기권 쪽을 함께 견줘 보세요. 코레일+의 N카드는 이용 구간과 기간, 횟수를 미리 지정해 KTX 운임을 15~40% 깎는 상품인데, 다자녀 할인과 중복되지 않으므로 둘 중 유리한 하나를 고르는 문제입니다. 아이들과의 여행이 즐거운 기억으로 남도록, 가는 길도 편하고 안전하게 다녀오시길 바라겠습니다.
 
 ## 참고자료
 

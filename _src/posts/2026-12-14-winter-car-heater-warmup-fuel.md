@@ -25,11 +25,11 @@ faq:
     a: 열선입니다. 전기차는 엔진 폐열이 없어 PTC 히터로 공기를 데우며, 이때 배터리 전력을 직접 써서 겨울철 전비가 최대 30%까지 나빠질 수 있습니다. 현대차 전기차 취급설명서도 난방을 줄이고 열선시트를 쓰면 주행거리 향상에 도움이 된다고 안내합니다. 히터 온도를 조금 낮추고 열선시트·핸들 열선을 함께 쓰는 조합이 유리합니다.
 ---
 
-겨울 아침 7시, 등원과 출근 시간이 겹치는 날이면 5분은 더 아깝습니다. 그런데도 주차장에서 시동을 걸고 5분을 세운 뒤 차에 오릅니다. 히터는 아직 미지근하고 시트는 차갑습니다. 이 5분 동안 차는 0km를 달리면서 기름을 태웁니다. 반대로 시동 후 30초 만에 천천히 출발하면, 히터는 비슷한 시점에 따뜻해지고 미션 오일과 타이어까지 함께 데워집니다.
+아침마다 시동을 걸고 히터가 따뜻해지기를 기다리며 떨고 계시다면, 이 글이 조금 도움이 되실 거예요. 겨울 아침 7시, 등원과 출근 시간이 겹치는 날이면 5분은 더 아깝습니다. 그런데도 주차장에서 시동을 걸고 5분을 세운 뒤 차에 오릅니다. 히터는 아직 미지근하고 시트는 차갑습니다. 이 5분 동안 차는 0km를 달리면서 기름을 태웁니다. 반대로 시동 후 30초 만에 천천히 출발하면, 히터는 비슷한 시점에 따뜻해지고 미션 오일과 타이어까지 함께 데워집니다.
 
 궁금한 것은 두 가지입니다. **히터를 틀면 연비가 떨어지는가**, 그리고 **5분 공회전 예열은 얼마짜리 습관인가**. 결론부터 말하면 히터는 거의 공짜에 가깝고, 열선시트는 시간당 200원 안쪽이며, 가장 비싼 것은 예열 자체입니다.
 
-이 글은 2026년 11월 전국 평균 유가(보통휘발유 1,854.67원/L, 경유 1,841.44원/L)를 기준으로, 장치별 시간당 연료비와 공회전 5분의 실제 손실을 숫자로 비교했습니다. 겨울철 시야 관리(성에·김서림)와 배터리·타이어 공기압은 아래 글에서 따로 다뤘습니다.
+그래서 이 글은 2026년 11월 전국 평균 유가(보통휘발유 1,854.67원/L, 경유 1,841.44원/L)를 기준으로, 장치별 시간당 연료비와 공회전 5분의 실제 손실을 숫자로 비교했습니다. 겨울철 시야 관리(성에·김서림)와 배터리·타이어 공기압은 아래 글에서 따로 다뤘습니다.
 
 **함께 보면 좋은 글**
 
@@ -61,7 +61,7 @@ faq:
 
 > 표의 공회전 첫 1분 값은 1분 측정치를 1시간으로 단순 환산한 것입니다. 실제로 1시간 내내 그 속도로 연료가 새지는 않지만, 냉간 첫 1분이 얼마나 무거운지 보여 주는 숫자입니다. ‘겨울 4개월’은 한 달에 20일 운전한다고 보고 80일로 계산했습니다.
 
-## 히터가 공짜에 가까운 이유 — 버려질 열을 다시 씁니다
+## 히터가 거의 공짜인 이유는 버려질 열을 다시 쓰기 때문입니다
 
 내연기관은 연료를 태워 열을 만들고, 그 열의 상당 부분은 엔진을 식히는 냉각수로 갑니다. 뜨거워진 냉각수는 라디에이터로 가기 전에 히터코어를 한 번 거치는데, 여기에 송풍 팬으로 바람을 통과시키면 따뜻한 공기가 나옵니다. 히터를 켠다고 연료를 추가로 태우는 장치가 따로 없는 이유입니다.
 
@@ -79,7 +79,7 @@ faq:
   <figcaption>시동 직후에는 히터 다이얼을 낮게 두고 열선시트로 몸을 데웁니다. 앞유리는 성에가 걷힌 아래쪽부터 시야가 열립니다.</figcaption>
 </figure>
 
-## 열선시트·핸들 열선 — 시간당 100~200원, 5분 공회전보다 쌉니다
+## 열선시트와 핸들 열선은 시간당 100~200원으로 5분 공회전보다 쌉니다
 
 열선은 엔진 폐열이 아니라 발전기 전기를 씁니다. 전기를 더 쓰면 발전기를 돌리는 부하가 늘어 연료가 조금 더 들기 때문에, "히터보다 열선이 연비에 나쁘다"는 말이 여기서 나옵니다. 다만 그 차이는 생각보다 작습니다.
 
@@ -99,9 +99,9 @@ faq:
 
 전기차와 하이브리드는 계산이 다릅니다. 엔진 폐열이 없거나 부족해 PTC 히터로 공기를 데우면 배터리 전력을 직접 씁니다. 전기차는 겨울철 전비가 최대 30%까지 나빠질 수 있고, 하이브리드는 히터 사용 시 연비가 평균 10~17% 떨어진다는 연구 결과가 있습니다. 이 경우에는 히터 온도를 낮추고 열선시트를 함께 쓰는 조합이 정답입니다. 현대차 전기차 취급설명서도 겨울철에는 난방을 줄이고 열선시트를 쓰면 주행거리에 도움이 된다고 안내합니다.
 
-## 공회전 예열 5분 vs 주행 예열 — 숫자로 비교하면
+## 공회전 예열 5분과 주행 예열을 숫자로 비교하면
 
-교통안전공단이 2013년 중형 2,000cc 차량으로 시험한 결과, 시동 직후(냉간) 공회전 1분에 59.1cc, 수온이 오른 뒤 주행 중 공회전 1분에 16.5cc의 연료가 소모됐습니다. 같은 공회전인데 냉간일 때 3.6배입니다. 엔진이 정상 온도에 빨리 도달할수록 연료가 덜 든다는 뜻이고, 제자리 공회전은 엔진 부하가 낮아 그 도달이 가장 느린 방법입니다.
+실제로 교통안전공단이 2013년 중형 2,000cc 차량으로 시험한 결과, 시동 직후(냉간) 공회전 1분에 59.1cc, 수온이 오른 뒤 주행 중 공회전 1분에 16.5cc의 연료가 소모됐습니다. 같은 공회전인데 냉간일 때 3.6배입니다. 엔진이 정상 온도에 빨리 도달할수록 연료가 덜 든다는 뜻이고, 제자리 공회전은 엔진 부하가 낮아 그 도달이 가장 느린 방법입니다.
 
 | 항목 | 공회전 5분 예열 | 시동 30초 후 주행 예열 |
 | --- | --- | --- |
@@ -119,7 +119,7 @@ faq:
 
 주의할 점이 하나 있습니다. **아파트 지하주차장처럼 밀폐된 공간에서의 장시간 공회전은 연료 문제가 아니라 안전 문제입니다.** 배기가스가 실내로 들어오면 일산화탄소 중독 위험이 있습니다. 지하주차장에서는 예열을 길게 하지 말고 바로 출발하세요.
 
-## 그래도 예열이 필요한 세 가지 경우
+## 그래도 예열이 필요한 세 가지 경우가 있습니다
 
 예열을 다 없애라는 이야기는 아닙니다. 다음 세 경우는 시간을 쓰는 것이 맞습니다.
 
@@ -127,7 +127,7 @@ faq:
 2. **영하 10도 이하이거나 오래된 디젤 차량**: 오일 점도가 높고 냉각수 온도가 쉽게 오르지 않아 30초~1분 정도가 도움이 됩니다. 다만 5분을 채울 이유는 없습니다.
 3. **아이를 태우고 출발할 때**: 안전벨트를 채우고, 아이 손이 차가운 시트에 닿지 않도록 열선시트를 먼저 켜는 정도면 충분합니다. 실내 온도는 21~23도를 목표로 하세요.
 
-## 기온별 아침 출발 요령
+## 기온별 아침 출발 요령을 이렇게 정해 두세요
 
 | 기온 | 공회전 | 히터 | 열선 |
 | --- | --- | --- | --- |
@@ -136,7 +136,7 @@ faq:
 | -10℃ 이하 | 1분 이내 | 팬 최소로 시작해 서서히 | 시트+핸들 먼저, 유리 열선은 자동 꺼짐 확인 |
 | 성에·결빙 | 시야 확보 시간은 별도 | 제빙 후 켜기 | 앞유리 열선 있는 차는 적극 활용 |
 
-## 계산기 — 우리 집 아침 예열 비용은 얼마일까
+## 계산기로 우리 집 아침 예열 비용을 계산해 보세요
 
 표의 숫자를 우리 차와 우리 유가로 바꿔 보고 싶다면 아래 계산기를 쓰면 됩니다. ①번은 예열 시간과 유가를 넣어 버리는 연료비를, ②번은 히터·열선을 켠 하루 비용을 계산합니다. 두 값을 나란히 보면 어디서 줄여야 하는지 바로 보입니다.
 
@@ -227,7 +227,7 @@ faq:
 </div>
 <script>(function(){var m=document.getElementById('wu-min'),d=document.getElementById('wu-days'),r=document.getElementById('wu-rate'),p=document.getElementById('wu-price'),k=document.getElementById('wu-km'),h=document.getElementById('wu-heat'),s=document.getElementById('wu-seats'),w=document.getElementById('wu-wheel'),g=document.getElementById('wu-glass');function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}function L(n){var r=n<0.1?Math.round(n*1000)/1000:Math.round(n*100)/100;return r.toLocaleString('ko-KR')+'L';}function num(n){return Math.round(n).toLocaleString('ko-KR');}function u1(){var mi=+m.value,da=+d.value,ra=+r.value,pr=+p.value,km=+k.value;document.getElementById('wu-min-val').textContent=mi+'분';document.getElementById('wu-days-val').textContent=da+'일';document.getElementById('wu-rate-val').textContent=ra.toFixed(1)+'L/시간';document.getElementById('wu-price-val').textContent=num(pr)+'원/L';document.getElementById('wu-km-val').textContent=km+'km/L';var once=mi/60*ra,cost=once*pr,mon=once*da,mcost=mon*pr,win=once*80,wcost=win*pr,dist=mon*km;document.getElementById('wu-once').textContent=L(once)+' · '+won(cost);document.getElementById('wu-month').textContent=L(mon)+' · '+won(mcost);document.getElementById('wu-winter').textContent=L(win)+' · '+won(wcost);document.getElementById('wu-dist').textContent=num(dist)+'km';document.getElementById('wu-note').textContent='하루 '+mi+'분씩 한 달 '+da+'일을 세우면 '+L(mon)+'를 버립니다. '+num(pr)+'원/L 기준 약 '+won(mcost)+'이고, 겨울 4개월(80일)이면 '+L(win)+'·약 '+won(wcost)+'입니다. 같은 연료로 '+num(dist)+'km를 달릴 수 있는 양입니다.';u2();}function u2(){var pr=+p.value,hh=+h.value,se=+s.value,wh=+w.value,gm=+g.value,da=+d.value,mi=+m.value;document.getElementById('wu-heat-val').textContent=hh+'시간';document.getElementById('wu-seats-val').textContent=se+'석';document.getElementById('wu-wheel-val').textContent=wh?'켬':'끔';document.getElementById('wu-glass-val').textContent=gm+'분';var hl=hh*0.025,sl=se*100*hh/1000,wl=wh*50*hh/1000,gl=gm/60*0.8,hc=hl*pr,sc=sl*pr,wc=wl*pr,gc=gl*pr,wire=sc+wc+gc,day=hc+wire,once=+m.value/60*+r.value*pr;document.getElementById('wu-heatcost').textContent=won(hc);document.getElementById('wu-wirecost').textContent=won(wire);document.getElementById('wu-day').textContent=won(day);document.getElementById('wu-month2').textContent=won(day*da);document.getElementById('wu-note2').textContent='히터 '+hh+'시간은 '+L(hl)+'(약 '+won(hc)+'), 열선은 '+L(sl+wl+gl)+'(약 '+won(wire)+')입니다. '+(once>0?'①의 예열 1회('+mi+'분, 약 '+won(once)+')와 비교하면 히터와 열선을 모두 켠 하루가 그 '+(day/once).toFixed(1)+'배이고, 히터만 보면 '+Math.round(hc/once*100)+'%입니다.':'①에서 예열 시간을 0분으로 두면 비교할 공회전 비용이 없습니다.');}m.addEventListener('input',u1);d.addEventListener('input',u1);r.addEventListener('input',u1);p.addEventListener('input',u1);k.addEventListener('input',u1);h.addEventListener('input',u2);s.addEventListener('input',u2);w.addEventListener('input',u2);g.addEventListener('input',u2);u1();})();</script>
 
-## 계산 결과 읽는 법 — 세 가지 시나리오
+## 계산 결과는 세 가지 시나리오로 읽어 보세요
 
 기본값(하루 5분, 한 달 20일, 1.5L/시간, 1,855원/L, 12km/L)으로 계산하면 이렇습니다.
 
@@ -237,7 +237,7 @@ faq:
 
 즉 아침에 줄일 대상은 히터가 아니라 **세워 두는 시간**입니다. 예열을 5분에서 30초로 줄이면 같은 난방을 하면서 하루 200원 안쪽, 겨울에 1만 원 이상이 남습니다. 반대로 히터를 아끼려고 끄면 47원을 아끼는 대신 유리 김서림과 추위로 안전을 잃습니다. 우선순위가 분명합니다.
 
-## 겨울 연비가 10~20% 떨어지는 진짜 이유
+## 겨울 연비가 10~20% 떨어지는 진짜 이유는 온도입니다
 
 "히터 때문에 겨울 연비가 나빠진다"는 말은 절반만 맞습니다. 겨울철 실연비는 여름보다 10~20% 낮게 나오는 것이 정상 범위인데, 그 손실의 대부분은 난방 장치가 아니라 온도에서 옵니다.
 
@@ -250,7 +250,7 @@ faq:
 
 그래서 겨울 연비를 볼 때는 여름과 비교하지 말고, 작년 같은 달과 비교하는 편이 정확합니다. 그리고 줄일 수 있는 것부터 줄이면 됩니다. 냉간 구간은 주행 패턴으로, 공기압은 공짜로 되찾을 수 있습니다.
 
-## 오늘부터 바꿀 여덟 가지
+## 오늘부터 바꿀 여덟 가지 습관
 
 - [ ] 시동 후 30초(영하 10도 이하 1분) 안에 출발하고, 처음 3~5분은 2,000rpm 아래로 천천히 달리기
 - [ ] 성에가 없으면 공회전을 길게 하지 않기 — 시야 확보는 스크레이퍼로
@@ -261,7 +261,7 @@ faq:
 - [ ] 한 달에 한 번 타이어 공기압을 권장압까지 채우기
 - [ ] 지하주차장에서는 예열하지 않고 바로 출발하기
 
-겨울 아침 5분은 하루 230원, 겨울 1만 8천 원입니다. 금액보다 중요한 것은 그 5분이 히터를 따뜻하게 만들지도, 시트를 데우지도 못한다는 점입니다. 시동을 걸고 30초 뒤 천천히 출발하는 것만으로 같은 돈을 아끼고, 더 빨리 따뜻해지는 차를 얻을 수 있습니다.
+겨울 아침 5분은 하루 230원, 겨울 1만 8천 원입니다. 금액보다 중요한 것은 그 5분이 히터를 따뜻하게 만들지도, 시트를 데우지도 못한다는 점입니다. 시동을 걸고 30초 뒤 천천히 출발하는 것만으로 같은 돈을 아끼고, 더 빨리 따뜻해지는 차를 얻을 수 있습니다. 이번 겨울 아침, 따뜻한 차 안에서 가족 모두 안전하게 출발하시길 바라겠습니다.
 
 ## 참고한 자료
 

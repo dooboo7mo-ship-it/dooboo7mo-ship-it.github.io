@@ -25,11 +25,11 @@ faq:
     a: 받을 수 없습니다. 휴대전화·태블릿 앱으로 화면을 쓰는 방식은 모든 보험사가 제외합니다. 차량에 고정 장착된 영상기록장치만 인정되고, 가입할 때 자동차번호판과 실내 장착 사진을 각 1매 등록해야 합니다. 보험기간 중 블랙박스가 고장 나거나 교체되면 보험사에 알려야 하며, 사고 때 영상을 제출하지 않으면 할인받은 보험료를 돌려줘야 합니다.
 ---
 
-12월은 자동차보험 만기가 몰리는 달입니다. 갱신 안내 문자가 오면 지난해 낸 금액과 몇만 원 차이 나는지만 보고 넘기기 쉽습니다. 그런데 2026년에는 그 몇만 원이 반드시 오른 금액입니다. 5년 만에 요율이 인상됐기 때문입니다.
+연말에 자동차보험 갱신 안내 문자를 받으면 괜히 한숨부터 나오곤 합니다. 특히 12월은 자동차보험 만기가 몰리는 달입니다. 갱신 안내 문자가 오면 지난해 낸 금액과 몇만 원 차이 나는지만 보고 넘기기 쉽습니다. 그런데 2026년에는 그 몇만 원이 반드시 오른 금액입니다. 5년 만에 요율이 인상됐기 때문입니다.
 
 2026년 개인용 자동차보험료는 삼성화재·현대해상이 1.4%, DB손해보험·KB손해보험이 1.3% 올렸습니다. 2021년 이후 5년 만의 인상입니다. 2024년 기준 평균 보험료 69만 2,000원에 이 비율을 적용하면 연 9,000~9,700원입니다. 2026년 상반기 자동차보험 합산비율은 101.9%로 6년 만에 적자로 돌아섰고, 2027년 요율은 이 글을 쓰는 시점에 아직 공시되지 않았습니다.
 
-올라간 1%대를 되돌리는 방법은 요율이 아니라 **특약**에 있습니다. 같은 차, 같은 담보라도 어떤 특약을 넣고 빼느냐에 따라 60만~70만 원대 보험료가 10만 원 이상 갈립니다. 이 글은 2026년 12월 현재 삼성화재·현대해상·DB손해보험·KB손해보험 다이렉트 공식 안내 화면에 적힌 숫자만으로, 갱신 전에 확인할 특약 5가지와 조합 규칙을 정리했습니다. 겨울철 차량 점검은 아래 글에서 따로 다뤘습니다.
+그래서 올라간 1%대를 되돌리는 방법은 요율이 아니라 **특약**에 있습니다. 같은 차, 같은 담보라도 어떤 특약을 넣고 빼느냐에 따라 60만~70만 원대 보험료가 10만 원 이상 갈립니다. 이 글은 2026년 12월 현재 삼성화재·현대해상·DB손해보험·KB손해보험 다이렉트 공식 안내 화면에 적힌 숫자만으로, 갱신 전에 확인할 특약 5가지와 조합 규칙을 정리했습니다. 겨울철 차량 점검은 아래 글에서 따로 다뤘습니다.
 
 **함께 보면 좋은 글**
 
@@ -179,7 +179,7 @@ faq:
 
 단순 합산으로 기대한 17.2%(70만 원 → 57만 9,600원)와 5,525원 차이가 납니다. 더 중요한 것은 자녀 할인입니다. 0.1%는 700원이라 사실상 없는 것과 같습니다. 같은 조건에서 자녀 할인율만 10%로 바꿔 넣으면 납부액이 55만 원대로 내려갑니다. **특약을 많이 넣는 것보다, 우리 조건에서 실제로 큰 회사를 고르는 것이 먼저**라는 뜻입니다.
 
-## 계산기 — 우리 집 특약 조합은 얼마를 아껴 주나
+## 계산기로 우리 집 특약 조합의 절약액을 확인하세요
 
 아래 계산기는 위 표의 삼성화재 2026년 기준을 그대로 넣었습니다. 기본 보험료와 예상 주행거리, 티맵 점수, 자녀 나이, 블랙박스·첨단안전장치 유무를 고르면 가입 시 납부액과 만기 환급액, 실부담이 나옵니다.
 
@@ -267,7 +267,7 @@ faq:
 </div>
 <script>(function(){var b=document.getElementById('ic-base'),km=document.getElementById('ic-km'),sc=document.getElementById('ic-scope'),tm=document.getElementById('ic-tmap'),kd=document.getElementById('ic-kid'),cm=document.getElementById('ic-cam'),ad=document.getElementById('ic-adas');function num(n){return Math.round(n).toLocaleString('ko-KR');}function won(n){return num(n)+'원';}function man(n){return (n/10000).toLocaleString('ko-KR',{maximumFractionDigits:n%10000?1:0})+'만원';}var TMAP={own:[0,3.4,10.4,16.5],couple:[0,3.3,8.1,15.3],other:[0,1.2,7.3,11.5]};var KID={own:{none:0,fetus:16.0,k15:0.1,k618:1.1},couple:{none:0,fetus:16.0,k15:0.1,k618:1.1},other:{none:0,fetus:11.6,k15:0.1,k618:0.1}};var CAM=[0,1.7,3.1];var ADAS=[0,5.3,11.2,13.2];var MILE=[[1000,40],[2000,34],[3000,28],[4000,25],[5000,23],[6000,22],[7000,21],[8000,18],[9000,16],[10000,12],[11000,9],[12000,5],[13000,3],[14000,2],[15000,1]];function mileRate(d){for(var i=0;i<MILE.length;i++){if(d<=MILE[i][0])return MILE[i][1];}return 0;}function calc(){var base=+b.value,d=+km.value,s=sc.value,t=+tm.value,k=kd.value,c=+cm.value,a=+ad.value;document.getElementById('ic-base-val').textContent=man(base);document.getElementById('ic-km-val').textContent=num(d)+'km';var rT=TMAP[s][t],rK=KID[s][k],rC=CAM[c],rA=ADAS[a],rM=mileRate(d);var left=base,parts=[];if(rT>0){left*=1-rT/100;parts.push('티맵 '+rT+'%');}if(rK>0.05){left*=1-rK/100;parts.push('자녀 '+rK+'%');}if(rC>0){left*=1-rC/100;parts.push('블랙박스 '+rC+'%');}if(rA>0){left*=1-rA/100;parts.push('안전장치 '+rA+'%');}var pay=left,refund=pay*rM/100,net=pay-refund,sum=rT+rK+rC+rA+rM,plain=base*(1-sum/100),gap=net-plain;document.getElementById('ic-pay').textContent=won(pay);document.getElementById('ic-refund').textContent=rM>0?won(refund)+' ('+rM+'%)':'없음';document.getElementById('ic-net').textContent=won(net);document.getElementById('ic-save').textContent=won(base-net)+' ('+(net>0?(100-net/base*100).toFixed(1):'0')+'%)';document.getElementById('ic-detail').textContent=parts.length?'적용 특약: '+parts.join(' · ')+' → 납부액 '+won(pay)+(rM>0?', 만기 환급 '+won(refund):'')+'. 연환산 주행거리 '+num(d)+'km는 마일리지 '+(rM>0?rM+'% 구간':'환급 대상 아님(15,000km 초과)')+'입니다.':(rM>0?'선할인 특약이 없어 납부액이 할인 전과 같습니다. 마일리지 '+rM+'%만 만기에 환급됩니다.':'선택한 특약이 없습니다. ①②에서 조건을 골라 주세요.');document.getElementById('ic-gap').textContent=sum>0?'할인율을 단순히 더하면 '+sum.toFixed(1)+'%(→ '+won(plain)+')이지만, 차례로 곱하면 실부담은 '+won(net)+'입니다. '+(gap>0.5?'차이 '+won(gap)+'만큼 덜 깎입니다.':(gap<-0.5?'차이는 '+won(-gap)+'입니다.':'차이는 없습니다.'))+(rK>0&&rK<0.5?' 삼성화재는 35세 이상 부모의 만 1~5세 자녀가 0.1%라 자녀 할인 효과가 거의 없습니다. 같은 조건에서 현대해상 9~10%, KB 6.5~8.2%를 안내합니다.':''):'';}b.addEventListener('input',calc);km.addEventListener('input',calc);sc.addEventListener('change',calc);tm.addEventListener('change',calc);kd.addEventListener('change',calc);cm.addEventListener('change',calc);ad.addEventListener('change',calc);calc();})();</script>
 
-## 갱신 전에 확인할 여덟 가지
+## 갱신 전에 확인할 여덟 가지 항목
 
 - [ ] 마일리지 특약이 계약에 들어 있는지, 최초 주행거리 사진을 등록했는지 확인
 - [ ] 만기 45일 전 알림을 달력에 넣고 최종 계기판 사진(ODO) 촬영
@@ -280,7 +280,7 @@ faq:
 
 갱신 안내를 받으면 회사 사이트부터 열지 말고, 지금 계약의 특약 내역과 1년 주행거리부터 확인하세요. 보험다모아 비교는 만기 30일 이내에만 조회되고, 계약 체결은 45일 전부터 가능합니다. 비교 화면의 금액은 표준 조건이라 내 특약이 다 반영되지 않으니, 후보를 2~3개로 줄인 뒤 각 사 다이렉트에서 같은 담보·같은 특약으로 다시 견적을 내는 것이 마지막 단계입니다.
 
-올해 오른 1%대는 9,000원입니다. 특약 하나를 빠뜨리는 것이 그 몇 배입니다.
+올해 오른 1%대는 9,000원입니다. 특약 하나를 빠뜨리는 것이 그 몇 배입니다. 이번 갱신 때는 조금만 꼼꼼히 챙겨 보시고, 가족 모두 안전운전으로 보험료도 아끼시길 바라겠습니다.
 
 ## 참고한 자료
 
