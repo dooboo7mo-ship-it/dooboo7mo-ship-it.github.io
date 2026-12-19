@@ -337,7 +337,7 @@ def page_shell(*, title, description, canonical, content, og_type="website",
 <meta name="twitter:title" content="{esc(twitter_title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{image}">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261219-calc">
 {adsense_head()}
 {analytics_head()}
 {clarity_head()}
@@ -369,6 +369,7 @@ def page_shell(*, title, description, canonical, content, og_type="website",
     <p class="copy">© {datetime.now().year} {esc(SITE['name'])}. All rights reserved.</p>
   </div>
 </footer>
+<script src="/assets/js/calc-tools.js?v=20261219" defer></script>
 </body>
 </html>
 """
@@ -473,6 +474,129 @@ def card(post, featured=False):
 </article>"""
 
 
+# ---------------------------------------------------------------- 크몽 판매 중 템플릿 연결
+# 2026-12-19 라이브 확인(kmong.com/gig/<id>, HTTP 200·구매 버튼·판매중 표시)을 마친
+# 판매중 6건만 등록한다. 승인 전 상품·추정 URL은 절대 넣지 않는다.
+KMONG_PRODUCTS = {
+    "elementary-bundle": {
+        "url": "https://kmong.com/gig/911605",
+        "name": "예비초등 숫자·한글·연산 3종 합본 워크북",
+        "price": "오픈특가 5,000원",
+        "summary": "숫자사고력·한글 낱말·덧셈뺄셈 연산을 7일씩 3권(37쪽 PDF)으로 묶은 인쇄용 워크북입니다.",
+    },
+    "elementary-numbers": {
+        "url": "https://kmong.com/gig/911299",
+        "name": "예비초등 숫자사고력 7일 완성 워크북 (만 6~7세)",
+        "price": "5,000원",
+        "summary": "만 6~7세 예비초등 자녀가 숫자 비교·패턴·수 감각을 7일 동안 차근차근 익히는 인쇄용 워크북 PDF입니다.",
+    },
+    "elementary-hangul": {
+        "url": "https://kmong.com/gig/911486",
+        "name": "예비초등 한글 낱말 7일 완성 워크북 (만 6~7세)",
+        "price": "5,000원",
+        "summary": "만 6~7세 예비초등 자녀가 낱말 읽기와 쓰기를 7일 동안 연습하는 인쇄용 워크북 PDF입니다.",
+    },
+    "elementary-math": {
+        "url": "https://kmong.com/gig/911497",
+        "name": "예비초등 덧셈뺄셈 연산 7일 완성 워크북 (만 6~7세)",
+        "price": "5,000원",
+        "summary": "만 6~7세 예비초등 자녀가 10 이내·20 이내 덧셈뺄셈을 7일 동안 익히는 인쇄용 워크북 PDF입니다.",
+    },
+    "budget-excel": {
+        "url": "https://kmong.com/gig/911466",
+        "name": "2026 가계부·교육비·연말정산 자동계산 엑셀",
+        "price": "오픈특가 5,000원",
+        "summary": "수입·지출 가계부와 교육비, 연말정산 공제를 한 파일에서 자동 합계로 관리하는 엑셀 템플릿입니다.",
+    },
+    "office-lead-kit": {
+        "url": "https://kmong.com/gig/911682",
+        "name": "직장인 팀장 간트차트·예산안·주간보고·회의록 세트",
+        "price": "오픈특가 8,000원",
+        "summary": "간트차트, 사업 예산안, 주간업무보고, 회의록 서식을 한 세트로 묶은 직장인 실무 문서 패키지입니다.",
+    },
+}
+
+# 글(슬러그)별로 가장 자연스럽게 이어지는 판매중 상품 1개와 소개 문구.
+KMONG_CTA = {
+    "before-elementary-school-winter-desk-setup-2027": {
+        "product": "elementary-bundle",
+        "lead": "직접 표로 관리하고 싶으신 분을 위해, 초등 입학 전 겨울방학에 하루 7일씩 풀어 보는 예비초등 실전 워크북도 준비해 두었습니다.",
+    },
+    "boiler-heating-bill-settings-2026": {
+        "product": "budget-excel",
+        "lead": "줄인 난방비를 기록으로 이어 가고 싶으신 분을 위해, 매달 나가는 공과금과 생활비를 자동 합계로 관리하는 가계부 템플릿도 준비해 두었습니다.",
+    },
+    "winter-family-car-battery-tire-2026": {
+        "product": "budget-excel",
+        "lead": "정비비·보험료처럼 한 번에 나가는 차량 유지비를 기록으로 관리하고 싶으신 분을 위해, 항목별 자동 합계 가계부 템플릿도 준비해 두었습니다.",
+    },
+    "winter-humidity-humidifier-2026": {
+        "product": "budget-excel",
+        "lead": "가습기 소모품비·전기요금처럼 매달 조금씩 나가는 생활비를 비교해 보고 싶으신 분을 위해, 자동 합계 가계부 템플릿도 준비해 두었습니다.",
+    },
+    "winter-wiper-washer-defog-2026": {
+        "product": "budget-excel",
+        "lead": "와이퍼·워셔액 같은 차량 소모품비를 빠짐없이 챙기고 싶으신 분을 위해, 항목별로 기록하는 가계부 템플릿도 준비해 두었습니다.",
+    },
+    "water-meter-freeze-prevention-2026": {
+        "product": "budget-excel",
+        "lead": "수도요금처럼 계절마다 출렁이는 공과금을 한눈에 비교하고 싶으신 분을 위해, 자동 합계 가계부 템플릿도 준비해 두었습니다.",
+    },
+    "winter-car-heater-warmup-fuel-2026": {
+        "product": "budget-excel",
+        "lead": "겨울철 주유비·연료비를 아껴 기록하고 싶으신 분을 위해, 월별 지출을 자동 합계로 보여 주는 가계부 템플릿도 준비해 두었습니다.",
+    },
+    "auto-insurance-renewal-discounts-2026": {
+        "product": "budget-excel",
+        "lead": "보험료 할인액과 연말정산 공제를 함께 정리하고 싶으신 분을 위해, 가계부·교육비·연말정산 자동계산 엑셀 템플릿도 준비해 두었습니다.",
+    },
+    "electric-heater-power-bill-2026": {
+        "product": "budget-excel",
+        "lead": "늘어난 전기요금을 다음 달 가계부에 바로 반영하고 싶으신 분을 위해, 자동 합계 가계부 템플릿도 준비해 두었습니다.",
+    },
+    "sme-youth-tax-reduction-2026": {
+        "product": "budget-excel",
+        "lead": "경정청구로 돌려받은 세액과 연말정산 내역을 정리하고 싶으신 분을 위해, 가계부·교육비·연말정산 자동계산 엑셀 템플릿도 준비해 두었습니다.",
+    },
+    "ktx-vs-car-travel-cost-2026": {
+        "product": "budget-excel",
+        "lead": "가족 여행 경비를 항목별로 비교해 기록하고 싶으신 분을 위해, 자동 합계 가계부 템플릿도 준비해 두었습니다.",
+    },
+    "winter-condensation-dehumidifier-2026": {
+        "product": "budget-excel",
+        "lead": "제습기 전기요금까지 매달 생활비로 정리하고 싶으신 분을 위해, 자동 합계 가계부 템플릿도 준비해 두었습니다.",
+    },
+}
+
+
+def pick_kmong_cta(post):
+    """글 슬러그 표에 있으면 그 상품을, 없으면 제목·태그 키워드로 판매중 상품 1개를 고른다."""
+    cta = KMONG_CTA.get(post["slug"])
+    if cta:
+        return cta
+    hay = " ".join([post["title"], post["description"], " ".join(post["tags"])])
+    default_lead = "직접 표로 관리하고 싶으신 분을 위해 실전 체크리스트/템플릿도 준비해 두었습니다."
+    if any(k in hay for k in ("예비초등", "초등 입학", "입학 준비", "워크북", "받아쓰기", "한글 낱말")):
+        return {"product": "elementary-bundle", "lead": default_lead}
+    if any(k in hay for k in ("팀장", "간트", "주간보고", "회의록", "사업 예산", "직장인")):
+        return {"product": "office-lead-kit", "lead": default_lead}
+    return {"product": "budget-excel", "lead": default_lead}
+
+
+def kmong_cta_html(post):
+    cta = pick_kmong_cta(post)
+    if not cta or cta.get("product") not in KMONG_PRODUCTS:
+        return ""
+    prod = KMONG_PRODUCTS[cta["product"]]
+    return f"""<aside class="kmong-cta" aria-label="함께 준비한 템플릿">
+      <p class="kmong-cta-label">직접 만들어 크몽에서 판매 중인 실용 템플릿</p>
+      <p class="kmong-cta-name">{esc(prod['name'])} <span class="kmong-cta-price">{esc(prod['price'])}</span></p>
+      <p class="kmong-cta-desc">{esc(cta['lead'])} {esc(prod['summary'])}</p>
+      <p class="kmong-cta-action"><a class="btn btn--primary" href="{esc(prod['url'])}" target="_blank" rel="noopener sponsored nofollow">크몽에서 템플릿 보기 →</a></p>
+      <p class="kmong-cta-note">크몽(kmong.com)의 판매 중인 상품 페이지로 연결됩니다.</p>
+    </aside>"""
+
+
 def build_post(post):
     body = md_to_html(post["body"])
     content = f"""<article class="post">
@@ -494,6 +618,7 @@ def build_post(post):
     </div>
     {ad_slot('mid')}
     {faq_html(post['faq'])}
+    {kmong_cta_html(post)}
     {ad_slot('bottom')}
     <div class="post-foot">
       <p class="tags">{''.join(f'<span class="tag">{esc(t)}</span>' for t in post['tags'])}</p>
