@@ -47,6 +47,8 @@ SITE = {
     "adsense_slots": {"top": "", "mid": "", "bottom": ""},
     # 선택: 구글 애널리틱스(GA4) 측정 ID. 비워 두면 스크립트를 넣지 않습니다(속도 우선).
     "ga4": "",
+    # Microsoft Clarity 프로젝트 ID (moreinfolab.kr). 비워 두면 스크립트를 넣지 않습니다.
+    "clarity_id": "zv8w47v2pf",
     # 구글 서치콘솔 소유 확인: 메타태그 content 값과 인증 파일 이름
     "gsc_verification": "laQ5vLT5wUXf4g3AGI1ToZznUiIE_gjTJGajQG4w0U4",
     "gsc_file": "googleb181b422c60ae896.html",
@@ -281,6 +283,21 @@ def adsense_head() -> str:
     )
 
 
+def clarity_head() -> str:
+    pid = SITE.get("clarity_id", "")
+    if not pid:
+        return "<!-- Clarity 사용 시 build.py 의 SITE[\"clarity_id\"] 에 프로젝트 ID 입력 -->"
+    return (
+        '<script type="text/javascript">'
+        "(function(c,l,a,r,i,t,y){"
+        "c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};"
+        "t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;"
+        "y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);"
+        f"}})(window, document, \"clarity\", \"script\", \"{pid}\");"
+        "</script>"
+    )
+
+
 def page_shell(*, title, description, canonical, content, og_type="website",
                og_image=None, extra_head="", body_class="", jsonld="", og_title=None,
                twitter_title=None):
@@ -323,6 +340,7 @@ def page_shell(*, title, description, canonical, content, og_type="website",
 <link rel="stylesheet" href="/assets/css/style.css">
 {adsense_head()}
 {analytics_head()}
+{clarity_head()}
 {jsonld}
 {extra_head}
 </head>
