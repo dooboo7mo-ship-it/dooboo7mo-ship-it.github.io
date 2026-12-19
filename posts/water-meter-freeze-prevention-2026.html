@@ -63,10 +63,10 @@
 <div class="ad-slot" data-ad-position="top" hidden></div>
     <div class="post-body">
 <p>겨울 아침에 세수하려고 수도꼭지를 틀었는데 물 한 방울 나오지 않으면 하루가 통째로 어그러질 만큼 당황스럽습니다. 이럴 때 상황은 두 가지로 나뉩니다. 하나는 급수관이 얼어 막힌 것이고, 다른 하나는 계량기가 깨진 것입니다. 앞은 기다리면 녹지만, 뒤는 물이 새고 요금과 교체 문제까지 따라옵니다. 계량기는 대개 집 밖 계량기함 안에 있어서 눈에 띄지 않고, 그래서 동파는 대부분 이미 터진 뒤에 알게 됩니다.</p>
-<p>실제로 서울시가 2021~2022년 겨울 동파 3,621건을 분석했을 때 원인은 보온 미비 67.7%, 장기 외출 24%, 계량기 노출 6.5%였습니다. 세 가지를 합치면 90%가 넘습니다. 반대로 말하면, 계량기함을 채우고 물을 조금 흘려 두는 일만 해도 대부분의 동파는 막을 수 있습니다.</p>
+<p>실제로 서울시가 2021~2022년 겨울 동파 3,621건을 분석했을 때 원인은 보온 미비 <strong>67.7%</strong>, 장기 외출 24%, 계량기 노출 6.5%였습니다. 세 가지를 합치면 90%가 넘습니다. 반대로 말하면, 계량기함을 채우고 물을 조금 흘려 두는 일만 해도 대부분의 동파는 막을 수 있습니다.</p>
 <p>그래서 이 글은 2026년 12월 기준 행정안전부와 지자체 상수도 안내를 모아, ①영하 몇 도부터 위험한지 ②계량기함을 무엇으로 어떻게 채우는지 ③물을 얼마나 틀어야 하는지 ④얼었을 때 녹이는 순서 ⑤요금과 교체비는 누가 내는지를 정리했습니다. 겨울 집 관리의 다른 축은 <a href="/posts/boiler-heating-bill-settings-2026.html">보일러 난방비 절약 설정 글</a>에서 따로 다뤘으니 함께 보시면 좋겠습니다.</p>
 <h2>동파는 영하 몇 도부터? '영하 10도, 이틀'만 기억하세요</h2>
-<p>영하로 내려간다고 바로 얼지는 않습니다. 지자체는 일 최저기온을 기준으로 동파 예보를 4단계로 나눠 운영합니다.</p>
+<p>영하로 내려간다고 <strong>바로 얼지는 않습니다</strong>. 지자체는 일 최저기온을 기준으로 동파 예보를 4단계로 나눠 운영합니다.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>단계</th><th>판단 기준(일 최저기온)</th><th>집에서 할 일</th></tr></thead><tbody>
 <tr><td>관심</td><td>-5℃ 초과</td><td>계량기함 안을 보온재로 채우고 뚜껑 틈새를 막기</td></tr>
@@ -180,7 +180,7 @@
 </div>
 <script>(function(){var f=document.getElementById('wm-flow'),h=document.getElementById('wm-hours'),d=document.getElementById('wm-days'),p=document.getElementById('wm-price'),a=document.getElementById('wm-avg'),l=document.getElementById('wm-leak'),dc=document.getElementById('wm-disc');function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}function m3(n){return (Math.round(n*100)/100).toLocaleString('ko-KR')+'㎥';}function u1(){var flow=+f.value,hrs=+h.value,days=+d.value,price=+p.value;document.getElementById('wm-flow-val').textContent=flow+'L/시간';document.getElementById('wm-hours-val').textContent=hrs+'시간';document.getElementById('wm-days-val').textContent=days+'일';document.getElementById('wm-price-val').textContent=price+'원/㎥';var use=flow*hrs*days/1000,cost=use*price;document.getElementById('wm-m3').textContent=m3(use);document.getElementById('wm-cost').textContent='약 '+won(cost);document.getElementById('wm-winter').textContent='약 '+won(cost*4);document.getElementById('wm-note').textContent='시간당 '+flow+'L로 하루 '+hrs+'시간, 한 달 '+days+'일 틀면 '+m3(use)+'가 더 지나갑니다. '+price+'원/㎥ 기준 월 약 '+won(cost)+', 겨울 4개월이면 약 '+won(cost*4)+'입니다. 종이컵 한 잔(200mL)이 33초에 차는 정도가 시간당 약 22L입니다.';}function u2(){var avg=+a.value,leak=+l.value,disc=+dc.value,pv=+p.value;document.getElementById('wm-avg-val').textContent=avg+'㎥';document.getElementById('wm-leak-val').textContent=leak+'㎥';document.getElementById('wm-disc-val').textContent=disc+'%';var over=Math.max(0,leak-avg),cost=over*pv,relief=cost*disc/100;document.getElementById('wm-over').textContent=m3(over);document.getElementById('wm-overcost').textContent='약 '+won(cost);document.getElementById('wm-relief').textContent='약 '+won(relief);document.getElementById('wm-pay').textContent='약 '+won(cost-relief);document.getElementById('wm-note2').textContent=(over===0)?'누수 달 사용량이 평균보다 적으면 초과분이 없어 감면 대상 금액도 0원입니다.':'평균 '+avg+'㎥를 넘는 '+m3(over)+'가 대상이고, '+disc+'%를 깎으면 약 '+won(relief)+'이 줄어 실제 부담은 약 '+won(cost-relief)+'입니다.';}f.addEventListener('input',u1);h.addEventListener('input',u1);d.addEventListener('input',u1);p.addEventListener('input',function(){u1();u2();});a.addEventListener('input',u2);l.addEventListener('input',u2);dc.addEventListener('input',u2);u1();u2();})();</script>
 <h2>3단계 '녹이기' — 50℃가 마지노선입니다</h2>
-<p>물이 안 나올 때 가장 많이 하는 실수가 끓는 물을 붓는 것입니다. 계량기 유리와 내부 부품은 뜨거운 물에 견디지 못합니다.</p>
+<p>물이 안 나올 때 가장 많이 하는 실수가 <strong>끓는 물을 붓는 것입니다</strong>. 계량기 유리와 내부 부품은 뜨거운 물에 견디지 못합니다.</p>
 <figure class="photo">
   <img src="/assets/images/water-meter-thaw.jpg" alt="장갑을 낀 손이 계량기함 안의 언 수도관과 계량기를 따뜻한 물수건으로 감싸 녹이는 모습, 옆에 드라이기" width="1200" height="800" loading="lazy" decoding="async">
   <figcaption>미지근한 물수건으로 감싸는 것부터 시작합니다. 뜨거운 물과 불은 금지입니다.</figcaption>
@@ -197,7 +197,7 @@
 <p>계량기 자체가 깨졌다면 상수도사업소(아파트는 관리사무소)에 신고합니다. 무안군은 상하수도사업소 상수도시설(061-450-4116)로 연락하면 되고, 동파 신고는 24시간 대응 체계로 처리해 왔습니다. 다만 <strong>계량기 이후 집안 배관이나 수도꼭지가 얼어 터진 것은 사용자나 집주인이 직접 고쳐야 합니다.</strong> 신고 전에 "어디까지가 계량기인지"를 먼저 확인하면 헛걸음을 줄일 수 있습니다.</p>
 <h2>수도요금이 튀었을 때 — 감면은 '지하·벽체'만 됩니다</h2>
 <p>동파로 배관이 터지면 물이 벽 속이나 땅속에서 새는데, 이 물도 계량기를 지나갑니다. 한 달 요금이 평소의 몇 배로 나오는 이유입니다.</p>
-<p>누수 감면은 아무 누수나 되는 것이 아닙니다. 기준은 대체로 비슷합니다.</p>
+<p>누수 감면은 <strong>아무 누수나 되는 것이 아닙니다</strong>. 기준은 대체로 비슷합니다.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>
 <tr><td>감면 대상</td><td>발견이 어려운 <strong>지하·벽체 매설 배관</strong>의 누수이면서 사용자의 고의·과실이 없을 때</td></tr>
@@ -229,7 +229,7 @@
 <li class="check">☐ 집을 비운 뒤 돌아오면 모든 수도꼭지를 잠그고 계량기 별(☆)이 도는지 확인</li>
 <li class="check">☐ 동파 신고처를 휴대폰에 저장 (관할 상수도사업소, 아파트는 관리사무소)</li>
 </ul>
-<p>겨울철 집 관리에서 돈이 가장 크게 새는 곳은 난방비만이 아닙니다. 계량기 하나가 얼어 터지면 물이 며칠 끊기고, 요금과 수리비가 한꺼번에 따라옵니다. 영하 10도 이틀이라는 예보 하나를 기억해 두고, 그날 밤 물을 가늘게 틀어 두는 것으로 대부분의 겨울을 넘길 수 있습니다. 오늘 잠깐 시간 내서 계량기함부터 한 번 살펴보시고, 이번 겨울에는 물 걱정 없이 지내시길 바라겠습니다.</p>
+<p>겨울철 집 관리에서 돈이 가장 크게 새는 곳은 난방비만이 아닙니다. 계량기 하나가 얼어 터지면 물이 며칠 끊기고, 요금과 수리비가 한꺼번에 따라옵니다. <strong>영하 10도 이틀</strong>이라는 예보 하나를 기억해 두고, 그날 밤 물을 가늘게 틀어 두는 것으로 대부분의 겨울을 넘길 수 있습니다. 오늘 잠깐 시간 내서 계량기함부터 한 번 살펴보시고, 이번 겨울에는 물 걱정 없이 지내시길 바라겠습니다.</p>
 <h2>참고한 자료</h2>
 <ul>
 <li>행정안전부, 「한파 발생 시 상세 행동요령」(2024.12.6): 수도계량기·수도관·보일러 배관 보온재 채우기, 장기 외출 시 수도꼭지 조금 열기, 미지근한 물·드라이기로 녹이기, 불 사용 금지 — <a href="https://www.korea.kr/news/healthView.do?newsId=148937121">korea.kr</a></li>
