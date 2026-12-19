@@ -105,7 +105,7 @@ faq:
 
 <figure class="photo">
   <img src="/assets/images/windshield-airflow.jpg" alt="차 안 공기 흐름 — 내기순환과 외기 유입, 앞유리·발밑 송풍의 차이" width="1200" height="800" loading="lazy" decoding="async">
-  <figcaption>차 안 공기 흐름 — 내기순환과 외기 유입, 앞유리·발밑 송풍의 차이</figcaption>
+  <figcaption>차 안 공기 흐름 — 내기순환과 외기 유입, 앞유리·발밑 송풍의 차이입니다.</figcaption>
 </figure>
 
 그래도 반복해서 서린다면 습기의 출처를 줄여야 합니다. 젖은 우산, 눈 묻은 외투, 물기 있는 매트를 실내에 두면 아무리 제습해도 다시 서립니다. 김서림 방지제를 유리 안쪽에 바르는 방법도 있지만, 제품에 따라 번짐이 생길 수 있으니 먼저 유리 안쪽을 깨끗이 닦고 소량으로 시험해 보세요. 에어컨 필터가 막혀 있어도 제습 성능이 떨어집니다.

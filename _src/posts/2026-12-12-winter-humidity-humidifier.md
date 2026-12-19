@@ -168,7 +168,7 @@ faq:
 
 <figure class="photo">
   <img src="/assets/images/humidifier-cleaning.jpg" alt="가습기 부품을 분리해 세척하고 건조하는 모습" width="1200" height="800" loading="lazy" decoding="async">
-  <figcaption>가습기 부품을 분리해 세척하고 건조하는 모습</figcaption>
+  <figcaption>가습기 부품을 분리해 세척하고 건조하는 모습입니다.</figcaption>
 </figure>
 
 ### 가습기에 넣으면 안 되는 것들입니다

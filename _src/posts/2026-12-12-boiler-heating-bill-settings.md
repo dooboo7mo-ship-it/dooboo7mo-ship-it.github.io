@@ -150,7 +150,7 @@ faq:
 
 <figure class="photo">
   <img src="/assets/images/boiler-air-bleed.jpg" alt="분배기 공기 빼기 — 환수 쪽 밸브에 호스를 끼우고 물과 공기를 받는 모습" width="1200" height="800" loading="lazy" decoding="async">
-  <figcaption>분배기 공기 빼기 — 환수 쪽 밸브에 호스를 끼우고 물과 공기를 받는 모습</figcaption>
+  <figcaption>분배기 공기 빼기 — 환수 쪽 밸브에 호스를 끼우고 물과 공기를 받는 모습입니다.</figcaption>
 </figure>
 
 ## 새는 열을 막는 쪽이 훨씬 확실합니다

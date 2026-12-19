@@ -37,7 +37,7 @@ faq:
 
 <figure class="photo">
   <img src="/assets/images/real-cluster-check.jpg" alt="겨울철 패밀리카 계기판 사진. 변속기 P단, 외기온 12℃, 주행가능거리 555km, 평균연비 10.6km/L, 주행거리 93,021km가 표시되어 있다" width="1200" height="900" loading="lazy" decoding="async">
-  <figcaption>실제 패밀리카 계기판(2026년 12월). 변속기 P단, 외기온 12℃, 주행가능거리 555km, 평균연비 10.6km/L, 주행거리 93,021km가 한 화면에 보이지만 배터리 전압은 표시되지 않는다.</figcaption>
+  <figcaption>실제 패밀리카 계기판(2026년 12월)입니다. 변속기 P단, 외기온 12℃, 주행가능거리 555km, 평균연비 10.6km/L, 주행거리 93,021km가 한 화면에 보이지만 배터리 전압은 표시되지 않습니다.</figcaption>
 </figure>
 
 계기판에서 바로 읽히는 값은 이 정도입니다. 외기온은 타이어 공기압이 여름보다 얼마나 빠졌을지 가늠하는 기준이 되고, 주행거리는 배터리와 타이어를 언제 갈았는지와 함께 봐야 하는 숫자입니다. 반면 **배터리 전압은 계기판 메뉴에 아예 없는 차가 많습니다.** 위 표의 숫자를 확인하려면 멀티미터로 직접 재는 것이 가장 확실하고, 그것이 어려우면 시동을 걸 때 실내등이 어두워지거나 크랭킹 소리가 평소보다 느려지는지를 단서로 삼으세요. 전압 표시가 있는 차량이라면 시동과 전장품을 모두 끄고 2시간 이상 지난 뒤 읽은 값을 기준으로 봅니다.
@@ -99,7 +99,7 @@ AGM·EFB 배터리를 쓰는 차량은 충전기부터 확인해야 합니다. A
 
 <figure class="photo">
   <img src="/assets/images/real-tire-sidewall.jpg" alt="19인치 휠에 장착된 라우펜 S FIT AS 사계절 타이어 옆면. 235/55ZR19 105W 규격과 M+S 표시가 새겨져 있다" width="1200" height="900" loading="lazy" decoding="async">
-  <figcaption>실제 장착된 19인치 타이어(Laufenn S FIT AS). 사이드월에 <strong>235/55ZR19 105W</strong>와 <strong>M+S</strong>가 함께 새겨져 있다.</figcaption>
+  <figcaption>실제 장착된 19인치 타이어(Laufenn S FIT AS)입니다. 사이드월에 <strong>235/55ZR19 105W</strong>와 <strong>M+S</strong>가 함께 새겨져 있습니다.</figcaption>
 </figure>
 
 | 사이드월 표시 | 뜻 | 이 타이어 기준 |
