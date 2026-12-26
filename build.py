@@ -337,7 +337,7 @@ def page_shell(*, title, description, canonical, content, og_type="website",
 <meta name="twitter:title" content="{esc(twitter_title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{image}">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261219-calc">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261227-rel">
 {adsense_head()}
 {analytics_head()}
 {clarity_head()}

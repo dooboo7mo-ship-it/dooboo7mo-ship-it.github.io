@@ -3,7 +3,7 @@
 title: 건조기 1회 전기세 얼마? 히트펌프·히터식 차이
 slug: clothes-dryer-electricity-cost-calculator-2026
 date: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 description: 350kWh 저압 주택에서 히트펌프 건조기(1회 2.0kWh)를 주 5회 돌리면 월 1만 1,170원, 1회 516원, 연 13만 4,020원. 주 6회면 402kWh로 3단계를 넘어 월 2만 30원이 됩니다.
 image: /assets/images/dryer-cost-hero.jpg
 image_alt: 눈 내리는 밤 아파트 세탁실에서 건조기 문을 열고 따뜻한 수건을 꺼내는 40대 남성의 뒷모습
@@ -248,6 +248,15 @@ LG 자동세척은 응축수가 1.6~2.0L 고였거나 함수율 10~15%일 때만
 3. 라벨의 **1회당 소비전력량(Wh)** 으로 비교. 주 3회 이상이면 히트펌프, 주 1~2회면 히터식이 맞습니다.
 
 다른 생활 계산기는 [계산기 모음](/tools.html)에 있습니다. 올겨울 건조기 요금 걱정을 조금 덜어 내시길 바라겠습니다.
+
+<div class="rel-box">
+<p class="rel-box-title">🧣 함께 보면 아끼는 겨울 생활 관리</p>
+
+- [수도계량기 동파 예방, 영하 몇 도부터? 해동·요금 감면](/posts/water-meter-freeze-prevention-2026.html) — 영하 10도 이틀, 채우기·틀기·녹이기와 누수 요금 감면
+- [보일러 난방비 절약 설정 — 외출 모드·분배기 공기 빼기](/posts/boiler-heating-bill-settings-2026.html) — 1℃당 7% 절감, 외출 모드와 끄기의 차이, 도시가스 캐시백
+- [패밀리카 겨울철 시야 관리 — 와이퍼·워셔액·김서림·성에](/posts/winter-wiper-washer-defog-2026.html) — 와이퍼 교체 신호, 워셔액 영하 25℃, 성에·김서림 대처
+
+</div>
 
 ## 📚 참고 자료
 
