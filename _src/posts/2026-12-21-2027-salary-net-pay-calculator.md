@@ -215,6 +215,15 @@ faq:
 
 참고로 겨울 가스비가 부담이면 [보일러 난방비 절약 계산기](/posts/boiler-heating-bill-settings-2026.html)로 설정온도·외출 모드 절감액을 확인해 보세요. 새해 첫 월급날이 조금 더 기분 좋게 느껴지시길 바라겠습니다.
 
+<div class="rel-box">
+<p class="rel-box-title">🧮 함께 보면 좋은 생활 계산기</p>
+
+- [국민연금 조기수령·연기, 몇 살까지 살아야 이득일까?](/posts/national-pension-early-delayed-calculator-2026.html) — 76.7세·83.9세 손익분기, 감액 6%·가산 7.2% 계산기
+- [2027년 실업급여, 하루 얼마를 며칠 받을까?](/posts/severance-unemployment-calculator-2027.html) — 퇴직금·실업급여로 소득 공백 버티기
+- [계산기 모음](/tools.html) — 난방비·가습기·수도 동파·예열 연료비·자동차보험·자동차세 연납 계산기
+
+</div>
+
 ## 📚 참고 자료
 
 - 고용노동부 2027년 적용 최저임금 고시(제2026-60호, 2026.8.5) — https://www.law.go.kr

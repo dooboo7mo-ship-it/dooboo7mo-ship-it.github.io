@@ -262,6 +262,7 @@ faq:
 - [보일러 난방비 절약 설정 — 외출 모드·분배기 공기 빼기](/posts/boiler-heating-bill-settings-2026.html) — 1℃당 7% 절감, 도시가스 캐시백
 - [하이브리드 vs 가솔린 패밀리카 5년 총유지비 계산기](/posts/hybrid-vs-gasoline-tco-calculator-2026.html) — 유류비·세금·정비비 손익분기
 - [자동차보험 갱신 전 꼭 챙길 특약 5가지](/posts/auto-insurance-renewal-discounts-2026.html) — 마일리지·티맵·블랙박스 할인 비교
+- [국민연금 조기수령·연기, 몇 살까지 살아야 이득일까?](/posts/national-pension-early-delayed-calculator-2026.html) — 76.7세·83.9세 손익분기, 감액 6%·가산 7.2% 계산기
 - [계산기 모음](/tools.html) — 난방비·가습기·수도 동파·예열 연료비·자동차보험·자동차세 연납 계산기
 
 </div>
