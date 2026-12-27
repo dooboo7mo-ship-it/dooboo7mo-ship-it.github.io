@@ -218,6 +218,24 @@ h1,h2,h3,h4{color:var(--ink);line-height:1.35;letter-spacing:-.01em}
 .calc-src a{font-weight:600}
 .calc-sec .calc-box{margin-top:16px}
 
+/* 자동차세 연납 계산기: 배기량 프리셋·숫자 입력·시기별 비교표·공유 */
+.calc-box [hidden]{display:none!important}
+.calc-row input[type=number]{width:100%;padding:8px 10px;border:1px solid #cde2e6;border-radius:8px;background:#fff;font:inherit;font-size:.95rem;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.calc-presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.calc-preset{appearance:none;-webkit-appearance:none;min-height:34px;padding:5px 11px;border:1px solid #b9d6db;border-radius:999px;background:#fff;color:var(--brand-dark);font:inherit;font-size:.8rem;font-weight:700;line-height:1.2;cursor:pointer}
+.calc-preset:hover{border-color:var(--brand);background:#eef7f8}
+.calc-preset.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+.calc-preset:focus-visible{outline:3px solid rgba(22,105,122,.35);outline-offset:2px}
+.calc-box .table-wrap{overflow-x:auto;margin:10px 0 0;border:1px solid #d9e7ea;border-radius:10px;background:#fff;-webkit-overflow-scrolling:touch}
+.calc-box table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:460px}
+.calc-box th,.calc-box td{padding:9px 10px;border-bottom:1px solid #e4e8ec;text-align:left;vertical-align:middle}
+.calc-box thead th{background:#eef7f8;color:var(--brand-dark);font-weight:700;white-space:nowrap}
+.calc-box tbody th{font-weight:700;color:var(--ink);white-space:nowrap}
+.calc-box tbody th span{display:block;font-weight:500;font-size:.72rem;color:var(--muted);white-space:normal}
+.calc-box tbody tr:last-child th,.calc-box tbody tr:last-child td{border-bottom:0}
+.calc-box tr.is-top th,.calc-box tr.is-top td{background:#fff8ec}
+.calc-share{margin-top:14px;padding-top:13px;border-top:1px dashed #c1d9de}
+
 /* 계산기 저장·공유 도구 (calc-tools.js가 계산기 블록 안에 붙임) */
 .calc-tools{margin-top:16px;padding-top:14px;border-top:1px dashed #c1d9de}
 .calc-actions{display:flex;flex-wrap:wrap;gap:8px}

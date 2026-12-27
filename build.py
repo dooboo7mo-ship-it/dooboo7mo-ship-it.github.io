@@ -337,7 +337,7 @@ def page_shell(*, title, description, canonical, content, og_type="website",
 <meta name="twitter:title" content="{esc(twitter_title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{image}">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261227-rel">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261227-cartax">
 {adsense_head()}
 {analytics_head()}
 {clarity_head()}
@@ -758,10 +758,22 @@ CALC_SOURCES = [
         "link": "/posts/auto-insurance-renewal-discounts-2026.html",
         "link_title": "자동차보험 갱신 전 꼭 챙길 특약 5가지 — 마일리지·티맵·블랙박스·자녀할인 비교",
     },
+    {
+        "id": "car-tax-calc",
+        "post": "2026-12-27-car-tax-prepay-discount-calculator-2027.md",
+        "num": "6",
+        "title": "2027 자동차세 연납 할인 계산기",
+        "desc": (
+            "차종(일반·전기차), 배기량, 최초 등록연도를 넣으면 차령 경감을 반영한 2027년 연세액과 "
+            "1월·3월·6월·9월 연납 공제액, 최종 납부액을 바로 계산합니다. 결과 복사·공유 버튼도 있습니다."
+        ),
+        "link": "/posts/car-tax-prepay-discount-calculator-2027.html",
+        "link_title": "2027 자동차세 연납 할인 계산기 — 내 차 얼마 아낄까?",
+    },
 ]
 CALC_SLUGS = {"boiler-heating-bill-settings-2026", "winter-humidity-humidifier-2026",
               "water-meter-freeze-prevention-2026", "winter-car-heater-warmup-fuel-2026",
-              "auto-insurance-renewal-discounts-2026"}
+              "auto-insurance-renewal-discounts-2026", "car-tax-prepay-discount-calculator-2027"}
 
 
 def extract_calc(post_file: str, calc_id: str) -> str:
@@ -790,22 +802,22 @@ def build_tools_page(posts):
 </section>""")
     content = f"""<div class="wrap section">
   <h1 class="page-title">계산기 모음</h1>
-  <p class="page-desc">겨울 집 관리에 바로 쓰는 계산기 5종입니다. 숫자를 움직이면 그 자리에서 결과가 바뀝니다. 보일러 난방비 절약, 가습기 3종 유지비, 수도 동파·누수 감면, 공회전 예열 연료비, 자동차보험 특약 절약까지 계산에 쓴 공식과 근거는 각 계산기 아래의 가이드 글에 정리해 두었습니다.</p>
+  <p class="page-desc">생활에 바로 쓰는 계산기 6종입니다. 숫자를 움직이면 그 자리에서 결과가 바뀝니다. 보일러 난방비 절약, 가습기 3종 유지비, 수도 동파·누수 감면, 공회전 예열 연료비, 자동차보험 특약 절약, 2027년 자동차세 연납 할인까지 계산에 쓴 공식과 근거는 각 계산기 아래의 가이드 글에 정리해 두었습니다.</p>
   <nav class="calc-index" aria-label="계산기 바로가기">{index}</nav>
   {''.join(sections)}
-  <p class="calc-note" style="margin-top:26px">계산 결과는 입력한 조건에 따른 참고치입니다. 전기요금·수도요금 단가는 우리 집 고지서와 관할 사업소 요금표로 확인하고, 기기 설정은 제품 취급설명서를 우선하세요.</p>
+  <p class="calc-note" style="margin-top:26px">계산 결과는 입력한 조건에 따른 참고치입니다. 전기요금·수도요금 단가는 우리 집 고지서와 관할 사업소 요금표로, 자동차세는 위택스와 관할 시·군·구 고지서로 확인하고, 기기 설정은 제품 취급설명서를 우선하세요.</p>
 </div>"""
     jsonld = (
         '<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage",'
-        '"name":"계산기 모음","description":"보일러 난방비·가습기 유지비·수도 동파 감면·공회전 예열 연료비·자동차보험 특약 절약 계산기 모음",'
+        '"name":"계산기 모음","description":"보일러 난방비·가습기 유지비·수도 동파 감면·공회전 예열 연료비·자동차보험 특약 절약·자동차세 연납 할인 계산기 모음",'
         f'"url":"{SITE["url"]}/tools.html","inLanguage":"ko-KR",'
         f'"isPartOf":{{"@type":"WebSite","name":"{SITE["name"]}","url":"{SITE["url"]}/"}}}}</script>'
     )
     return page_shell(
-        title=f"계산기 모음 — 난방비·가습기·수도 동파·예열 연료비·자동차보험 절약 계산기 | {SITE['name']}",
+        title=f"계산기 모음 — 난방비·가습기·수도 동파·예열 연료비·자동차보험·자동차세 연납 계산기 | {SITE['name']}",
         description=(
             "보일러 난방비 절약, 가습기 3종 유지비, 수도계량기 동파 방지·누수 감면, 겨울철 공회전 예열 연료비, "
-            "자동차보험 갱신 특약 절약까지 5가지 계산기를 한곳에서 바로 계산하는 도구 모음입니다."
+            "자동차보험 갱신 특약 절약, 2027년 자동차세 연납 할인까지 6가지 계산기를 한곳에서 바로 계산하는 도구 모음입니다."
         ),
         canonical=SITE["url"] + "/tools.html", content=content, jsonld=jsonld,
     )
