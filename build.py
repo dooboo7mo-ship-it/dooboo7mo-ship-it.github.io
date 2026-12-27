@@ -43,7 +43,7 @@ SITE = {
     "locale": "ko_KR",
     "og_image": "/assets/images/og-default.jpg",
     # 애드센스: 승인 후 아래 두 값을 채우면 광고 코드가 자동 삽입됩니다.
-    "adsense_client": "",  # 예: "ca-pub-1234567890123456"
+    "adsense_client": "ca-pub-6220378340656809",  # 2026-12-27 애드센스 사이트 소유권 확인·검토 요청용 (pub-6220378340656809)
     "adsense_slots": {"top": "", "mid": "", "bottom": ""},
     # 선택: 구글 애널리틱스(GA4) 측정 ID. 비워 두면 스크립트를 넣지 않습니다(속도 우선).
     "ga4": "",
