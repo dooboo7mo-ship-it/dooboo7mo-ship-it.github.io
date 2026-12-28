@@ -337,8 +337,12 @@ faq:
 10. 한국석유공사 오피넷 주유소 평균판매가격, 2026.12.13
 11. 미국 에너지부(U.S. DOE) 겨울철 연비 자료(영하 7도에서 도심 연비 약 15% 감소)
 
-**함께 보면 좋은 글**
+<div class="rel-box">
+<p class="rel-box-title">🧮 함께 보면 좋은 생활 계산기</p>
 
+- [다자녀 자동차 취득세, 2자녀·3자녀 얼마나 깎일까?](/posts/multichild-car-tax-toll-discount-calculator-2026.html) — 카니발 9인승 3자녀 35만 1,846원, 주말 통행료 20% 계산기
 - [겨울철 패밀리카 히터·열선시트 연비 차이](/posts/winter-car-heater-warmup-fuel-2026.html)
 - [겨울철 배터리·타이어 점검](/posts/winter-family-car-battery-tire-2026.html)
 - [계산기 모음](/tools.html)
+
+</div>
