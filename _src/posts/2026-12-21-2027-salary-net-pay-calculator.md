@@ -1,6 +1,6 @@
 ---
 
-title: 2027년 월급 실수령액, 4대보험 오르면 얼마 빠질까?
+title: 2027 월급 실수령액, 4대보험 오르면 얼마 빠질까?
 slug: salary-net-pay-calculator-2027
 date: 2026-12-21
 updated: 2026-12-21

@@ -1,5 +1,5 @@
 ---
-title: 겨울철 가정용 보일러 난방비 절약 설정 — 외출 모드와 온도 유지, 분배기 공기 빼기 비교 (2026)
+title: 겨울철 보일러 난방비, 외출 모드·온도 유지 비교
 slug: boiler-heating-bill-settings-2026
 date: 2026-12-12
 updated: 2026-12-27

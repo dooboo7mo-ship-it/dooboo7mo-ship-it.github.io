@@ -1,5 +1,5 @@
 ---
-title: 겨울철 패밀리카 배터리 방전·타이어 공기압 점검 기준과 응급 대처 (2026)
+title: 겨울철 배터리 방전·타이어 공기압 점검과 응급 대처
 slug: winter-family-car-battery-tire-2026
 date: 2026-12-12
 updated: 2026-12-12

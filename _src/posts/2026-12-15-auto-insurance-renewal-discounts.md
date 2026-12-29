@@ -1,5 +1,5 @@
 ---
-title: 자동차보험 갱신 전 꼭 챙길 특약 5가지 — 마일리지 환급·블랙박스·티맵 안전운전·자녀할인 중복 비교 (2026)
+title: 자동차보험 갱신 특약 5가지, 마일리지·자녀할인 비교
 slug: auto-insurance-renewal-discounts-2026
 date: 2026-12-15
 updated: 2026-12-15

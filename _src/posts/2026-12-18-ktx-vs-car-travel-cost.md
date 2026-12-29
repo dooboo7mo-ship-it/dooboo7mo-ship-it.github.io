@@ -1,6 +1,6 @@
 ---
 
-title: KTX 다자녀 50% 할인 vs 자차 기름값 — 4인 가족 교통비 비교 계산기 (2026)
+title: KTX 다자녀 50% 할인, 자차 기름값보다 쌀까?
 slug: ktx-vs-car-travel-cost-2026
 date: 2026-12-18
 updated: 2026-12-18

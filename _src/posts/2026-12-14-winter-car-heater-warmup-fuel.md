@@ -1,5 +1,5 @@
 ---
-title: 겨울철 패밀리카 히터·열선시트 연비 차이 — 공회전 예열 5분 vs 주행 예열, 연료비 절약 기준 (2026)
+title: 겨울철 히터 연비, 공회전 예열 5분 vs 주행 비교
 slug: winter-car-heater-warmup-fuel-2026
 date: 2026-12-14
 updated: 2026-12-14

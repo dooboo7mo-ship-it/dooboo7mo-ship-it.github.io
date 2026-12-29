@@ -1,5 +1,5 @@
 ---
-title: 초등 입학 전 겨울방학 — 아이와 함께하는 실내 정리·책상 환경 세팅 가이드 (2027 입학 준비)
+title: 초등 입학 준비 겨울방학, 책상·정리 세팅 방법
 slug: before-elementary-school-winter-desk-setup-2027
 date: 2026-12-12
 updated: 2026-12-12
