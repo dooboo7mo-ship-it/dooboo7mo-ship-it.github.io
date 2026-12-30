@@ -221,6 +221,7 @@ faq:
 - [하이브리드 vs 가솔린 패밀리카 5년 총유지비 계산기](/posts/hybrid-vs-gasoline-tco-calculator-2026.html) — 유류비·세금·정비비 손익분기
 - [2027 자동차세 연납 할인 계산기, 내 차 얼마 아낄까?](/posts/car-tax-prepay-discount-calculator-2027.html) — 1월 연납 공제 4.58%
 - [자동차보험 갱신 전 꼭 챙길 특약 5가지](/posts/auto-insurance-renewal-discounts-2026.html) — 마일리지·티맵·블랙박스 할인 비교
+- [육아휴직 급여 12개월, 얼마나 받을 수 있을까?](/posts/parental-leave-pay-calculator-2026.html) — 상한 250만·450만 원, 6+6 부모함께·사후지급금 폐지 계산기
 - [계산기 모음](/tools.html) — 난방비·가습기·수도 동파·예열 연료비·자동차보험·자동차세 연납 계산기
 
 </div>
