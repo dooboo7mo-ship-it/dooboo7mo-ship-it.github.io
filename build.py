@@ -47,7 +47,7 @@ SITE = {
     "adsense_client": "ca-pub-6220378340656809",  # 2026-12-27 애드센스 사이트 소유권 확인·검토 요청용 (pub-6220378340656809)
     "adsense_slots": {"top": "", "mid": "", "bottom": ""},
     # 선택: 구글 애널리틱스(GA4) 측정 ID. 비워 두면 스크립트를 넣지 않습니다(속도 우선).
-    "ga4": "",
+    "ga4": "G-9ZYT36X0BW",  # 2027-01-01 GA4 측정 ID (moreinfolab.kr)
     # Microsoft Clarity 프로젝트 ID (moreinfolab.kr). 비워 두면 스크립트를 넣지 않습니다.
     "clarity_id": "zv8w47v2pf",
     # 구글 서치콘솔 소유 확인: 메타태그 content 값과 인증 파일 이름
@@ -322,6 +322,7 @@ def page_shell(*, title, description, canonical, content, og_type="website",
 {('<meta name="naver-site-verification" content="' + SITE["naver_verification"] + '">') if SITE.get("naver_verification") else ''}
 <link rel="canonical" href="{canonical}">
 <meta name="theme-color" content="#16697a">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE['name'])} RSS" href="/rss.xml">
