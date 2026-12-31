@@ -16,6 +16,7 @@
                     robots.txt, rss.xml, ads.txt(애드센스 게시자 ID 입력 시)
 """
 import html
+import json
 import os
 import re
 import shutil
@@ -696,144 +697,318 @@ def build_404(posts):
 
 # ---------------------------------------------------------------- 계산기 모음
 # 계산기 위젯은 각 가이드 글 본문에 한 번만 적고(단일 원본),
-# 모음 페이지는 그 HTML 블록을 글에서 그대로 추출해 같은 계산기를 보여 준다.
-CALC_SOURCES = [
+# 모음 페이지는 _src/posts 전체를 자동으로 훑어
+#   · <div class="calc-box" id="..."> 위젯이 있는 글 → 카테고리별 '계산기' 섹션(위젯 그대로 추출)
+#   · 위젯 없이 체크리스트(- [ ])만 있는 글 → 같은 카테고리의 '점검 체크리스트' 카드
+# 로 빠짐없이 싣는다. 수동 고정 목록이 아니므로 새 글을 추가하면 다음 빌드에 자동 반영된다.
+
+TOOL_CATEGORIES = [
     {
-        "id": "heating-calc",
-        "post": "2026-12-12-boiler-heating-bill-settings.md",
-        "num": "1",
-        "title": "보일러 난방비 절약 계산기",
-        "desc": (
-            "지난겨울 월평균 가스비와 현재·목표 설정온도를 넣으면 예상 절감률, 월 절약액, "
-            "겨울 4개월 절약액과 도시가스 캐시백까지 계산합니다."
-        ),
-        "link": "/posts/boiler-heating-bill-settings-2026.html",
-        "link_title": "겨울철 가정용 보일러 난방비 절약 설정 — 외출 모드와 온도 유지",
+        "key": "money",
+        "emoji": "💰",
+        "label": "금융·세금",
+        "tab": "금융·세금",
+        "desc": "월급·연말정산·세금 감면·연금·대출·청약처럼 돈이 오가는 계산기",
     },
     {
-        "id": "humidity-calc",
-        "post": "2026-12-12-winter-humidity-humidifier.md",
-        "num": "2",
-        "title": "가습기 3종 유지비 비교 계산기",
-        "desc": (
-            "하루 가동 시간과 전기요금 누진 구간, 제품 소비전력과 필터값·교체 주기를 넣어 "
-            "초음파식·가열식·기화식의 월 전기요금, 월 필터비, 겨울 4개월 총 유지비를 비교합니다."
-        ),
-        "link": "/posts/winter-humidity-humidifier-2026.html",
-        "link_title": "겨울철 실내 적정 습도 40~50%와 가습기 3종 비교 — 세척과 유지비",
+        "key": "car",
+        "emoji": "🚗",
+        "label": "자동차·교통",
+        "tab": "자동차",
+        "desc": "자동차세·보험·유류비·통행료·정비처럼 차와 이동에 드는 비용 계산기",
     },
     {
-        "id": "water-calc",
-        "post": "2026-12-13-water-meter-freeze-prevention.md",
-        "num": "3",
-        "title": "수도 동파 방지 · 누수 감면 계산기",
-        "desc": (
-            "동파 방지로 물을 틀어 두는 날·시간에 따른 추가 수도요금과, 동파·지하 누수 때 "
-            "직전 3개월 평균 초과분의 감면 예상액(무안군 조례 50%)을 계산합니다."
-        ),
-        "link": "/posts/water-meter-freeze-prevention-2026.html",
-        "link_title": "겨울철 수도계량기 동파 예방 — 채우기·틀기·녹이기와 수도요금 감면",
-    },
-    {
-        "id": "warmup-calc",
-        "post": "2026-12-14-winter-car-heater-warmup-fuel.md",
-        "num": "4",
-        "title": "겨울철 공회전 예열 · 연료비 손실 계산기",
-        "desc": (
-            "하루 예열 시간과 예열하는 날 수, 냉간 공회전 연료 소모량, 유가를 넣으면 버려지는 "
-            "연료비와 한 달·겨울 4개월 손실액을 계산합니다. 히터·열선시트·열선 사용 비용도 함께 비교합니다."
-        ),
-        "link": "/posts/winter-car-heater-warmup-fuel-2026.html",
-        "link_title": "겨울철 패밀리카 히터·열선시트 연비 차이 — 공회전 예열 5분 vs 주행 예열",
-    },
-    {
-        "id": "insurance-calc",
-        "post": "2026-12-15-auto-insurance-renewal-discounts.md",
-        "num": "5",
-        "title": "자동차보험 특약 예상 절약 계산기",
-        "desc": (
-            "할인 전 보험료와 연간 주행거리, 운전자 범위를 넣고 마일리지 환급·티맵 안전운전·블랙박스·"
-            "자녀·첨단안전장치 할인을 골라 적용하면 예상 납부액과 절약액이 곱연산으로 나옵니다."
-        ),
-        "link": "/posts/auto-insurance-renewal-discounts-2026.html",
-        "link_title": "자동차보험 갱신 전 꼭 챙길 특약 5가지 — 마일리지·티맵·블랙박스·자녀할인 비교",
-    },
-    {
-        "id": "car-tax-calc",
-        "post": "2026-12-27-car-tax-prepay-discount-calculator-2027.md",
-        "num": "6",
-        "title": "2027 자동차세 연납 할인 계산기",
-        "desc": (
-            "차종(일반·전기차), 배기량, 최초 등록연도를 넣으면 차령 경감을 반영한 2027년 연세액과 "
-            "1월·3월·6월·9월 연납 공제액, 최종 납부액을 바로 계산합니다. 결과 복사·공유 버튼도 있습니다."
-        ),
-        "link": "/posts/car-tax-prepay-discount-calculator-2027.html",
-        "link_title": "2027 자동차세 연납 할인 계산기 — 내 차 얼마 아낄까?",
-    },
-    {
-        "id": "housing-savings-calc",
-        "post": "2026-12-31-housing-subscription-savings-calculator.md",
-        "num": "7",
-        "title": "주택청약통장 소득공제·인정액 도달 계산기",
-        "desc": (
-            "월 납입금액과 총급여, 기존 납입인정액, 목표 납입인정액, 과세표준 구간을 넣으면 "
-            "연 소득공제액과 세율별 절감액, 월 10만 원·25만 원 도달 기간, 청약통장 이자와 "
-            "정기예금 이자의 차이를 계산합니다."
-        ),
-        "link": "/posts/housing-subscription-savings-calculator-2026.html",
-        "link_title": "주택청약통장 월 25만 원, 몇 년이면 당첨될까?",
+        "key": "life",
+        "emoji": "🏠",
+        "label": "생활·가전·육아",
+        "tab": "생활",
+        "desc": "난방·전기요금·가전 유지비·초등 입학·육아휴직처럼 집안살림 계산기",
     },
 ]
-CALC_SLUGS = {"boiler-heating-bill-settings-2026", "winter-humidity-humidifier-2026",
-              "water-meter-freeze-prevention-2026", "winter-car-heater-warmup-fuel-2026",
-              "auto-insurance-renewal-discounts-2026", "car-tax-prepay-discount-calculator-2027",
-              "housing-subscription-savings-calculator-2026"}
+
+# 카테고리 자동 분류 키워드 — 제목·태그·계산기 제목·슬러그·설명에서 점수를 매겨 가장 높은 곳에 넣는다.
+TOOL_CATEGORY_KEYWORDS = {
+    "car": [
+        "자동차", "차량", "패밀리카", "타이어", "배터리", "와이퍼", "워셔액", "김서림", "성에",
+        "공회전", "예열", "연비", "주유", "유가", "휘발유", "경유", "하이브리드", "가솔린",
+        "자동차세", "취득세", "통행료", "ktx", "srt", "교통비", "주차", "운전", "열선",
+        "시동", "엔진", "부동액", "스노우체인", "블랙박스", "마일리지", "자동차보험", "주행",
+    ],
+    "money": [
+        "소득세", "세액", "세금", "감면", "연말정산", "소득공제", "월급", "실수령", "연봉",
+        "최저임금", "퇴직금", "실업급여", "구직급여", "대출", "금리", "대환", "중도상환",
+        "국민연금", "연금", "전세", "보증보험", "보증료", "청약", "납입인정액", "예금",
+        "적금", "이자", "신용카드", "체크카드", "현금영수증", "재테크", "환급", "경정청구",
+        "카드 소득공제",
+    ],
+    "life": [
+        "가습기", "제습기", "건조기", "전기요금", "전기세", "누진", "난방", "보일러", "가스비",
+        "도시가스", "수도", "동파", "결로", "습도", "환기", "가전", "전열", "전기장판",
+        "온수매트", "전기히터", "초등", "입학", "예비초등", "육아", "육아휴직", "출산", "아이",
+        "책상", "살림", "세탁", "냉장고", "에어컨", "공기청정기", "정수기", "청소",
+    ],
+}
+
+# 계산기 모음에 보여 줄 한 줄 기능 설명 (슬러그 기준). 없는 새 글은 글 설명에서 자동으로 뽑는다.
+TOOL_SUMMARIES = {
+    "boiler-heating-bill-settings-2026": "지난겨울 월평균 가스비와 현재·목표 설정온도를 넣으면 예상 절감률, 월 절약액, 겨울 4개월 절약액과 도시가스 캐시백을 계산합니다.",
+    "winter-humidity-humidifier-2026": "하루 가동 시간·누진 구간·소비전력·소모품값을 넣어 초음파식·가열식·기화식 가습기의 월 전기요금·필터비·겨울 4개월 유지비를 비교합니다.",
+    "water-meter-freeze-prevention-2026": "물을 틀어 두는 세기·시간으로 동파 방지 추가 수도요금을, 직전 3개월 평균 대비 초과 사용량으로 누수 감면 예상액을 계산합니다.",
+    "winter-car-heater-warmup-fuel-2026": "하루 예열 시간·예열 일수·유가를 넣어 버려지는 공회전 연료비(1회·월·겨울 4개월)와 히터·열선시트·열선 사용 비용을 계산합니다.",
+    "auto-insurance-renewal-discounts-2026": "할인 전 보험료·주행거리·운전자 범위를 넣고 마일리지·티맵·블랙박스·자녀·첨단안전장치 할인을 골라 예상 납부액과 절약액을 계산합니다.",
+    "car-tax-prepay-discount-calculator-2027": "차종·배기량·최초 등록연도를 넣으면 차령 경감을 반영한 2027년 자동차세 연세액과 1·3·6·9월 연납 공제액·최종 납부액을 계산합니다.",
+    "housing-subscription-savings-calculator-2026": "월 납입액·총급여·납입인정액·한계세율을 넣어 연 소득공제액과 절감 세액, 월 10만·25만 원 도달 기간, 청약통장과 정기예금 이자 차이를 계산합니다.",
+    "electric-heater-power-bill-2026": "기기 종류·소비전력·가동률·하루 사용 시간과 평소 사용량을 넣어 전기장판·온수매트·전기히터의 한 달 추가 전기요금(누진 반영)을 계산합니다.",
+    "sme-youth-tax-reduction-2026": "생년월일·최초 취업일·병역 기간으로 청년 요건을 판정하고 취업 시기별 감면율·한도로 중소기업 청년 소득세 감면액(5년 누적 포함)을 계산합니다.",
+    "ktx-vs-car-travel-cost-2026": "구간·KTX 운임·자차 거리·연비·통행료·주차비·다자녀 할인을 넣어 4인 가족의 KTX 왕복비와 자차 왕복비 중 유리한 쪽을 가려줍니다.",
+    "winter-condensation-dehumidifier-2026": "제습기 소비전력·하루 가동 시간·가동률·평소 사용량을 넣어 하루·한 달 추가 전기요금(12월 누진 반영)을 계산합니다.",
+    "elementary-school-prep-checklist-2027": "자녀 수·준비물 수준·돌봄 유형·사교육비·지자체 지원금을 넣어 입학 전 준비물 실부담, 월 돌봄·교육비, 1년 지출 예상액을 계산합니다.",
+    "salary-net-pay-calculator-2027": "월 세전 급여나 시급·근로시간, 비과세·부양가족·자녀 수를 넣어 2027년 4대보험·소득세를 뺀 월 실수령액과 2026년 대비 차이를 계산합니다.",
+    "card-tax-deduction-calculator-2026": "총급여·신용카드·체크카드·전통시장·대중교통 사용액을 넣어 25% 문턱, 예상 소득공제액·절세액과 12월 카드 선택(신용 vs 체크)을 판정합니다.",
+    "severance-unemployment-calculator-2027": "3개월 평균 월급·근속연수·나이·고용보험 가입기간을 넣어 퇴직금과 2027년 1일 구직급여일액·소정급여일수·총 실업급여를 계산합니다.",
+    "loan-refinance-breakeven-calculator-2026": "대출 잔액·기존·새 금리·중도상환수수료율·부대비용을 넣어 월 절감액, 초기 전환 비용, 손익분기 개월 수와 만기까지 순이익을 계산합니다.",
+    "hybrid-vs-gasoline-tco-calculator-2026": "가격 차이·연 주행거리·보유 기간·연비·유가·배기량을 넣어 하이브리드와 가솔린의 유류비·자동차세 절감액, 손익분기 연수·주행거리를 계산합니다.",
+    "clothes-dryer-electricity-cost-calculator-2026": "1회 소비전력량·건조 시간·주당 횟수·평소 사용량·계약 종류를 넣어 건조기 1회·월·연간 전기요금과 히트펌프·히터식 차액, 기기값 본전을 계산합니다.",
+    "national-pension-early-delayed-calculator-2026": "출생연도·정상 연금액·수령 시기(조기·정상·연기)·물가상승률을 넣어 월 수령액, 손익분기 나이, 90세까지 누적 수령액, 피부양자 가능 여부를 계산합니다.",
+    "multichild-car-tax-toll-discount-calculator-2026": "자녀 수·차량 가격·차종·연간 통행료·주말 이용 비중을 넣어 다자녀 취득세 감면액과 고속도로 통행료 할인, 첫해 총 절감액을 계산합니다.",
+    "jeonse-deposit-insurance-calculator-2026": "공시가격·시세·선순위 채권·전세보증금·보증기관을 넣어 보증한도와 가입 가능 여부(부채비율), 적용 보증료율·할인 후 보증료를 계산합니다.",
+    "parental-leave-pay-calculator-2026": "월 통상임금·제도(일반·6+6)·사용 기간·배우자 휴직 여부를 넣어 육아휴직 급여 총액과 육아기 근로시간 단축 급여·합산 소득을 계산합니다.",
+}
+
+CHECKLIST_SUMMARIES = {
+    "before-elementary-school-winter-desk-setup-2027": "취학통지서 수령부터 책상 높이·조도 500lux·수납 3원칙까지, 입학 전 겨울방학에 확인할 준비 체크리스트 10항목.",
+    "winter-family-car-battery-tire-2026": "한파 전 10분 점검 체크리스트 — 배터리 휴지 전압 12.4V, 타이어 공기압 +10%, 점프스타트 순서와 응급 대처.",
+    "winter-wiper-washer-defog-2026": "출발 전 3분 시야 체크리스트 — 와이퍼 교체 신호, 영하 25℃ 워셔액, 성에 제거 순서와 김서림 10초 해결.",
+}
+
+TOOLS_TABS_JS = """<script>
+(function () {
+  var tabs = document.querySelectorAll('.tools-tab[data-tools-tab]');
+  var cats = document.querySelectorAll('.tools-cat[data-cat]');
+  if (!tabs.length || !cats.length) { return; }
+  var list = document.getElementById('tools-list');
+  function activate(key) {
+    for (var i = 0; i < cats.length; i++) {
+      cats[i].hidden = !(key === 'all' || cats[i].getAttribute('data-cat') === key);
+    }
+    for (var j = 0; j < tabs.length; j++) {
+      var on = tabs[j].getAttribute('data-tools-tab') === key;
+      tabs[j].classList.toggle('is-active', on);
+      if (on) { tabs[j].setAttribute('aria-current', 'true'); }
+      else { tabs[j].removeAttribute('aria-current'); }
+    }
+  }
+  function tabFromHash() {
+    var m = /^#cat-(money|car|life)$/.exec(window.location.hash);
+    if (m) { activate(m[1]); }
+  }
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var key = this.getAttribute('data-tools-tab');
+      activate(key);
+      if (list) { list.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      try {
+        history.replaceState(null, '', key === 'all' ? window.location.pathname + window.location.search : '#cat-' + key);
+      } catch (e) {}
+    });
+  }
+  window.addEventListener('hashchange', tabFromHash);
+  tabFromHash();
+})();
+</script>"""
 
 
-def extract_calc(post_file: str, calc_id: str) -> str:
-    """글 본문에서 계산기 블록(<div class="calc-box" id="..."> ~ </script>)을 추출한다."""
-    text = (POSTS_DIR / post_file).read_text(encoding="utf-8")
-    start = text.find(f'<div class="calc-box" id="{calc_id}">')
-    if start == -1:
-        raise RuntimeError(f"계산기 블록을 찾지 못했습니다: {post_file} #{calc_id}")
-    end = text.find("</script>", start)
-    if end == -1:
-        raise RuntimeError(f"계산기 스크립트 끝을 찾지 못했습니다: {post_file} #{calc_id}")
-    return text[start:end + len("</script>")]
+def _plain(fragment: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", fragment or "")
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def classify_tool_category(text: str) -> str:
+    """키워드 점수로 카테고리를 자동 판정한다(점수가 모두 0이면 생활로 둔다)."""
+    hay = (text or "").lower()
+    scores = {
+        key: sum(hay.count(word.lower()) for word in words)
+        for key, words in TOOL_CATEGORY_KEYWORDS.items()
+    }
+    best = max(TOOL_CATEGORIES, key=lambda c: scores.get(c["key"], 0))
+    return best["key"] if scores.get(best["key"], 0) > 0 else "life"
+
+
+def _first_sentence(text: str, limit: int = 120) -> str:
+    text = _plain(text)
+    m = re.match(r"(.+?[.!?])(?:\s|$)", text)
+    out = m.group(1) if m else text
+    if len(out) > limit:
+        out = out[:limit - 1].rstrip() + "…"
+    return out
+
+
+def _checklist_summary(post) -> str:
+    if post["slug"] in CHECKLIST_SUMMARIES:
+        return CHECKLIST_SUMMARIES[post["slug"]]
+    for line in post["body"].split("\n"):
+        m = re.match(r"^#{2,4}\s+(.+)$", line.strip())
+        if m and "체크리스트" in m.group(1):
+            return _plain(m.group(1))
+    return _first_sentence(post["description"])
+
+
+def discover_tool_entries(posts):
+    """모든 글을 훑어 계산기/체크리스트 항목을 자동으로 만든다 (수동 고정 목록 없음)."""
+    entries = []
+    seen_calc_ids = {}
+    for post in posts:
+        body = post["body"]
+        calc_match = re.search(r'<div class="calc-box"[^>]*\bid="([^"]+)"[^>]*>', body)
+        has_checklist = bool(re.search(r"^\s*[-*]\s+\[[ xX]\]\s+", body, re.M))
+        if calc_match:
+            calc_id = calc_match.group(1)
+            if calc_id in seen_calc_ids:
+                raise RuntimeError(
+                    f"계산기 id가 겹칩니다: {calc_id} ({seen_calc_ids[calc_id]}, {post['slug']})"
+                )
+            seen_calc_ids[calc_id] = post["slug"]
+            end = body.find("</script>", calc_match.end())
+            if end == -1:
+                raise RuntimeError(f"계산기 스크립트 끝을 찾지 못했습니다: {post['slug']} #{calc_id}")
+            block = body[calc_match.start():end + len("</script>")]
+            widget_match = re.search(r"<h3[^>]*>(.*?)</h3>", block, re.S)
+            widget_title = _plain(widget_match.group(1)) if widget_match else post["title"]
+            kind = "calculator"
+            summary = TOOL_SUMMARIES.get(post["slug"]) or _first_sentence(post["description"])
+        else:
+            calc_id, block, widget_title = None, None, post["title"]
+            kind = "checklist" if has_checklist else "guide"
+            summary = _checklist_summary(post)
+        category = classify_tool_category(" ".join([
+            post["slug"], post["title"], widget_title, " ".join(post["tags"]), post["description"],
+        ]))
+        entries.append({
+            "kind": kind,
+            "cat": category,
+            "id": calc_id,
+            "slug": post["slug"],
+            "url": post["url"],
+            "title": post["title"],
+            "widget_title": widget_title,
+            "summary": summary,
+            "block": block,
+            "date": post["date"],
+            "updated": post["updated"],
+            "has_checklist": has_checklist,
+        })
+    entries.sort(key=lambda e: (e["date"], e["slug"]), reverse=True)
+    return entries
 
 
 def build_tools_page(posts):
-    index = "".join(
-        f'<a href="#{c["id"]}">{c["num"]}. {esc(c["title"])}</a>' for c in CALC_SOURCES
-    )
+    entries = discover_tool_entries(posts)
+    calculators = [e for e in entries if e["kind"] == "calculator"]
+    checklists = [e for e in entries if e["kind"] != "calculator"]
+    grouped = {c["key"]: {"calcs": [], "checklists": []} for c in TOOL_CATEGORIES}
+    for e in entries:
+        bucket = "calcs" if e["kind"] == "calculator" else "checklists"
+        grouped[e["cat"]][bucket].append(e)
+    num = 0
+    for c in TOOL_CATEGORIES:
+        for e in grouped[c["key"]]["calcs"]:
+            num += 1
+            e["num"] = num
+
+    tabs = [
+        f'<a class="tools-tab is-active" href="#tools-list" data-tools-tab="all" aria-current="true">'
+        f'전체 <span class="tools-tab-count">{len(entries)}</span></a>'
+    ]
+    for c in TOOL_CATEGORIES:
+        n = len(grouped[c["key"]]["calcs"]) + len(grouped[c["key"]]["checklists"])
+        tabs.append(
+            f'<a class="tools-tab" href="#cat-{c["key"]}" data-tools-tab="{c["key"]}">'
+            f'{c["emoji"]} {esc(c["tab"])} <span class="tools-tab-count">{n}</span></a>'
+        )
+
     sections = []
-    for c in CALC_SOURCES:
-        sections.append(f"""<section class="calc-sec">
-  <h2>{c['num']}. {esc(c['title'])}</h2>
-  <p class="calc-desc">{esc(c['desc'])}</p>
-{extract_calc(c['post'], c['id'])}
-  <p class="calc-src">계산 근거와 공식 자료는 가이드 글에서 확인하세요: <a href="{c['link']}">{esc(c['link_title'])}</a></p>
+    for c in TOOL_CATEGORIES:
+        calc_list = grouped[c["key"]]["calcs"]
+        chk_list = grouped[c["key"]]["checklists"]
+        if not calc_list and not chk_list:
+            continue
+        index = "".join(
+            f'<a href="#{e["id"]}"><span class="calc-index-num">{e["num"]}</span>{esc(e["widget_title"])}</a>'
+            for e in calc_list
+        )
+        index_html = (
+            f'<nav class="calc-index" aria-label="{esc(c["label"])} 계산기 바로가기">{index}</nav>'
+            if calc_list else ""
+        )
+        calc_html = []
+        for e in calc_list:
+            calc_html.append(f"""<section class="calc-sec">
+  <h3 class="calc-sec-title"><span class="calc-sec-num">{e['num']}</span> {esc(e['widget_title'])}</h3>
+  <p class="calc-desc">{esc(e['summary'])}</p>
+{e['block']}
+  <p class="calc-src">계산 근거와 공식 자료는 가이드 글에서 확인하세요: <a href="{e['url']}">{esc(e['title'])}</a></p>
 </section>""")
-    content = f"""<div class="wrap section">
-  <h1 class="page-title">계산기 모음</h1>
-  <p class="page-desc">생활에 바로 쓰는 계산기 7종입니다. 숫자를 움직이면 그 자리에서 결과가 바뀝니다. 보일러 난방비 절약, 가습기 3종 유지비, 수도 동파·누수 감면, 공회전 예열 연료비, 자동차보험 특약 절약, 2027년 자동차세 연납 할인, 주택청약통장 소득공제·인정액 도달 기간까지 계산에 쓴 공식과 근거는 각 계산기 아래의 가이드 글에 정리해 두었습니다.</p>
-  <nav class="calc-index" aria-label="계산기 바로가기">{index}</nav>
-  {''.join(sections)}
-  <p class="calc-note" style="margin-top:26px">계산 결과는 입력한 조건에 따른 참고치입니다. 전기요금·수도요금 단가는 우리 집 고지서와 관할 사업소 요금표로, 자동차세는 위택스와 관할 시·군·구 고지서로 확인하고, 기기 설정은 제품 취급설명서를 우선하세요.</p>
-</div>"""
-    jsonld = (
-        '<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage",'
-        '"name":"계산기 모음","description":"보일러 난방비·가습기 유지비·수도 동파 감면·공회전 예열 연료비·자동차보험 특약 절약·자동차세 연납 할인·주택청약통장 소득공제·인정액 도달 계산기 모음",'
-        f'"url":"{SITE["url"]}/tools.html","inLanguage":"ko-KR",'
-        f'"isPartOf":{{"@type":"WebSite","name":"{SITE["name"]}","url":"{SITE["url"]}/"}}}}</script>'
+        checklist_html = ""
+        if chk_list:
+            cards = "".join(f"""<a class="tools-card" href="{e['url']}">
+      <span class="tools-card-kind">{c['emoji']} {esc(c['label'])} · {'체크리스트' if e['kind'] == 'checklist' else '가이드'}</span>
+      <strong class="tools-card-title">{esc(e['title'])}</strong>
+      <span class="tools-card-desc">{esc(e['summary'])}</span>
+    </a>""" for e in chk_list)
+            checklist_html = f"""
+  <div class="tools-checklist">
+    <h3 class="tools-subtitle">점검 체크리스트 <span class="tools-cat-count">{len(chk_list)}편</span></h3>
+    <div class="tools-cards">{cards}</div>
+  </div>"""
+        count_text = f"계산기 {len(calc_list)}개" + (f" · 체크리스트 {len(chk_list)}편" if chk_list else "")
+        sections.append(f"""<section class="tools-cat" id="cat-{c['key']}" data-cat="{c['key']}" aria-labelledby="cat-{c['key']}-title">
+  <header class="tools-cat-head">
+    <h2 class="tools-cat-title" id="cat-{c['key']}-title">{c['emoji']} {esc(c['label'])} <span class="tools-cat-count">{count_text}</span></h2>
+    <p class="tools-cat-desc">{esc(c['desc'])}</p>
+  </header>
+  {index_html}
+  {''.join(calc_html)}
+  {checklist_html}
+</section>""")
+
+    intro = (
+        f"생활에 바로 쓰는 계산기 <strong>{len(calculators)}종</strong>"
+        + (f"과 점검 체크리스트 <strong>{len(checklists)}편</strong>" if checklists else "")
+        + "을 한곳에 모았습니다. 위 카테고리 탭에서 골라 보거나 전체 목록을 한 번에 볼 수 있습니다. "
+        "숫자를 움직이면 그 자리에서 결과가 바뀌고, 계산에 쓴 공식과 근거는 각 계산기 아래의 가이드 글에 정리해 두었습니다."
     )
+    content = f"""<div class="wrap section tools-page">
+  <h1 class="page-title">계산기 모음</h1>
+  <p class="page-desc">{intro}</p>
+  <nav class="tools-tabs" aria-label="계산기 카테고리 탭">{''.join(tabs)}</nav>
+  <div id="tools-list" class="tools-list">
+{''.join(sections)}
+  </div>
+  <p class="calc-note" style="margin-top:26px">계산 결과는 입력한 조건에 따른 참고치입니다. 전기요금·수도요금 단가는 우리 집 고지서와 관할 사업소 요금표로, 자동차세는 위택스와 관할 시·군·구 고지서로 확인하고, 기기 설정은 제품 취급설명서를 우선하세요.</p>
+</div>
+{TOOLS_TABS_JS}"""
+    meta_desc = (
+        f"금융·세금, 자동차·교통, 생활·가전·육아 계산기 {len(calculators)}종"
+        + (f"과 점검 체크리스트 {len(checklists)}편" if checklists else "")
+        + "을 한곳에서 바로 계산하는 도구 모음입니다. 월급 실수령액·연말정산·자동차세·보험·난방비·전기요금·육아휴직 급여까지 공식 자료 기준 계산기와 가이드 글로 연결합니다."
+    )
+    jsonld = '<script type="application/ld+json">' + json.dumps({
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "계산기 모음",
+        "description": meta_desc,
+        "url": SITE["url"] + "/tools.html",
+        "inLanguage": "ko-KR",
+        "isPartOf": {"@type": "WebSite", "name": SITE["name"], "url": SITE["url"] + "/"},
+    }, ensure_ascii=False) + "</script>"
     return page_shell(
-        title=f"계산기 모음 — 난방비·가습기·수도 동파·예열 연료비·자동차보험·자동차세 연납·청약통장 계산기 | {SITE['name']}",
-        description=(
-            "보일러 난방비 절약, 가습기 3종 유지비, 수도계량기 동파 방지·누수 감면, 겨울철 공회전 예열 연료비, "
-            "자동차보험 갱신 특약 절약, 2027년 자동차세 연납 할인, 주택청약통장 소득공제·인정액 도달 기간까지 7가지 계산기를 한곳에서 바로 계산하는 도구 모음입니다."
-        ),
+        title=f"계산기 모음 — 금융·세금·자동차·생활 계산기 {len(calculators)}종 | {SITE['name']}",
+        description=meta_desc,
         canonical=SITE["url"] + "/tools.html", content=content, jsonld=jsonld,
+        # 이 페이지 전용 스타일이 추가된 style.css를 캐시 없이 바로 받도록 버전 쿼리를 한 번 더 건다.
+        extra_head='<link rel="stylesheet" href="/assets/css/style.css?v=20261231-tools">',
     )
 
 
@@ -858,7 +1033,8 @@ def write_sitemap(posts, pages):
     today = datetime.now().strftime("%Y-%m-%d")
     urls = [(SITE["url"] + "/", today)]
     urls.append((SITE["url"] + "/posts.html", posts[0]["updated"] if posts else "2026-01-01"))
-    calc_updated = max((p["updated"] for p in posts if p["slug"] in CALC_SLUGS), default=today)
+    # 계산기 모음(tools.html)은 이제 모든 글을 자동으로 싣는다 → 전체 글의 최신 수정일
+    calc_updated = max((p["updated"] for p in posts), default=today)
     urls.append((SITE["url"] + "/tools.html", calc_updated))
     for slug, meta in pages.items():
         urls.append((f"{SITE['url']}/{slug}.html", meta.get("updated", meta.get("date", datetime.now().strftime("%Y-%m-%d")))))
