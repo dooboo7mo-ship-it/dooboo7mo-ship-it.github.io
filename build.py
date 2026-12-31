@@ -770,10 +770,24 @@ CALC_SOURCES = [
         "link": "/posts/car-tax-prepay-discount-calculator-2027.html",
         "link_title": "2027 자동차세 연납 할인 계산기 — 내 차 얼마 아낄까?",
     },
+    {
+        "id": "housing-savings-calc",
+        "post": "2026-12-31-housing-subscription-savings-calculator.md",
+        "num": "7",
+        "title": "주택청약통장 소득공제·인정액 도달 계산기",
+        "desc": (
+            "월 납입금액과 총급여, 기존 납입인정액, 목표 납입인정액, 과세표준 구간을 넣으면 "
+            "연 소득공제액과 세율별 절감액, 월 10만 원·25만 원 도달 기간, 청약통장 이자와 "
+            "정기예금 이자의 차이를 계산합니다."
+        ),
+        "link": "/posts/housing-subscription-savings-calculator-2026.html",
+        "link_title": "주택청약통장 월 25만 원, 몇 년이면 당첨될까?",
+    },
 ]
 CALC_SLUGS = {"boiler-heating-bill-settings-2026", "winter-humidity-humidifier-2026",
               "water-meter-freeze-prevention-2026", "winter-car-heater-warmup-fuel-2026",
-              "auto-insurance-renewal-discounts-2026", "car-tax-prepay-discount-calculator-2027"}
+              "auto-insurance-renewal-discounts-2026", "car-tax-prepay-discount-calculator-2027",
+              "housing-subscription-savings-calculator-2026"}
 
 
 def extract_calc(post_file: str, calc_id: str) -> str:
@@ -802,22 +816,22 @@ def build_tools_page(posts):
 </section>""")
     content = f"""<div class="wrap section">
   <h1 class="page-title">계산기 모음</h1>
-  <p class="page-desc">생활에 바로 쓰는 계산기 6종입니다. 숫자를 움직이면 그 자리에서 결과가 바뀝니다. 보일러 난방비 절약, 가습기 3종 유지비, 수도 동파·누수 감면, 공회전 예열 연료비, 자동차보험 특약 절약, 2027년 자동차세 연납 할인까지 계산에 쓴 공식과 근거는 각 계산기 아래의 가이드 글에 정리해 두었습니다.</p>
+  <p class="page-desc">생활에 바로 쓰는 계산기 7종입니다. 숫자를 움직이면 그 자리에서 결과가 바뀝니다. 보일러 난방비 절약, 가습기 3종 유지비, 수도 동파·누수 감면, 공회전 예열 연료비, 자동차보험 특약 절약, 2027년 자동차세 연납 할인, 주택청약통장 소득공제·인정액 도달 기간까지 계산에 쓴 공식과 근거는 각 계산기 아래의 가이드 글에 정리해 두었습니다.</p>
   <nav class="calc-index" aria-label="계산기 바로가기">{index}</nav>
   {''.join(sections)}
   <p class="calc-note" style="margin-top:26px">계산 결과는 입력한 조건에 따른 참고치입니다. 전기요금·수도요금 단가는 우리 집 고지서와 관할 사업소 요금표로, 자동차세는 위택스와 관할 시·군·구 고지서로 확인하고, 기기 설정은 제품 취급설명서를 우선하세요.</p>
 </div>"""
     jsonld = (
         '<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage",'
-        '"name":"계산기 모음","description":"보일러 난방비·가습기 유지비·수도 동파 감면·공회전 예열 연료비·자동차보험 특약 절약·자동차세 연납 할인 계산기 모음",'
+        '"name":"계산기 모음","description":"보일러 난방비·가습기 유지비·수도 동파 감면·공회전 예열 연료비·자동차보험 특약 절약·자동차세 연납 할인·주택청약통장 소득공제·인정액 도달 계산기 모음",'
         f'"url":"{SITE["url"]}/tools.html","inLanguage":"ko-KR",'
         f'"isPartOf":{{"@type":"WebSite","name":"{SITE["name"]}","url":"{SITE["url"]}/"}}}}</script>'
     )
     return page_shell(
-        title=f"계산기 모음 — 난방비·가습기·수도 동파·예열 연료비·자동차보험·자동차세 연납 계산기 | {SITE['name']}",
+        title=f"계산기 모음 — 난방비·가습기·수도 동파·예열 연료비·자동차보험·자동차세 연납·청약통장 계산기 | {SITE['name']}",
         description=(
             "보일러 난방비 절약, 가습기 3종 유지비, 수도계량기 동파 방지·누수 감면, 겨울철 공회전 예열 연료비, "
-            "자동차보험 갱신 특약 절약, 2027년 자동차세 연납 할인까지 6가지 계산기를 한곳에서 바로 계산하는 도구 모음입니다."
+            "자동차보험 갱신 특약 절약, 2027년 자동차세 연납 할인, 주택청약통장 소득공제·인정액 도달 기간까지 7가지 계산기를 한곳에서 바로 계산하는 도구 모음입니다."
         ),
         canonical=SITE["url"] + "/tools.html", content=content, jsonld=jsonld,
     )
