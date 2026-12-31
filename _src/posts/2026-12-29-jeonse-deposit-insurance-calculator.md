@@ -233,6 +233,7 @@ HUG·HF는 수도권 **7억 원**·그 외 5억 원에서 자르고 SGI는 아�
 
 - [2027년 급여 실수령액 계산기](/posts/salary-net-pay-calculator-2027.html) — 4대보험·소득세 뗀 월 실수령액 비교
 - [대환 손익분기 계산기](/posts/loan-refinance-breakeven-calculator-2026.html) — 중도상환수수료와 금리차 몇 %p부터 이득
+- [주택청약통장 월 25만 원, 몇 년이면 당첨될까?](/posts/housing-subscription-savings-calculator-2026.html) — 소득공제 300만 원·납입인정액 25만 원 도달 기간 계산기
 - [생활 계산기 모음](/tools.html) — 난방비·가습기·수도 동파·예열 연료비·자동차보험·자동차세 연납 계산기
 
 </div>
