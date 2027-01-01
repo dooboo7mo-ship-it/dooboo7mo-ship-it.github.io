@@ -585,7 +585,15 @@ def pick_kmong_cta(post):
     return {"product": "budget-excel", "lead": default_lead}
 
 
+# 2027-01-01 애드센스 심사 중: 승인 전까지 본문에 크몽 등 상업·홍보 링크(CTA)를 노출하지 않는다.
+# (2027-01-01 대열님 "애드센스 승인 후 링크 거는 것으로" 확정) 승인 후 이 값을 True로 되돌리면
+# 글별 KMONG_CTA/KMONG_PRODUCTS 연결 박스가 다시 붙는다.
+KMONG_CTA_ENABLED = False
+
+
 def kmong_cta_html(post):
+    if not KMONG_CTA_ENABLED:
+        return ""
     cta = pick_kmong_cta(post)
     if not cta or cta.get("product") not in KMONG_PRODUCTS:
         return ""
@@ -774,6 +782,7 @@ TOOL_SUMMARIES = {
     "multichild-car-tax-toll-discount-calculator-2026": "자녀 수·차량 가격·차종·연간 통행료·주말 이용 비중을 넣어 다자녀 취득세 감면액과 고속도로 통행료 할인, 첫해 총 절감액을 계산합니다.",
     "jeonse-deposit-insurance-calculator-2026": "공시가격·시세·선순위 채권·전세보증금·보증기관을 넣어 보증한도와 가입 가능 여부(부채비율), 적용 보증료율·할인 후 보증료를 계산합니다.",
     "parental-leave-pay-calculator-2026": "월 통상임금·제도(일반·6+6)·사용 기간·배우자 휴직 여부를 넣어 육아휴직 급여 총액과 육아기 근로시간 단축 급여·합산 소득을 계산합니다.",
+    "health-insurance-dependent-2027": "관계·소득 항목·재산세 과세표준을 넣어 2027년 피부양자 세 관문(소득 2,000만 원·재산 5.4억/9억 원) 통과 여부와 탈락 시 지역보험료(건강보험 7.19%·장기요양 13.90%)를 계산합니다.",
 }
 
 CHECKLIST_SUMMARIES = {

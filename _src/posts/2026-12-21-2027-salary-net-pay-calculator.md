@@ -218,6 +218,7 @@ faq:
 <div class="rel-box">
 <p class="rel-box-title">🧮 함께 보면 좋은 생활 계산기</p>
 
+- [건강보험 피부양자 탈락, 소득·재산 얼마면 걸릴까?](/posts/health-insurance-dependent-2027.html) — 소득 2,000만 원·재산 과표 5.4억 원 기준 자가진단 계산기
 - [국민연금 조기수령·연기, 몇 살까지 살아야 이득일까?](/posts/national-pension-early-delayed-calculator-2026.html) — 76.7세·83.9세 손익분기, 감액 6%·가산 7.2% 계산기
 - [2027년 실업급여, 하루 얼마를 며칠 받을까?](/posts/severance-unemployment-calculator-2027.html) — 퇴직금·실업급여로 소득 공백 버티기
 - [전세보증보험 가입 가능 여부·보증료 계산기](/posts/jeonse-deposit-insurance-calculator-2026.html) — 공시가격 126% 한도와 HUG·HF·SGI 보증료
