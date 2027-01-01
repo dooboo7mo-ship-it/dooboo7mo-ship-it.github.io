@@ -243,6 +243,8 @@ faq:
 - [2027 월급 실수령액, 4대보험 오르면 얼마 빠질까?](/posts/salary-net-pay-calculator-2027.html) — 4대보험·소득세 뗀 월 실수령액 계산
 - [2027년 실업급여, 하루 얼마를 며칠 받을까?](/posts/severance-unemployment-calculator-2027.html) — 퇴직금·실업급여로 소득 공백 버티기
 - [다자녀 자동차 취득세, 2자녀·3자녀 얼마나 깎일까?](/posts/multichild-car-tax-toll-discount-calculator-2026.html) — 6인승 이하 3자녀 면제, 주말 통행료 20%
+- [연차 반일·시간 단위 분할 계산기](/posts/annual-leave-hourly-split-calculator-2027.html) — 2027년 6월 10일부터 반차 청구, 남은 연차(일·시간) 계산
+- [예비초등 입학 준비 체크리스트](/posts/elementary-school-prep-checklist-2027.html) — 취학통지서·예방접종·늘봄학교 일정과 준비물 비용
 - [생활 계산기 모음](/tools.html) — 난방비·가습기·수도 동파·예열 연료비·자동차보험·자동차세 연납 계산기
 
 </div>

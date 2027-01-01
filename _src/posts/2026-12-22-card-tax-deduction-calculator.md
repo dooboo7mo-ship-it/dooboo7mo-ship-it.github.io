@@ -210,6 +210,7 @@ faq:
 
 - [2027년 월급 실수령액 계산기](/posts/salary-net-pay-calculator-2027.html) — 4대보험·소득세 뗀 월 실수령액 비교
 - [주택청약통장 월 25만 원, 몇 년이면 당첨될까?](/posts/housing-subscription-savings-calculator-2026.html) — 소득공제 300만 원·납입인정액 25만 원 도달 기간 계산기
+- [중소기업 청년 소득세 90% 감면·경정청구 환급 계산기](/posts/sme-youth-tax-reduction-2026.html) — 병역 차감 나이, 연 200만 원 한도, 놓친 감면 환급
 - [생활 계산기 모음](/tools.html) — 난방비·가습기·수도 동파·예열 연료비·자동차보험·자동차세 연납 계산기
 
 </div>

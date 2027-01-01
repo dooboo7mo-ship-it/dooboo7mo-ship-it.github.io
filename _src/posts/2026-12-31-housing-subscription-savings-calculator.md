@@ -229,6 +229,7 @@ faq:
 - [전세보증보험 가입 가능 여부·보증료 계산기](/posts/jeonse-deposit-insurance-calculator-2026.html) — 공시가격 126% 한도와 HUG·HF·SGI 보증료
 - [카드 소득공제 25%, 12월엔 뭘 써야 이득일까?](/posts/card-tax-deduction-calculator-2026.html) — 소득공제 종합한도 2,500만 원 안에서 카드·청약 몫 나누기
 - [2027년 월급 실수령액, 4대보험 오르면 얼마 빠질까?](/posts/salary-net-pay-calculator-2027.html) — 총급여 7,000만 원 기준과 실수령액 계산
+- [비사업용 토지 양도세, 2027 vs 2028 비교 계산기](/posts/non-business-land-tax-2027-vs-2028.html) — 2028년 중과 20%p·장기보유특별공제 배제 전후 세액
 - [생활 계산기 모음](/tools.html) — 난방비·가습기·수도 동파·예열 연료비·자동차보험·자동차세 연납 계산기
 
 </div>

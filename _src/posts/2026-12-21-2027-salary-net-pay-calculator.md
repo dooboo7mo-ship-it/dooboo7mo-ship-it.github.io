@@ -224,6 +224,7 @@ faq:
 - [전세보증보험 가입 가능 여부·보증료 계산기](/posts/jeonse-deposit-insurance-calculator-2026.html) — 공시가격 126% 한도와 HUG·HF·SGI 보증료
 - [육아휴직 급여 12개월, 얼마나 받을 수 있을까?](/posts/parental-leave-pay-calculator-2026.html) — 상한 250만·450만 원, 6+6 부모함께·사후지급금 폐지 계산기
 - [주택청약통장 월 25만 원, 몇 년이면 당첨될까?](/posts/housing-subscription-savings-calculator-2026.html) — 소득공제 300만 원·납입인정액 25만 원 도달 기간 계산기
+- [중소기업 청년 소득세 90% 감면·경정청구 환급 계산기](/posts/sme-youth-tax-reduction-2026.html) — 소득세 감면 90%·연 200만 원 한도와 병역 차감 나이
 - [계산기 모음](/tools.html) — 난방비·가습기·수도 동파·예열 연료비·자동차보험·자동차세 연납 계산기
 
 </div>

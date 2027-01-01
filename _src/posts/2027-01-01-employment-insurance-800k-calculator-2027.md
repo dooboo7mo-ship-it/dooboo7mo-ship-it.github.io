@@ -237,6 +237,7 @@ faq:
 
 - [2027 월급 실수령액, 4대보험 오르면 얼마 빠질까?](/posts/salary-net-pay-calculator-2027.html) — 고용보험 1.0%를 포함한 2027년 4대보험·소득세 계산
 - [2027년 실업급여, 하루 얼마를 며칠 받을까?](/posts/severance-unemployment-calculator-2027.html) — 1일 구직급여일액과 소정급여일수 계산
+- [연차 반일·시간 단위 분할 계산기](/posts/annual-leave-hourly-split-calculator-2027.html) — 2027년 6월 10일 시행 반차 청구권과 남은 연차(일·시간) 계산
 - [계산기 모음](/tools.html) — 건강보험 피부양자·자동차세 연납·육아휴직 급여 계산기
 
 </div>
