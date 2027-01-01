@@ -73,6 +73,7 @@ h1,h2,h3,h4{color:var(--ink);line-height:1.35;letter-spacing:-.01em}
 .card:hover{border-color:#c9d3d9;transform:translateY(-1px)}
 .card-media{display:block;background:var(--bg-soft);aspect-ratio:16/9;overflow:hidden}
 .card-media img{width:100%;height:100%;object-fit:cover}
+.card-media picture{display:block;width:100%;height:100%}
 .card-body{padding:16px 18px 18px}
 .card-meta{display:flex;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:.8rem;margin-bottom:8px}
 .card-title{font-size:1.1rem;margin:0 0 8px;letter-spacing:-.01em}
@@ -101,6 +102,7 @@ h1,h2,h3,h4{color:var(--ink);line-height:1.35;letter-spacing:-.01em}
 .post-lead{margin:14px 0 0;font-size:1rem;color:#4a5460;border-left:3px solid var(--brand);padding-left:12px}
 .post-hero{margin:22px auto 26px}
 .post-hero img{border-radius:var(--radius);width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg-soft)}
+.post-hero picture,.post-body picture{display:block}
 .post-body{font-size:1.02rem}
 .post-body h2{font-size:1.34rem;margin:40px 0 14px;padding-top:10px;border-top:1px solid var(--line)}
 .post-body h2:first-child{margin-top:6px;border-top:0}

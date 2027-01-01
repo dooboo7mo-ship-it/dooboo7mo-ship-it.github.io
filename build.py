@@ -125,7 +125,8 @@ def inline(text: str) -> str:
     text = html.escape(text, quote=False)
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
     text = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)",
-                  r'<img src="\2" alt="\1" loading="lazy" decoding="async">', text)
+                  lambda m: picture_tag(m.group(2), m.group(1), *_image_dims(m.group(2)),
+                                        sizes=POST_IMG_SIZES, loading="lazy"), text)
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
@@ -299,9 +300,102 @@ def clarity_head() -> str:
     )
 
 
+# ---------------------------------------------------------------- 성능(LCP) 최적화
+# 2027-01-02: PageSpeed 모바일 LCP 3.7s 개선 — WebP picture + LCP 이미지 preload/fetchpriority,
+# 렌더 차단 CSS 제거(소형 style.css를 문서에 인라인), 모든 이미지에 width/height 명시.
+IMG_DIR = ROOT / "assets" / "images"
+STYLE_PATH = ROOT / "assets" / "css" / "style.css"
+CARD_IMG_SIZES = "(min-width:700px) 513px, calc(100vw - 36px)"
+FEATURED_IMG_SIZES = "(min-width:700px) 558px, calc(100vw - 36px)"
+POST_IMG_SIZES = "(min-width:760px) 684px, calc(100vw - 36px)"
+
+
+def _load_image_manifest():
+    p = IMG_DIR / "image-manifest.json"
+    if p.exists():
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+IMAGE_MANIFEST = _load_image_manifest()
+
+
+def _image_dims(src):
+    """이미지 경로(/assets/images/x.jpg)의 실제 (width, height). 모르면 (None, None)."""
+    name = src.rsplit("/", 1)[-1]
+    dims = IMAGE_MANIFEST.get(name)
+    if dims and len(dims) == 2:
+        return int(dims[0]), int(dims[1])
+    p = ROOT / src.lstrip("/")
+    if p.exists():
+        try:
+            from PIL import Image
+            with Image.open(p) as im:
+                return im.width, im.height
+        except Exception:
+            pass
+    return None, None
+
+
+def _webp_srcset(src):
+    """같은 이름의 .webp(원본 폭)와 -800w.webp가 있으면 srcset 문자열, 없으면 빈 문자열."""
+    if not src.lower().endswith((".jpg", ".jpeg")):
+        return ""
+    stem = src.rsplit(".", 1)[0]
+    webp = stem + ".webp"
+    if not (ROOT / webp.lstrip("/")).exists():
+        return ""
+    w, _ = _image_dims(src)
+    mobile = f"{stem}-800w.webp"
+    if w and w > 800 and (ROOT / mobile.lstrip("/")).exists():
+        return f"{mobile} 800w, {webp} {w}w"
+    return webp
+
+
+def picture_tag(src, alt_html, width=None, height=None, sizes=None,
+                loading=None, decoding="async", fetchpriority=None):
+    """WebP <picture> + 원본 JPG 폴백 <img>. alt_html은 이미 HTML 이스케이프된 값."""
+    attrs = [f'src="{src}"', f'alt="{alt_html}"']
+    if width and height:
+        attrs.append(f'width="{width}" height="{height}"')
+    if loading:
+        attrs.append(f'loading="{loading}"')
+    if decoding:
+        attrs.append(f'decoding="{decoding}"')
+    if fetchpriority:
+        attrs.append(f'fetchpriority="{fetchpriority}"')
+    img = f'<img {" ".join(attrs)}>'
+    srcset = _webp_srcset(src)
+    if srcset:
+        sizes_attr = f' sizes="{sizes}"' if sizes else ""
+        return f'<picture><source type="image/webp" srcset="{srcset}"{sizes_attr}>{img}</picture>'
+    return img
+
+
+def preload_link(src, sizes):
+    """LCP 이미지 <link rel="preload"> — picture가 고를 WebP 후보와 같은 리소스를 지정한다."""
+    srcset = _webp_srcset(src)
+    if srcset:
+        webp = src.rsplit(".", 1)[0] + ".webp"
+        return (f'<link rel="preload" as="image" href="{webp}" type="image/webp" '
+                f'imagesrcset="{srcset}" imagesizes="{sizes}" fetchpriority="high">')
+    return f'<link rel="preload" as="image" href="{src}" fetchpriority="high">'
+
+
+def inline_css() -> str:
+    """렌더 차단 외부 CSS 요청을 없애기 위해 style.css를 문서에 인라인한다(내용은 동일)."""
+    css = STYLE_PATH.read_text(encoding="utf-8")
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = "\n".join(line.strip() for line in css.split("\n") if line.strip())
+    return f"<style>\n{css}\n</style>"
+
+
 def page_shell(*, title, description, canonical, content, og_type="website",
                og_image=None, extra_head="", body_class="", jsonld="", og_title=None,
-               twitter_title=None):
+               twitter_title=None, preload_image=""):
     image = SITE["url"] + (og_image or SITE["og_image"])
     og_title = og_title or title
     twitter_title = twitter_title or og_title
@@ -339,12 +433,13 @@ def page_shell(*, title, description, canonical, content, og_type="website",
 <meta name="twitter:title" content="{esc(twitter_title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{image}">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261227-cartax">
+{inline_css()}
 {adsense_head()}
 {analytics_head()}
 {clarity_head()}
 {jsonld}
 {extra_head}
+{preload_image}
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -460,12 +555,19 @@ def post_jsonld(post):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
-def card(post, featured=False):
+def card(post, featured=False, priority=False):
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in post["tags"])
     cls = "card card--featured" if featured else "card"
+    sizes = FEATURED_IMG_SIZES if featured else CARD_IMG_SIZES
+    img_html = picture_tag(
+        post["image"], esc(post["image_alt"] or post["title"]),
+        width=1200, height=675, sizes=sizes,
+        loading=None if priority else "lazy",
+        fetchpriority="high" if priority else None,
+    )
     return f"""<article class="{cls}">
   <a class="card-media" href="{post['url']}">
-    <img src="{post['image']}" alt="{esc(post['image_alt'] or post['title'])}" loading="lazy" decoding="async" width="1200" height="675">
+    {img_html}
   </a>
   <div class="card-body">
     <div class="card-meta"><time datetime="{post['date']}">{ko_date(post['date'])}</time><span>·</span><span>약 {post['minutes']}분</span></div>
@@ -609,6 +711,10 @@ def kmong_cta_html(post):
 
 def build_post(post):
     body = md_to_html(post["body"])
+    hero_img = picture_tag(
+        post["image"], esc(post["image_alt"] or post["title"]),
+        width=1200, height=675, sizes=POST_IMG_SIZES, fetchpriority="high",
+    )
     content = f"""<article class="post">
   <div class="wrap wrap--narrow">
     <nav class="breadcrumb" aria-label="위치"><a href="/">홈</a> <span>/</span> <a href="/posts.html">글 전체</a> <span>/</span> <span>{esc(post['tags'][0] if post['tags'] else '생활 정보')}</span></nav>
@@ -619,7 +725,7 @@ def build_post(post):
     </header>
   </div>
   <figure class="post-hero wrap wrap--narrow">
-    <img src="{post['image']}" alt="{esc(post['image_alt'] or post['title'])}" width="1200" height="675">
+    {hero_img}
   </figure>
   <div class="wrap wrap--narrow">
     {ad_slot('top')}
@@ -643,6 +749,7 @@ def build_post(post):
         canonical=SITE["url"] + post["url"], content=content,
         og_type="article", og_image=post["image"], body_class="is-post",
         jsonld=post_jsonld(post), og_title=post["title"],
+        preload_image=preload_link(post["image"], POST_IMG_SIZES),
     )
 
 
@@ -650,7 +757,7 @@ def build_index(posts):
     latest = posts[0] if posts else None
     rest = posts[1:]
     cards = "\n".join(card(p) for p in rest)
-    featured = card(latest, featured=True) if latest else ""
+    featured = card(latest, featured=True, priority=True) if latest else ""
     content = f"""<section class="hero">
   <div class="wrap">
     <p class="eyebrow">{esc(SITE['tagline'])}</p>
@@ -673,11 +780,12 @@ def build_index(posts):
         title=f"{SITE['name']} — {SITE['tagline']}",
         description=SITE["description"],
         canonical=SITE["url"] + "/", content=content, jsonld=jsonld,
+        preload_image=preload_link(latest["image"], FEATURED_IMG_SIZES) if latest else "",
     )
 
 
 def build_posts_page(posts):
-    cards = "\n".join(card(p) for p in posts)
+    cards = "\n".join(card(p, priority=(i == 0)) for i, p in enumerate(posts))
     content = f"""<div class="wrap section">
   <h1 class="page-title">글 전체</h1>
   <p class="page-desc">자동차·가전·집안 살림처럼 돈과 안전이 걸린 문제를 표와 체크리스트로 정리한 글 모음입니다.</p>
@@ -688,6 +796,7 @@ def build_posts_page(posts):
         title=f"글 전체 | {SITE['name']}",
         description="생활과 패밀리카 노트의 전체 글 목록입니다.",
         canonical=SITE["url"] + "/posts.html", content=content,
+        preload_image=preload_link(posts[0]["image"], CARD_IMG_SIZES) if posts else "",
     )
 
 
@@ -1020,8 +1129,6 @@ def build_tools_page(posts):
         title=f"계산기 모음 — 금융·세금·자동차·생활 계산기 {len(calculators)}종 | {SITE['name']}",
         description=meta_desc,
         canonical=SITE["url"] + "/tools.html", content=content, jsonld=jsonld,
-        # 이 페이지 전용 스타일이 추가된 style.css를 캐시 없이 바로 받도록 버전 쿼리를 한 번 더 건다.
-        extra_head='<link rel="stylesheet" href="/assets/css/style.css?v=20261231-tools">',
     )
 
 
