@@ -75,7 +75,7 @@ kWh당 **14원**(기후환경 9원+연료비조정 5원)에 부가세 10%·전�
 
 <figure class="photo">
   <img src="/assets/images/dryer-cost-real.jpg" alt="집에서 쓰는 LG 트롬 건조기 실물. 은색 본체 왼쪽 위에 LG TROMM 건조기와 듀얼인버터 히트펌프 17kg 표시가 있고, 문을 연 원형 드럼 안에 건조기볼이 들어 있으며 상단 조작부에 다이얼과 디스플레이가 있다" width="1200" height="1600" loading="lazy" decoding="async">
-  <figcaption>집에서 쓰는 LG 트롬 듀얼인버터 히트펌프 건조기(17kg)를 직접 촬영한 실물 사진입니다. 위 표의 인버터 히트펌프 16~20kg 행(1회 2.4kWh)이 이 용량에 해당합니다.</figcaption>
+  <figcaption>집에서 쓰는 LG 트롬 듀얼인버터 히트펌프 건조기(17kg)입니다. 위 표의 인버터 히트펌프 16~20kg 행(1회 2.4kWh)이 이 용량에 해당합니다.</figcaption>
 </figure>
 
 ## 📈 주 5회와 6회 사이의 벽은 평소 사용량이 정합니다
