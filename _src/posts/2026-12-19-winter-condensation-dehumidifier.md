@@ -57,7 +57,7 @@ faq:
 
 <figure class="photo">
   <img src="/assets/images/condensation-dehumidifier-window-real.jpg" alt="겨울 저녁 집 거실 창문 유리 실물. 갈색 창틀 안쪽 유리창에 거실 책장과 가죽 소파, 천장 조명이 비치고 베란다 초록색 난간이 유리 너머로 보이며, 유리 위쪽에는 물기가 지나간 자국이 남아 있다" width="1200" height="1248" loading="lazy" decoding="async">
-  <figcaption>집 거실 베란다 창 유리 실물입니다. 실내 조명과 책장·소파가 유리창에 비쳐 보입니다. 이 유리 표면온도가 8℃까지 내려가면 실내 22℃·습도 41%에서도 안쪽에 물이 맺힙니다.</figcaption>
+  <figcaption>집 거실 베란다 창 유리를 직접 촬영한 실물 사진입니다. 실내 조명과 책장·소파가 유리창에 비쳐 보입니다. 이 유리 표면온도가 8℃까지 내려가면 실내 22℃·습도 41%에서도 안쪽에 물이 맺힙니다.</figcaption>
 </figure>
 
 ## 🪟 환기는 하루 3회, 오전 10시부터 오후 4시 사이가 좋습니다

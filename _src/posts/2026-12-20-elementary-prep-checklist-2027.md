@@ -96,12 +96,12 @@ DTaP가 늦어 **만 7세 이후 Td/Tdap로 맞은 경우**는 예방접종증�
 
 <figure class="photo">
   <img src="/assets/images/elementary-prep-checklist-2027-study-shelf-real.jpg" alt="흰색 책장 칸에 꽂아 둔 아이 학습지와 스프링 공책, 필통 실물. 왼쪽에 스프링 노트가 여러 권 기대어 있고 가운데에 그림이 그려진 워크북과 하늘 그림이 있는 파란 책, 오른쪽에 분홍 필통과 망사 파우치가 놓여 있으며 아래 칸에는 색깔 블록이 보인다" width="1200" height="900" loading="lazy" decoding="async">
-  <figcaption>집 책장의 학습지·스프링 공책·필통 실물입니다. 공책과 필통처럼 집에 이미 있는 것은 먼저 확인하고, 학기 중 새로 필요한 학습지와 색연필만 첫 가정통신문을 보고 채우면 남는 준비물을 사지 않습니다.</figcaption>
+  <figcaption>집 책장의 학습지·스프링 공책·필통을 직접 촬영한 실물 사진입니다. 공책과 필통처럼 집에 이미 있는 것은 먼저 확인하고, 학기 중 새로 필요한 학습지와 색연필만 첫 가정통신문을 보고 채우면 남는 준비물을 사지 않습니다.</figcaption>
 </figure>
 
 <figure class="photo">
   <img src="/assets/images/elementary-prep-checklist-2027-pencils-real.jpg" alt="흰색 책장 칸 위 연필꽂이 실물. 곰돌이 그림이 그려진 흰 플라스틱 통에 깎아 둔 색연필과 여러 색 볼펜·사인펜이 가득 꽂혀 있고, 옆에 흰색 세로줄무늬 컵이 놓여 있다" width="1200" height="900" loading="lazy" decoding="async">
-  <figcaption>책장 위 연필꽂이 실물입니다. 색연필과 색 볼펜을 한 통에 꽂아 두면 빠진 색을 바로 알 수 있습니다. 표의 필통·필기구(색연필 포함) 예산은 절약형 1만 원, 표준형 2만 원, 확장형 3만 원입니다.</figcaption>
+  <figcaption>책장 위 연필꽂이를 직접 촬영한 실물 사진입니다. 색연필과 색 볼펜을 한 통에 꽂아 두면 빠진 색을 바로 알 수 있습니다. 표의 필통·필기구(색연필 포함) 예산은 절약형 1만 원, 표준형 2만 원, 확장형 3만 원입니다.</figcaption>
 </figure>
 
 ## 🧮 계산기로 우리 집 입학 준비 비용과 남은 주간 체크리스트를 확인하세요
