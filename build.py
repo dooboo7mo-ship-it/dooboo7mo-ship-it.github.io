@@ -264,10 +264,15 @@ def ad_slot(position: str) -> str:
 
 
 def analytics_head() -> str:
+    """GA4 명령 큐(dataLayer·gtag('config'))만 head에 즉시 남긴다.
+
+    2027-01-02 LCP 미세조정: 외부 gtag.js(약 186KB gzip)는 페이지 로드가 끝난 뒤
+    analytics_loader()가 내려받는다. 측정 ID·config 명령·dataLayer 큐는 기존과 완전히
+    같아서 gtag.js가 도착하는 즉시 그대로 처리되어 GA4 계측(페이지뷰)은 유지된다.
+    """
     if not SITE["ga4"]:
         return "<!-- GA4 사용 시 build.py 의 SITE[\"ga4\"] 에 측정 ID 입력 -->"
     return (
-        f'<script async src="https://www.googletagmanager.com/gtag/js?id={SITE["ga4"]}"></script>'
         f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}'
         f'gtag(\'js\',new Date());gtag(\'config\',\'{SITE["ga4"]}\');</script>'
     )
@@ -285,29 +290,58 @@ def adsense_head() -> str:
     )
 
 
-def clarity_head() -> str:
+def analytics_loader() -> str:
+    """GA4 gtag.js·Clarity 스크립트를 페이지 로드 완료(또는 첫 상호작용) 뒤로 늦춰 내려받는다.
+
+    - 애드센스(adsbygoogle.js)는 소유권 확인·심사 영향이 없도록 이 함수 대상에서 제외하고
+      기존처럼 head에서 async로 즉시 로드한다.
+    - 로드 이벤트가 아주 늦어도 6초 타이머로 반드시 내려받으므로 계측이 누락되지 않는다.
+    - 스크롤·터치·키 입력이 먼저 생기면 그 즉시 내려받는다.
+    """
+    ga = SITE.get("ga4", "")
     pid = SITE.get("clarity_id", "")
-    if not pid:
-        return "<!-- Clarity 사용 시 build.py 의 SITE[\"clarity_id\"] 에 프로젝트 ID 입력 -->"
+    if not ga and not pid:
+        return ""
+    inject = []
+    if ga:
+        inject.append(
+            "(function(){var g=document.createElement('script');g.async=true;"
+            f"g.src='https://www.googletagmanager.com/gtag/js?id={ga}';document.head.appendChild(g);}})();"
+        )
+    if pid:
+        inject.append(
+            "(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};"
+            "t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;"
+            "y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);"
+            f"}})(window,document,'clarity','script','{pid}');"
+        )
     return (
-        '<script type="text/javascript">'
-        "(function(c,l,a,r,i,t,y){"
-        "c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};"
-        "t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;"
-        "y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);"
-        f"}})(window, document, \"clarity\", \"script\", \"{pid}\");"
-        "</script>"
+        "<script>(function(){var done=false;function load(){if(done)return;done=true;"
+        + "".join(inject) +
+        "}function afterLoad(){if(window.requestIdleCallback){window.requestIdleCallback(load,{timeout:2000});}else{setTimeout(load,1);}}"
+        "if(document.readyState==='complete'){afterLoad();}"
+        "else{window.addEventListener('load',afterLoad,{once:true});}"
+        "['pointerdown','keydown','touchstart','scroll'].forEach(function(e){"
+        "window.addEventListener(e,load,{once:true,passive:true});});"
+        "setTimeout(load,6000);})();</script>"
     )
 
 
 # ---------------------------------------------------------------- 성능(LCP) 최적화
 # 2027-01-02: PageSpeed 모바일 LCP 3.7s 개선 — WebP picture + LCP 이미지 preload/fetchpriority,
 # 렌더 차단 CSS 제거(소형 style.css를 문서에 인라인), 모든 이미지에 width/height 명시.
+# 2027-01-02 (2차): ① LCP preload <link>를 <head> 맨 앞(뷰포트 메타 바로 뒤)으로 이동
+#   ② sizes를 모든 브레이크포인트에서 실제 카드 폭과 정확히 일치 ③ .calc-box 없는 페이지는
+#   calc-tools.js 미로드 ④ GA4 gtag.js·Clarity는 로드 완료/첫 상호작용 뒤로 지연(애드센스는 그대로).
 IMG_DIR = ROOT / "assets" / "images"
 STYLE_PATH = ROOT / "assets" / "css" / "style.css"
-CARD_IMG_SIZES = "(min-width:700px) 513px, calc(100vw - 36px)"
-FEATURED_IMG_SIZES = "(min-width:700px) 558px, calc(100vw - 36px)"
-POST_IMG_SIZES = "(min-width:760px) 684px, calc(100vw - 36px)"
+# sizes는 모든 구간에서 카드가 실제로 차지하는 폭과 일치시킨다(2027-01-02 미세조정).
+#  - 홈 대표 카드: ≥1080 뷰포트는 1044px×(1.15/2.15)=558px, 700~1079는 (100vw-36px)×0.535=53.5vw-19px
+#  - 일반 카드(2열, gap 18px): 700~1079는 (100vw-36px-18px)/2=50vw-27px
+#  - 글 대표 이미지(.wrap--narrow 720px, 패딩 18px×2): ≥720px는 684px
+CARD_IMG_SIZES = "(min-width:1080px) 513px, (min-width:700px) calc(50vw - 27px), calc(100vw - 36px)"
+FEATURED_IMG_SIZES = "(min-width:1080px) 558px, (min-width:700px) calc(53.5vw - 19px), calc(100vw - 36px)"
+POST_IMG_SIZES = "(min-width:720px) 684px, calc(100vw - 36px)"
 
 
 def _load_image_manifest():
@@ -404,11 +438,15 @@ def page_shell(*, title, description, canonical, content, og_type="website",
         f'<a href="{href}"' + (' aria-current="page"' if href == current else '') + f'>{esc(label)}</a>'
         for href, label in NAV
     )
+    # 계산기 위젯(.calc-box)이 없는 페이지에서는 calc-tools.js를 아예 내려받지 않는다(스크립트는 .calc-box가 없으면 아무 일도 하지 않음).
+    calc_tools_js = ('<script src="/assets/js/calc-tools.js?v=20261219" defer></script>\n'
+                     if 'class="calc-box' in content else '')
     return f"""<!DOCTYPE html>
 <html lang="{SITE['lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{preload_image}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -436,10 +474,8 @@ def page_shell(*, title, description, canonical, content, og_type="website",
 {inline_css()}
 {adsense_head()}
 {analytics_head()}
-{clarity_head()}
 {jsonld}
 {extra_head}
-{preload_image}
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -466,7 +502,7 @@ def page_shell(*, title, description, canonical, content, og_type="website",
     <p class="copy">© {datetime.now().year} {esc(SITE['name'])}. All rights reserved.</p>
   </div>
 </footer>
-<script src="/assets/js/calc-tools.js?v=20261219" defer></script>
+{calc_tools_js}{analytics_loader()}
 </body>
 </html>
 """
