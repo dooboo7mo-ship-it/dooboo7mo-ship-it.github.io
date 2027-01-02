@@ -238,6 +238,7 @@ faq:
 <div class="rel-box">
 <p class="rel-box-title">🧮 함께 보면 좋은 생활 계산기</p>
 
+- [퇴직금·퇴직소득세, IRP로 받으면 얼마나 아낄까?](/posts/severance-pay-calculator-2027.html) — 2027 퇴직금·퇴직소득세와 IRP 연금 감면(70·60·50%) 계산기
 - [건강보험 피부양자 탈락, 소득·재산 얼마면 걸릴까?](/posts/health-insurance-dependent-2027.html) — 연금이 소득 2,000만 원을 넘으면 탈락, 재산 5.4억 기준 자가진단
 - [2027년 월급 실수령액, 4대보험 오르면 얼마 빠질까?](/posts/salary-net-pay-calculator-2027.html) — 국민연금 보험료 10% 반영한 실수령액
 - [2027년 실업급여, 하루 얼마를 며칠 받을까?](/posts/severance-unemployment-calculator-2027.html) — 퇴직금·실업급여로 소득 공백 버티기

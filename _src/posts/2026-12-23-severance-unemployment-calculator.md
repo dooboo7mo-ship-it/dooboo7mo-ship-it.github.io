@@ -258,6 +258,7 @@ IRP로 받으면 퇴직소득세는 연금 밖으로 꺼낼 때까지 미뤄지�
 <div class="rel-box">
 <p class="rel-box-title">🧮 함께 보면 좋은 생활 계산기</p>
 
+- [퇴직금·퇴직소득세, IRP로 받으면 얼마나 아낄까?](/posts/severance-pay-calculator-2027.html) — 2027 퇴직금·퇴직소득세와 IRP 연금 감면(70·60·50%) 계산기
 - [국민연금 조기수령·연기, 몇 살까지 살아야 이득일까?](/posts/national-pension-early-delayed-calculator-2026.html) — 76.7세·83.9세 손익분기, 감액 6%·가산 7.2% 계산기
 - [2027년 월급 실수령액, 4대보험 오르면 얼마 빠질까?](/posts/salary-net-pay-calculator-2027.html) — 국민연금 보험료 10% 반영한 실수령액
 - [육아휴직 급여 12개월, 얼마나 받을 수 있을까?](/posts/parental-leave-pay-calculator-2026.html) — 상한 250만·450만 원, 6+6 부모함께·사후지급금 폐지 계산기

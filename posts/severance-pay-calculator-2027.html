@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴직금·퇴직소득세, IRP로 받으면 얼마나 아낄까? | 생활과 패밀리카 노트</title>
+<meta name="description" content="2027 퇴직금 계산기. 월급 400만 원·근속 11년이면 퇴직금 4,986만 원에 퇴직소득세는 57만 7,356원(1.16%)뿐입니다. 같은 돈을 IRP에서 20년에 나눠 연금으로 받으면 세금이 37만 5,280원으로 줄고, 퇴직금 1억 원대면 53만 원 차이가 납니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="laQ5vLT5wUXf4g3AGI1ToZznUiIE_gjTJGajQG4w0U4">
+<meta name="naver-site-verification" content="e1909ce1120dcf4a98ac64d453510116542101c3">
+<link rel="canonical" href="https://moreinfolab.kr/posts/severance-pay-calculator-2027.html">
+<meta name="theme-color" content="#16697a">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="생활과 패밀리카 노트 RSS" href="/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활과 패밀리카 노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="퇴직금·퇴직소득세, IRP로 받으면 얼마나 아낄까?">
+<meta property="og:description" content="2027 퇴직금 계산기. 월급 400만 원·근속 11년이면 퇴직금 4,986만 원에 퇴직소득세는 57만 7,356원(1.16%)뿐입니다. 같은 돈을 IRP에서 20년에 나눠 연금으로 받으면 세금이 37만 5,280원으로 줄고, 퇴직금 1억 원대면 53만 원 차이가 납니다.">
+<meta property="og:url" content="https://moreinfolab.kr/posts/severance-pay-calculator-2027.html">
+<meta property="og:image" content="https://moreinfolab.kr/assets/images/severance-pay-2027-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="퇴직금·퇴직소득세, IRP로 받으면 얼마나 아낄까?">
+<meta name="twitter:description" content="2027 퇴직금 계산기. 월급 400만 원·근속 11년이면 퇴직금 4,986만 원에 퇴직소득세는 57만 7,356원(1.16%)뿐입니다. 같은 돈을 IRP에서 20년에 나눠 연금으로 받으면 세금이 37만 5,280원으로 줄고, 퇴직금 1억 원대면 53만 원 차이가 납니다.">
+<meta name="twitter:image" content="https://moreinfolab.kr/assets/images/severance-pay-2027-hero.jpg">
+<style>
+:root{
+--brand:#16697a;
+--brand-dark:#0f4c59;
+--accent:#c97716;
+--ink:#1b1f24;
+--body:#333a42;
+--muted:#6b737d;
+--line:#e4e8ec;
+--bg:#ffffff;
+--bg-soft:#f5f7f8;
+--radius:14px;
+--max:1080px;
+--narrow:720px;
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+margin:0;background:var(--bg);color:var(--body);
+font-family:var(--font);font-size:17px;line-height:1.75;
+word-break:keep-all;overflow-wrap:break-word;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{color:var(--ink);line-height:1.35;letter-spacing:-.01em}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 18px}
+.wrap--narrow{max-width:var(--narrow)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:100;border:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(6px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;flex-direction:column;gap:8px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text strong{font-size:1.06rem;letter-spacing:-.02em}
+.brand-text small{color:var(--muted);font-size:.74rem}
+.site-nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.92rem}
+.site-nav a{color:var(--body);padding:2px 0;border-bottom:2px solid transparent}
+.site-nav a:hover{color:var(--brand);text-decoration:none;border-bottom-color:var(--brand)}
+@media(min-width:760px){
+.header-inner{flex-direction:row;align-items:center;justify-content:space-between}
+.site-nav{font-size:.94rem}
+}
+.hero{background:linear-gradient(180deg,#eef4f5 0%,#f9fbfb 100%);border-bottom:1px solid var(--line);padding:38px 0 34px}
+.hero .eyebrow{margin:0 0 8px;color:var(--accent);font-weight:700;font-size:.86rem;letter-spacing:.02em}
+.hero h1{margin:0 0 12px;font-size:1.9rem;letter-spacing:-.03em}
+.hero-desc{margin:0;color:var(--body);font-size:1rem;max-width:44em}
+.hero-links{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+@media(min-width:760px){.hero{padding:56px 0 48px}.hero h1{font-size:2.5rem}.hero-desc{font-size:1.06rem}}
+.btn{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:.94rem;font-weight:600;line-height:1.2}
+.btn:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.btn--primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn--primary:hover{background:var(--brand-dark);border-color:var(--brand-dark);color:#fff}
+.section{padding:34px 0 44px}
+.section-title{font-size:1.24rem;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid var(--ink);display:inline-block}
+.page-title{font-size:1.7rem;margin:26px 0 8px;letter-spacing:-.02em}
+.page-desc{color:var(--muted);margin:0 0 22px}
+.cards{display:grid;gap:18px;margin-top:18px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+.card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#c9d3d9;transform:translateY(-1px)}
+.card-media{display:block;background:var(--bg-soft);aspect-ratio:16/9;overflow:hidden}
+.card-media img{width:100%;height:100%;object-fit:cover}
+.card-media picture{display:block;width:100%;height:100%}
+.card-body{padding:16px 18px 18px}
+.card-meta{display:flex;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:.8rem;margin-bottom:8px}
+.card-title{font-size:1.1rem;margin:0 0 8px;letter-spacing:-.01em}
+.card-title a{color:var(--ink)}
+.card-title a:hover{color:var(--brand);text-decoration:none}
+.card-desc{margin:0;color:var(--body);font-size:.93rem;line-height:1.65}
+.card-tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;background:var(--bg-soft);color:var(--brand-dark);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:.76rem;font-weight:600}
+.card--featured{border-color:#cfdbe0;box-shadow:0 2px 10px rgba(22,105,122,.06)}
+@media(min-width:700px){
+.card--featured{display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch}
+.card--featured .card-media{aspect-ratio:auto;min-height:100%}
+.card--featured .card-body{display:flex;flex-direction:column;justify-content:center;padding:24px}
+.card--featured .card-title{font-size:1.5rem}
+.card--featured .card-desc{font-size:1rem}
+}
+.breadcrumb{font-size:.82rem;color:var(--muted);padding-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.breadcrumb a{color:var(--muted)}
+.post-head{padding:10px 0 6px}
+.post-head h1{font-size:1.72rem;margin:8px 0 10px;letter-spacing:-.025em}
+.post-meta{display:flex;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:.84rem}
+.post-lead{margin:14px 0 0;font-size:1rem;color:#4a5460;border-left:3px solid var(--brand);padding-left:12px}
+.post-hero{margin:22px auto 26px}
+.post-hero img{border-radius:var(--radius);width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg-soft)}
+.post-hero picture,.post-body picture{display:block}
+.post-body{font-size:1.02rem}
+.post-body h2{font-size:1.34rem;margin:40px 0 14px;padding-top:10px;border-top:1px solid var(--line)}
+.post-body h2:first-child{margin-top:6px;border-top:0}
+.post-body h3{font-size:1.1rem;margin:30px 0 10px;color:var(--brand-dark)}
+.post-body h4{font-size:1rem;margin:22px 0 8px}
+.post-body p{margin:0 0 18px}
+.post-body ul,.post-body ol{margin:0 0 18px;padding-left:1.3em}
+.post-body li{margin:0 0 8px}
+.post-body strong{color:var(--ink)}
+.post-body a{text-decoration:underline;text-underline-offset:2px}
+.post-body code{background:var(--bg-soft);padding:1px 5px;border-radius:5px;font-size:.9em}
+.post-body blockquote{margin:18px 0;padding:12px 16px;background:var(--bg-soft);border-left:4px solid var(--accent);border-radius:0 8px 8px 0}
+.post-body blockquote p{margin:0;color:#3f4852}
+.post-body hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.post-body img{border-radius:10px;margin:18px auto}
+.post-body figure{margin:26px 0}
+.post-body figure img{display:block;margin:0 auto}
+.post-body figcaption{margin-top:8px;font-size:.86rem;line-height:1.6;color:var(--muted);text-align:center;word-break:keep-all}
+.post-body .table-wrap{overflow-x:auto;margin:16px 0 24px;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+.post-body table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:420px}
+.post-body th,.post-body td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.post-body thead th{background:var(--bg-soft);color:var(--ink);font-weight:700;white-space:nowrap}
+.post-body tbody tr:last-child td{border-bottom:0}
+.post-body .note{background:#fdf7ec;border:1px solid #f0dfc2;border-radius:10px;padding:14px 16px;margin:18px 0;font-size:.95rem}
+.post-body .note p:last-child{margin-bottom:0}
+.post-body .note>ul:last-child{margin-bottom:0}
+.post-body .rel-box{margin:26px 0 8px;padding:16px 18px 14px;background:#f4f9fa;border:1px solid #cde2e6;border-radius:10px;font-size:.95rem}
+.post-body .rel-box .rel-box-title{margin:0 0 10px;font-weight:700;color:var(--brand-dark)}
+.post-body .rel-box ul{margin:0;padding-left:1.15em}
+.post-body .rel-box li{margin:0 0 8px;line-height:1.6}
+.post-body .rel-box li:last-child{margin-bottom:0}
+.post-foot{margin:34px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+.post-foot .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.post-foot .notice{font-size:.86rem;color:var(--muted);background:var(--bg-soft);border-radius:10px;padding:12px 14px}
+.ad-slot{margin:24px 0;min-height:0;text-align:center}
+.ad-slot[hidden]{display:none}
+.site-footer{background:#12262b;color:#c8d5d9;margin-top:40px;padding:30px 0 34px;font-size:.9rem}
+.site-footer a{color:#e6eef0}
+.footer-brand{margin:0 0 12px;color:#fff}
+.footer-nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:14px;font-size:.87rem}
+.footer-note{color:#9fb3b8;font-size:.82rem;margin:0 0 10px;max-width:60em}
+.copy{color:#8aa0a6;font-size:.8rem;margin:0}
+.empty{color:var(--muted)}
+@media(prefers-color-scheme:dark){
+}
+.post-body li.check{list-style:none;margin-left:-1.15em}
+.post-body li a{display:inline-block;padding:2px 0}
+@media(max-width:759px){
+.post-body{line-height:1.85}
+.post-body p{margin:0 0 18px}
+.post-body h2{margin:42px 0 14px;padding-top:12px}
+.post-body h3{margin:32px 0 10px}
+.post-body ul,.post-body ol{margin:0 0 18px}
+.post-body ul li{margin:0 0 9px}
+.post-body .table-wrap{margin:16px 0 24px}
+.post-body figure{margin:28px 0}
+.calc-box{margin:30px 0;padding:20px 14px}
+.post-body li a{display:inline-block;padding:6px 0}
+}
+.calc-box{margin:30px 0;padding:22px 18px;background:#f4f9fa;border:1.5px solid #cde2e6;border-radius:var(--radius)}
+.calc-box h3{margin:0 0 4px;font-size:1.12rem;color:var(--brand-dark)}
+.calc-sub{margin:0 0 16px;font-size:.88rem;color:var(--muted)}
+.calc-grid{display:grid;gap:14px}
+.calc-row label{display:flex;justify-content:space-between;align-items:center;font-size:.93rem;font-weight:600;color:var(--ink);margin-bottom:4px}
+.calc-row label span{color:var(--brand);font-weight:700}
+.calc-row input[type=range]{width:100%;accent-color:var(--brand);cursor:pointer;height:6px}
+.calc-result{margin-top:18px;padding:14px 16px;background:#fff;border:1px solid #d9e7ea;border-radius:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.calc-stat small{display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}
+.calc-stat strong{font-size:1.15rem;color:var(--brand-dark)}
+.calc-stat.accent strong{color:var(--accent)}
+.calc-note{margin:10px 0 0;font-size:.78rem;color:var(--muted)}
+.calc-row select{width:100%;padding:8px 10px;border:1px solid #cde2e6;border-radius:8px;background:#fff;font:inherit;font-size:.9rem;color:var(--ink)}
+.calc-h{margin:20px 0 10px!important;font-size:1rem!important;color:var(--brand-dark)!important}
+.calc-h:first-of-type{margin-top:4px!important}
+.calc-types{display:grid;gap:10px;margin-top:14px}
+@media(min-width:620px){.calc-types{grid-template-columns:repeat(3,1fr)}}
+.calc-type{background:#fff;border:1px solid #d9e7ea;border-radius:10px;padding:12px}
+.calc-type-name{margin:0 0 8px;font-weight:700;color:var(--brand-dark);font-size:.95rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 6px}
+.calc-type-tag{font-weight:500;color:var(--muted);font-size:.72rem}
+.calc-type label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);margin:0 0 6px}
+.calc-type input[type=number]{width:96px;padding:5px 8px;border:1px solid #cde2e6;border-radius:8px;font:inherit;font-size:.85rem;text-align:right;color:var(--ink);background:#fff;-moz-appearance:textfield}
+.calc-result--types{align-items:stretch}
+.calc-result--types .calc-stat{padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.calc-result--types .calc-stat.is-best{background:#fff8ec;border-color:#f0dfc2}
+.calc-lines{display:block;margin-top:4px;font-size:.75rem;color:var(--muted);line-height:1.5}
+.calc-best-tag{display:none;margin-top:6px;font-size:.72rem;font-weight:700;color:var(--accent)}
+.calc-stat.is-best .calc-best-tag{display:inline-block}
+.calc-index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.calc-index a{display:inline-block;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.9rem;font-weight:600;color:var(--brand-dark)}
+.calc-index a:hover{border-color:var(--brand);text-decoration:none}
+.calc-sec{padding:24px 0 10px;border-top:1px solid var(--line)}
+.calc-sec:first-of-type{border-top:0;padding-top:6px}
+.calc-sec h2{font-size:1.2rem;margin:0 0 6px;letter-spacing:-.01em}
+.calc-desc{color:var(--muted);font-size:.93rem;margin:0 0 4px;max-width:52em}
+.calc-src{margin:12px 0 0;font-size:.9rem}
+.calc-src a{font-weight:600}
+.calc-sec .calc-box{margin-top:16px}
+.tools-page{padding:34px 18px 44px}
+.tools-page .page-desc strong{color:var(--ink)}
+.tools-tabs{display:flex;gap:6px;margin:0 0 6px;padding:4px;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tools-tabs::-webkit-scrollbar{display:none}
+.tools-tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:8px 14px;border-radius:999px;background:transparent;color:var(--brand-dark);font-size:.91rem;font-weight:700;line-height:1.2;white-space:nowrap;text-align:center}
+.tools-tab:hover{text-decoration:none;background:#fff}
+.tools-tab.is-active{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(22,105,122,.22)}
+.tools-tab-count{display:inline-block;min-width:1.5em;padding:0 5px;border-radius:999px;background:rgba(22,105,122,.1);color:var(--brand-dark);font-size:.74rem;font-weight:700;line-height:1.55;font-variant-numeric:tabular-nums}
+.tools-tab.is-active .tools-tab-count{background:rgba(255,255,255,.24);color:#fff}
+.tools-list{scroll-margin-top:12px}
+.tools-cat{padding:26px 0 4px;margin-top:28px;border-top:2px solid var(--ink);scroll-margin-top:12px}
+.tools-cat[hidden]{display:none!important}
+.tools-cat:first-child{margin-top:8px;border-top:0;padding-top:8px}
+.tools-cat-head{margin:0 0 14px}
+.tools-cat-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:1.35rem;margin:0 0 4px;letter-spacing:-.02em}
+.tools-cat-count{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg-soft);color:var(--brand-dark);font-size:.76rem;font-weight:700;letter-spacing:0;vertical-align:2px}
+.tools-cat-desc{margin:0;color:var(--muted);font-size:.92rem;line-height:1.6}
+.tools-cat .calc-index{margin:0 0 6px}
+.calc-index-num{display:inline-block;min-width:1.55em;margin-right:2px;color:var(--muted);font-variant-numeric:tabular-nums}
+.calc-sec-title{font-size:1.15rem;margin:0 0 4px;letter-spacing:-.01em;line-height:1.45}
+.calc-sec-num{display:inline-block;min-width:1.4em;color:var(--brand);font-variant-numeric:tabular-nums}
+.calc-box{scroll-margin-top:14px}
+.tools-checklist{margin:20px 0 4px;padding-top:18px;border-top:1px dashed #c1d9de}
+.tools-subtitle{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin:0 0 10px}
+.tools-cards{display:grid;gap:10px}
+@media(min-width:700px){.tools-cards{grid-template-columns:repeat(2,1fr)}}
+.tools-card{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);transition:border-color .15s,transform .15s}
+.tools-card:hover{border-color:var(--brand);text-decoration:none;transform:translateY(-1px)}
+.tools-card-kind{font-size:.74rem;font-weight:700;color:var(--accent)}
+.tools-card-title{font-size:1rem;line-height:1.45;color:var(--ink)}
+.tools-card-desc{font-size:.88rem;line-height:1.6;color:var(--body)}
+@media(max-width:480px){
+.tools-tabs{border-radius:16px}
+.tools-tab{padding:8px 10px;font-size:.86rem;gap:4px}
+.tools-tab-count{display:none}
+.tools-cat-title{font-size:1.22rem}
+.calc-index a{padding:6px 11px;font-size:.86rem}
+}
+.calc-box [hidden]{display:none!important}
+.calc-row input[type=number]{width:100%;padding:8px 10px;border:1px solid #cde2e6;border-radius:8px;background:#fff;font:inherit;font-size:.95rem;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.calc-presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.calc-preset{appearance:none;-webkit-appearance:none;min-height:34px;padding:5px 11px;border:1px solid #b9d6db;border-radius:999px;background:#fff;color:var(--brand-dark);font:inherit;font-size:.8rem;font-weight:700;line-height:1.2;cursor:pointer}
+.calc-preset:hover{border-color:var(--brand);background:#eef7f8}
+.calc-preset.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+.calc-preset:focus-visible{outline:3px solid rgba(22,105,122,.35);outline-offset:2px}
+.calc-box .table-wrap{overflow-x:auto;margin:10px 0 0;border:1px solid #d9e7ea;border-radius:10px;background:#fff;-webkit-overflow-scrolling:touch}
+.calc-box table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:460px}
+.calc-box th,.calc-box td{padding:9px 10px;border-bottom:1px solid #e4e8ec;text-align:left;vertical-align:middle}
+.calc-box thead th{background:#eef7f8;color:var(--brand-dark);font-weight:700;white-space:nowrap}
+.calc-box tbody th{font-weight:700;color:var(--ink);white-space:nowrap}
+.calc-box tbody th span{display:block;font-weight:500;font-size:.72rem;color:var(--muted);white-space:normal}
+.calc-box tbody tr:last-child th,.calc-box tbody tr:last-child td{border-bottom:0}
+.calc-box tr.is-top th,.calc-box tr.is-top td{background:#fff8ec}
+.calc-share{margin-top:14px;padding-top:13px;border-top:1px dashed #c1d9de}
+.calc-tools{margin-top:16px;padding-top:14px;border-top:1px dashed #c1d9de}
+.calc-actions{display:flex;flex-wrap:wrap;gap:8px}
+.calc-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border:1px solid #b9d6db;border-radius:999px;background:#fff;color:var(--brand-dark);font:inherit;font-size:.85rem;font-weight:700;line-height:1.25;cursor:pointer;text-align:center}
+.calc-btn:hover{border-color:var(--brand);background:#eef7f8}
+.calc-btn--primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.calc-btn--primary:hover{background:var(--brand-dark);border-color:var(--brand-dark);color:#fff}
+.calc-btn:focus-visible,.calc-del:focus-visible,.calc-history-clear:focus-visible{outline:3px solid rgba(22,105,122,.35);outline-offset:2px}
+.calc-box .calc-privacy{margin:8px 0 0;font-size:.76rem;line-height:1.5;color:var(--muted)}
+.calc-box .calc-toast{margin:6px 0 0;min-height:1.25em;font-size:.8rem;font-weight:700;line-height:1.4;color:var(--brand-dark);opacity:0;transform:translateY(-2px);transition:opacity .18s ease,transform .18s ease}
+.calc-box .calc-toast.is-show{opacity:1;transform:none}
+.calc-box .calc-history{margin-top:14px;padding-top:13px;border-top:1px dashed #c1d9de}
+.calc-history-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.calc-box .calc-history-title{margin:0;font-size:.9rem;font-weight:700;color:var(--brand-dark)}
+.calc-history-count{margin-left:3px;font-size:.74rem;font-weight:600;color:var(--muted)}
+.calc-history-clear{border:0;background:none;padding:4px 2px;font:inherit;font-size:.76rem;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.calc-history-clear:hover{color:#a2361b}
+.calc-box .calc-history-empty{margin:0;font-size:.81rem;line-height:1.55;color:var(--muted)}
+.calc-history-headrow{display:none}
+.calc-history-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.calc-history-list[hidden],.calc-history-empty[hidden]{display:none}
+.calc-history-row{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:0;background:#fff;border:1px solid #d9e7ea;border-radius:10px;padding:10px 12px}
+.calc-h-cell{display:grid;grid-template-columns:4.9em minmax(0,1fr);gap:6px;font-size:.8rem;line-height:1.55}
+.calc-h-k{font-size:.72rem;font-weight:700;color:var(--muted);padding-top:1px}
+.calc-h-v{min-width:0;color:var(--ink);overflow-wrap:anywhere;word-break:keep-all}
+.calc-h-v--res{color:var(--brand-dark)}
+.calc-h-resitem strong{font-weight:700}
+.calc-h-resitem em{font-style:normal;font-weight:500;color:var(--muted);font-size:.75rem;margin-right:2px}
+.calc-h-side{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.calc-h-time{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.calc-del{appearance:none;-webkit-appearance:none;width:30px;height:30px;padding:0;border:1px solid transparent;border-radius:999px;background:#f4f9fa;color:var(--muted);font-size:.78rem;line-height:1;cursor:pointer}
+.calc-del:hover{border-color:#e0b9b0;background:#fdf3f0;color:#a2361b}
+@media(min-width:620px){
+.calc-history-headrow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 7.4em;gap:10px;padding:0 12px 2px;font-size:.72rem;font-weight:700;color:var(--muted)}
+.calc-history-headrow[hidden]{display:none}
+.calc-history-row{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;align-items:start;gap:10px}
+.calc-h-cell{grid-template-columns:minmax(0,1fr);gap:1px}
+.calc-h-k{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.calc-h-side{flex-direction:column;align-items:flex-end;gap:3px}
+.calc-h-time{text-align:right}
+}
+.kmong-cta{margin:30px 0 8px;padding:18px 18px 16px;background:#fbf8f2;border:1px solid #eadfc8;border-radius:var(--radius)}
+.kmong-cta p{margin:0}
+.kmong-cta-label{margin:0 0 4px!important;font-size:.74rem;font-weight:700;letter-spacing:.01em;color:#8a6418}
+.kmong-cta-name{margin:0 0 8px!important;font-size:1.02rem;font-weight:700;line-height:1.45;color:var(--ink)}
+.kmong-cta-price{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid #eadfc8;font-size:.76rem;font-weight:700;color:#a2361b;white-space:nowrap;vertical-align:2px}
+.kmong-cta-desc{margin:0 0 12px!important;font-size:.9rem;line-height:1.65;color:#4a4436}
+.kmong-cta-action{margin:0 0 8px!important}
+.kmong-cta-note{font-size:.74rem;line-height:1.5;color:var(--muted)}
+@media(max-width:759px){.kmong-cta{margin:26px 0 6px;padding:16px 14px 14px}.kmong-cta-name{font-size:.98rem}}
+@media print{
+.site-header,.site-footer,.skip,.breadcrumb,.site-nav,.ad-slot,.post-hero,.post-foot,.kmong-cta,.calc-actions,.calc-privacy,.calc-toast,.calc-history,.tools-tabs{display:none!important}
+body{background:#fff;font-size:11pt;line-height:1.6;color:#111}
+.wrap,.wrap--narrow{max-width:100%;padding:0}
+main{padding:0}
+.post-head{padding:0 0 8px}
+.post-head h1{font-size:16pt}
+.post-lead{font-size:10.5pt}
+.post-body h2{page-break-after:avoid;break-after:avoid}
+.post-body h3,.post-body h4{page-break-after:avoid;break-after:avoid}
+.post-body .table-wrap{overflow:visible}
+.post-body table{min-width:0}
+a{color:#111;text-decoration:none}
+.calc-box{break-inside:avoid;page-break-inside:avoid;border-color:#b9c6ca;background:#fff;padding:14px}
+.calc-result{break-inside:avoid;page-break-inside:avoid}
+.calc-note{font-size:9pt}
+}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6220378340656809" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9ZYT36X0BW"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9ZYT36X0BW');</script>
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zv8w47v2pf");</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "퇴직금·퇴직소득세, IRP로 받으면 얼마나 아낄까?", "description": "2027 퇴직금 계산기. 월급 400만 원·근속 11년이면 퇴직금 4,986만 원에 퇴직소득세는 57만 7,356원(1.16%)뿐입니다. 같은 돈을 IRP에서 20년에 나눠 연금으로 받으면 세금이 37만 5,280원으로 줄고, 퇴직금 1억 원대면 53만 원 차이가 납니다.", "datePublished": "2027-01-02T09:00:00+09:00", "dateModified": "2027-01-02T09:00:00+09:00", "inLanguage": "ko-KR", "author": {"@type": "Organization", "name": "생활과 패밀리카 노트 편집실"}, "publisher": {"@type": "Organization", "name": "생활과 패밀리카 노트", "logo": {"@type": "ImageObject", "url": "https://moreinfolab.kr/assets/favicon.svg"}}, "image": ["https://moreinfolab.kr/assets/images/severance-pay-2027-hero.jpg"], "mainEntityOfPage": {"@type": "WebPage", "@id": "https://moreinfolab.kr/posts/severance-pay-calculator-2027.html"}, "keywords": "퇴직금 계산, 퇴직소득세, IRP 과세이연, 평균임금, 근속연수공제, 2027 퇴직"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://moreinfolab.kr/"}, {"@type": "ListItem", "position": 2, "name": "글 전체", "item": "https://moreinfolab.kr/posts.html"}, {"@type": "ListItem", "position": 3, "name": "퇴직금·퇴직소득세, IRP로 받으면 얼마나 아낄까?", "item": "https://moreinfolab.kr/posts/severance-pay-calculator-2027.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "퇴직금은 어떻게 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "1일 평균임금에 30일과 재직일수/365를 곱합니다. 1일 평균임금은 퇴직 전 3개월 동안 받은 임금총액을 그 3개월의 역일수로 나눈 값이고, 여기에 최근 1년 상여금 총액과 연차수당 총액의 3개월분(×3/12)을 더합니다. 월급 400만 원, 상여 600만 원, 연차수당 120만 원, 2016년 1월 4일 입사·2027년 1월 31일 퇴사라면 3개월 임금총액이 1,380만 원(1,200만+150만+30만), 92일로 나눈 1일 평균임금이 15만 원, 여기에 30과 4,045/365를 곱해 4,986만 9,863원이 됩니다. 이렇게 나온 평균임금이 통상임금보다 적으면 통상임금을 기준으로 하므로, 무급휴가나 병가가 많았던 해는 회사에 통상임금 기준 재계산을 요구할 수 있습니다."}}, {"@type": "Question", "name": "퇴직소득세가 왜 이렇게 적나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직소득을 한 해의 소득이 아니라 근속기간 전체에 걸쳐 쌓인 소득으로 보기 때문입니다. 퇴직급여에서 근속연수공제를 빼고, 그 금액을 근속연수로 나눠 12개월치로 환산한 뒤 환산급여공제와 기본세율을 적용하고, 다시 근속연수를 곱해 최종 세액을 냅니다. 1억 원·근속 11년이면 근속연수공제 1,750만 원을 빼고 11년으로 나눠 12를 곱한 환산급여 9,000만 원에서 환산급여공제 5,620만 원을 뺀 3,380만 원에 15%를 매겨 381만 원, 여기에 11/12를 곱해 349만 2,500원이 됩니다. 지방소득세 34만 9,250원을 더해도 384만 1,750원으로 3.84%입니다."}}, {"@type": "Question", "name": "퇴직금을 꼭 IRP로 받아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "300만 원을 넘으면 원칙적으로 IRP 계정으로 이전받아야 합니다. 근로자퇴직급여 보장법 제9조 제2항이 그렇게 정하고 있고, 예외는 55세 이후 퇴직, 급여 300만 원 이하(고용노동부고시 제2026-65호), 사망, 취업활동 체류자격 외국인의 출국, 다른 법령에 따른 공제 다섯 가지입니다. 다만 예외에 해당해 일반 계좌로 받았더라도 지급받은 날부터 60일 안에 IRP에 넣고 과세이연계좌신고서를 내면 이미 뗀 퇴직소득세를 환급받을 수 있습니다. 60일은 퇴직일이 아니라 돈을 받은 날부터 셉니다."}}, {"@type": "Question", "name": "연금으로 받으면 얼마나 줄어드나요?", "acceptedAnswer": {"@type": "Answer", "text": "나눠 받는 기간에 따라 다릅니다. 실제 연금 수령연차 10년까지는 일시금 세율의 70%, 10년 초과 20년 이하 60%, 20년 초과 50%가 적용됩니다. 퇴직금 4,986만 9,863원(세금 57만 7,356원)을 10년에 나누면 40만 4,140원, 20년이면 37만 5,280원, 25년이면 35만 7,960원, 30년이면 34만 6,410원이 됩니다. 30년으로 늘려도 세금이 0이 되지는 않습니다. 50% 구간은 2026년 1월 1일 이후 연금 수령분부터 생긴 것으로, 그 전에 받은 연금에는 적용되지 않습니다."}}]}]}</script>
+
+<link rel="preload" as="image" href="/assets/images/severance-pay-2027-hero.webp" type="image/webp" imagesrcset="/assets/images/severance-pay-2027-hero-800w.webp 800w, /assets/images/severance-pay-2027-hero.webp 1200w" imagesizes="(min-width:760px) 684px, calc(100vw - 36px)" fetchpriority="high">
+</head>
+<body class="is-post">
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" alt="" width="30" height="30">
+      <span class="brand-text"><strong>생활과 패밀리카 노트</strong><small>40대 직장인·가족 생활·자동차·가전 정보관</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴"><a href="/">홈</a><a href="/posts.html">글 전체</a><a href="/tools.html">계산기 모음</a><a href="/about.html">블로그 소개</a><a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/disclaimer.html">면책조항</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+  <div class="wrap wrap--narrow">
+    <nav class="breadcrumb" aria-label="위치"><a href="/">홈</a> <span>/</span> <a href="/posts.html">글 전체</a> <span>/</span> <span>퇴직금 계산</span></nav>
+    <header class="post-head">
+      <h1>퇴직금·퇴직소득세, IRP로 받으면 얼마나 아낄까?</h1>
+      <div class="post-meta"><time datetime="2027-01-02">2027년 1월 2일</time><span>·</span><span>약 24분 분량</span><span>·</span><span>생활과 패밀리카 노트 편집실</span></div>
+      <p class="post-lead">2027 퇴직금 계산기. 월급 400만 원·근속 11년이면 퇴직금 4,986만 원에 퇴직소득세는 57만 7,356원(1.16%)뿐입니다. 같은 돈을 IRP에서 20년에 나눠 연금으로 받으면 세금이 37만 5,280원으로 줄고, 퇴직금 1억 원대면 53만 원 차이가 납니다.</p>
+    </header>
+  </div>
+  <figure class="post-hero wrap wrap--narrow">
+    <picture><source type="image/webp" srcset="/assets/images/severance-pay-2027-hero-800w.webp 800w, /assets/images/severance-pay-2027-hero.webp 1200w" sizes="(min-width:760px) 684px, calc(100vw - 36px)"><img src="/assets/images/severance-pay-2027-hero.jpg" alt="저녁 식탁 위에 퇴직금 정산서와 통장, 계산기를 펼쳐 놓고 금액을 확인하는 40대 직장인의 손" width="1200" height="675" decoding="async" fetchpriority="high"></picture>
+  </figure>
+  <div class="wrap wrap--narrow">
+    <!-- 애드센스 자리: top / build.py 의 SITE["adsense_client"], SITE["adsense_slots"]["top"] 채우면 활성화 -->
+<div class="ad-slot" data-ad-position="top" hidden></div>
+    <div class="post-body">
+<p>퇴사를 앞두고 퇴직금과 세금이 얼마나 될지 궁금하실 때가 많습니다. 월급 <strong>400만 원</strong>을 11년 받고 그만두면 퇴직금은 4,986만 원인데, 떼는 세금은 57만 7,356원(1.16%)뿐입니다.</p>
+<p>같은 퇴직금도 IRP에서 20년에 나눠 받으면 세금이 <strong>37만 5,280원</strong>으로 줄어듭니다. 2027년에는 300만 원을 넘는 퇴직금을 IRP로 받아야 합니다.</p>
+<p>아래 계산기로 내 퇴직금과 퇴직소득세, IRP 절세액을 바로 확인해 보세요.</p>
+<h2>⚡ 먼저 결론, 퇴직금과 퇴직소득세 핵심만 짚었습니다</h2>
+<ul>
+<li>퇴직금 = 1일 평균임금 × 30 × (재직일수 ÷ 365). 계속근로 <strong>1년 이상</strong>, 4주 평균 주 <strong>15시간 이상</strong>이면 받습니다.</li>
+<li>퇴직소득은 근속기간 전체에 쌓인 소득으로 봐서, 1년치 환산급여에 세율을 매기고 다시 근속연수를 곱합니다. 그래서 실효세율이 <strong>1% 안팎</strong>입니다.</li>
+<li>퇴직금 <strong>300만 원 초과</strong>는 IRP 계정으로 받아야 하고, 55세 이후 연금으로 나눠 받으면 퇴직소득세가 <strong>30~50%</strong> 줄어듭니다.</li>
+</ul>
+<h2>🧮 내 근무기간·급여로 2027 퇴직금과 실수령액을 바로 계산하세요</h2>
+<p>입사일과 퇴사일, 최근 월급과 상여·연차수당을 넣으면 법정 퇴직금과 세금, 실수령액이 그 자리에서 바뀝니다. 아래 회색 문장에 계산 과정과 IRP 분할 수령 효과가 함께 나옵니다.</p>
+<style>#severance-2027-calc .calc-input{width:100%;padding:8px 10px;border:1px solid #cde2e6;border-radius:8px;background:#fff;font:inherit;font-size:.9rem;text-align:right;color:#1c2a2e}</style>
+<div class="calc-box" id="severance-2027-calc">
+  <h3>2027 퇴직금·퇴직소득세·IRP 비교 계산기</h3>
+  <p class="calc-sub">퇴직 전 3개월 급여와 최근 1년 상여·연차수당으로 1일 평균임금을 구하고, 근속연수공제·환산급여공제·기본세율로 퇴직소득세를 계산합니다. IRP는 만 55세 이후 같은 금액을 나눠 연금으로 받는다고 가정했습니다.</p>
+  <h4 class="calc-h">① 근무기간</h4>
+  <div class="calc-grid">
+    <div class="calc-row">
+      <label for="sev-start">입사일</label>
+      <input class="calc-input" type="date" id="sev-start" value="2016-01-04">
+    </div>
+    <div class="calc-row">
+      <label for="sev-end">퇴사일</label>
+      <input class="calc-input" type="date" id="sev-end" value="2027-01-31">
+    </div>
+  </div>
+  <h4 class="calc-h">② 급여 (세전, 만 원)</h4>
+  <div class="calc-grid">
+    <div class="calc-row">
+      <label for="sev-pay">최근 월 급여(수당 포함)</label>
+      <input class="calc-input" type="number" id="sev-pay" min="0" max="3000" step="10" value="400">
+    </div>
+    <div class="calc-row">
+      <label for="sev-bonus">최근 1년 상여금 총액</label>
+      <input class="calc-input" type="number" id="sev-bonus" min="0" max="20000" step="10" value="600">
+    </div>
+    <div class="calc-row">
+      <label for="sev-leave">최근 1년 연차수당 총액</label>
+      <input class="calc-input" type="number" id="sev-leave" min="0" max="5000" step="10" value="120">
+    </div>
+  </div>
+  <h4 class="calc-h">③ IRP 연금 수령</h4>
+  <div class="calc-grid">
+    <div class="calc-row">
+      <label for="sev-split">나눠 받을 기간</label>
+      <select id="sev-split">
+        <option value="10">10년 (연차 1~10년차, 70%만 과세)</option>
+        <option value="20" selected>20년 (11~20년차 60% 구간 포함)</option>
+        <option value="25">25년 (21년차부터 50% 구간 포함)</option>
+        <option value="30">30년 (50% 구간 10년)</option>
+      </select>
+    </div>
+  </div>
+  <div class="calc-result">
+    <div class="calc-stat">
+      <small>근속기간</small>
+      <strong id="sev-years">-</strong>
+    </div>
+    <div class="calc-stat">
+      <small>세법상 근속연수</small>
+      <strong id="sev-nyears">-</strong>
+    </div>
+    <div class="calc-stat">
+      <small>재직일수</small>
+      <strong id="sev-days">-</strong>
+    </div>
+    <div class="calc-stat">
+      <small>1일 평균임금</small>
+      <strong id="sev-avg">-</strong>
+    </div>
+    <div class="calc-stat accent">
+      <small>법정 퇴직금</small>
+      <strong id="sev-total">-</strong>
+    </div>
+    <div class="calc-stat">
+      <small>퇴직소득세</small>
+      <strong id="sev-tax">-</strong>
+    </div>
+    <div class="calc-stat">
+      <small>지방소득세</small>
+      <strong id="sev-local">-</strong>
+    </div>
+    <div class="calc-stat accent">
+      <small>일시금 실수령액</small>
+      <strong id="sev-net">-</strong>
+    </div>
+    <div class="calc-stat">
+      <small>실효세율</small>
+      <strong id="sev-rate">-</strong>
+    </div>
+    <div class="calc-stat">
+      <small>IRP 연금 세금</small>
+      <strong id="sev-irp">-</strong>
+    </div>
+    <div class="calc-stat accent">
+      <small>IRP로 줄어드는 세금</small>
+      <strong id="sev-save">-</strong>
+    </div>
+  </div>
+  <p class="calc-note" id="sev-note">-</p>
+  <p class="calc-note" id="sev-note2">-</p>
+</div>
+<script>(function(){ function $(id){return document.getElementById(id);} function n(x){return Math.round(x).toLocaleString('ko-KR');} function w(x){return n(x)+'원';} var BR=[[14000000,0.06,0],[50000000,0.15,1260000],[88000000,0.24,5760000],[150000000,0.35,15440000],[300000000,0.38,19940000],[500000000,0.4,25940000],[1000000000,0.42,35940000],[1e15,0.45,65940000]]; function baseDed(k){if(k<=5){return 1000000*k;}if(k<=10){return 5000000+2000000*(k-5);}if(k<=20){return 15000000+2500000*(k-10);}return 40000000+3000000*(k-20);} function convDed(c){if(c<=8000000){return c;}if(c<=70000000){return 8000000+(c-8000000)*0.6;}if(c<=100000000){return 45200000+(c-70000000)*0.55;}if(c<=300000000){return 61700000+(c-100000000)*0.45;}return 151700000+(c-300000000)*0.35;} function taxOf(b){for(var i=0;i<BR.length;i++){if(b<=BR[i][0]){return Math.max(0,b*BR[i][1]-BR[i][2]);}}return 0;} function f10(x){return Math.floor(x/10)*10;} function parseD(id){var v=$(id).value;if(!v){return null;}var p=v.split('-');if(p.length!==3){return null;}var d=new Date(+p[0],+p[1]-1,+p[2]);return isNaN(d.getTime())?null:d;} function minus3(d){var y=d.getFullYear(),m=d.getMonth()-3,day=d.getDate();while(m<0){m+=12;y--;}var last=new Date(y,m+1,0).getDate();if(day>last){day=last;}return new Date(y,m,day);} function days(a,b){return Math.round((b-a)/86400000);} var startEl=$('sev-start'),endEl=$('sev-end'),payEl=$('sev-pay'),bonusEl=$('sev-bonus'),leaveEl=$('sev-leave'),splitEl=$('sev-split'); function num(el){var v=parseInt(el.value,10);return isNaN(v)||v<0?0:v;} function calc(){ var s=parseD('sev-start'),e=parseD('sev-end'); var pay=num(payEl)*10000,bonus=num(bonusEl)*10000,leave=num(leaveEl)*10000,split=parseInt(splitEl.value,10); if(!s||!e||days(s,e)<=0){var zz=['sev-years','sev-nyears','sev-days','sev-avg','sev-total','sev-tax','sev-local','sev-net','sev-rate','sev-irp','sev-save'];for(var zi=0;zi<zz.length;zi++){$(zz[zi]).textContent='-';}$('sev-note').textContent='입사일과 퇴사일을 확인해 주세요. 퇴사일이 입사일보다 뒤여야 합니다.';$('sev-note2').textContent='';return;} var dd=days(s,e); var y=e.getFullYear()-s.getFullYear(),m=e.getMonth()-s.getMonth(),dz=e.getDate()-s.getDate(); if(dz<0){m--;} if(m<0){y--;m+=12;} var N=Math.max(1,y+((m>0||dz>0)?1:0)); var d3=days(minus3(e),e); if(d3<=0){d3=92;} var total3=pay*3+bonus*3/12+leave*3/12; var avg=Math.floor(total3/d3); var sev=Math.floor(avg*30*dd/365); var ytxt=y+'년';if(m>0){ytxt+=' '+m+'개월';}if(dz>0){ytxt+=' '+dz+'일';}$('sev-years').textContent=ytxt; $('sev-nyears').textContent=N+'년'; $('sev-days').textContent=n(dd)+'일'; $('sev-avg').textContent=w(avg); if(dd<365||sev<=0){ $('sev-total').textContent='0원';$('sev-tax').textContent='-';$('sev-local').textContent='-';$('sev-net').textContent='-';$('sev-rate').textContent='-';$('sev-irp').textContent='-';$('sev-save').textContent='-'; $('sev-note').textContent=(dd<365?'계속근로기간이 1년 미만('+n(dd)+'일)이라 근로자퇴직급여 보장법상 법정 퇴직금은 발생하지 않습니다. 4주 평균 1주 소정근로시간이 15시간 미만이어도 퇴직금이 없습니다.':'급여가 0원으로 입력되어 퇴직금이 0원입니다. 최근 월 급여와 상여·연차수당을 확인해 주세요.'); $('sev-note2').textContent='';return;} var ded=baseDed(N); var conv=Math.floor(Math.max(0,sev-ded)/N*12); var cd=convDed(conv); var base=Math.max(0,conv-cd); var annual=taxOf(base); var tax=Math.floor(annual*N/12); var local=f10(tax*0.1); var tot=tax+local; var rate=sev>0?tot/sev:0; var irp=0,amt=sev/split; for(var yr=1;yr<=split;yr++){var f=yr<=10?0.7:(yr<=20?0.6:0.5);irp+=amt*rate*f;} irp=f10(irp); var save=f10(tot-irp); $('sev-total').textContent=w(sev); $('sev-tax').textContent=w(tax); $('sev-local').textContent=w(local); $('sev-net').textContent=w(sev-tot); $('sev-rate').textContent=(tot/sev*100).toFixed(2)+'%'; $('sev-irp').textContent=w(irp); $('sev-save').textContent=w(save); var t='1일 평균임금은 퇴직 전 3개월('+d3+'일) 임금총액 '+w(total3)+'을 그 기간 일수로 나눈 '+w(avg)+'입니다. 여기에 30일과 재직일수 '+n(dd)+'일/365를 곱해 퇴직금 '+w(sev)+'이 나옵니다. '; t+='세금은 근속연수 '+N+'년을 기준으로 근속연수공제 '+w(ded)+'을 빼고 12개월로 환산한 환산급여 '+w(conv)+'에서 환산급여공제 '+w(cd)+'을 뺀 과세표준 '+w(base)+'에 6~45% 기본세율을 적용한 뒤 다시 근속연수를 곱해 계산했습니다. '; t+='지방소득세는 퇴직소득세의 10%입니다. '; $('sev-note').textContent=t; var u='같은 퇴직금을 IRP에 넣고 만 55세 이후 '+split+'년에 나눠 연금으로 받으면, 연금 실제 수령연차 10년까지는 일시금 세율의 70%, 11~20년은 60%, 21년부터는 50%만 적용되어 세금이 '+w(irp)+'으로 줄어듭니다. 일시금으로 받을 때보다 '+w(save)+' 적습니다. '; if(split<=10){u+='10년 이하로 나누면 감면율이 70% 한 구간에만 적용됩니다. ';} else if(split<=20){u+='11년차부터 60% 구간이 시작되어 평균 감면율이 35% 안팎이 됩니다. ';} else{u+='21년차부터 50% 구간이 붙어 감면 폭이 가장 큽니다. ';} u+='다만 연금은 만 55세 이상이어야 시작할 수 있고, 연금수령한도를 넘겨 찾으면 그 초과분은 연금외수령으로 보아 감면이 사라집니다.'; $('sev-note2').textContent=u; } var ids=['sev-start','sev-end','sev-pay','sev-bonus','sev-leave','sev-split']; for(var i=0;i<ids.length;i++){var el=$(ids[i]);el.addEventListener('input',calc);el.addEventListener('change',calc);} calc(); })();</script>
+<p>기본값은 2016년 1월 4일 입사, 2027년 1월 31일 퇴사, 월 400만 원, 상여 600만 원, 연차수당 120만 원입니다.</p>
+<p>재직 4,045일, 근속 11년(세법상 12년), 1일 평균임금 15만 원, 퇴직금 <strong>4,986만 9,863원</strong>, 세금 57만 7,356원, 실수령 4,929만 2,507원이 나옵니다.</p>
+<p>IRP에서 20년에 나눠 받으면 세금이 <strong>37만 5,280원</strong>으로 내려가 20만 2,070원이 줄어듭니다.</p>
+<h2>📐 퇴직금은 세 줄로 계산됩니다</h2>
+<p>공식은 하나입니다. 1일 평균임금 × 30 × (재직일수 ÷ 365)입니다. 1년에 한 달치 월급이 쌓인다고 보는 셈입니다.</p>
+<p>1일 평균임금은 퇴직 전 3개월 임금총액을 그 3개월의 역일수로 나눠 구합니다. 여기에 최근 1년 상여금과 연차수당의 3개월분을 더합니다.</p>
+<p>월급 <strong>400만 원</strong>이면 3개월 급여 1,200만 원, 상여·연차수당 3개월분 180만 원이라 총 1,380만 원, 92일로 나누면 1일 15만 원입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>항목</th><th>계산</th><th>금액</th></tr></thead><tbody>
+<tr><td>최근 3개월 급여</td><td>월 400만 원 × 3개월</td><td>1,200만 원</td></tr>
+<tr><td>상여금·연차수당 3개월분</td><td>(600만+120만) × 3/12</td><td>180만 원</td></tr>
+<tr><td>3개월 임금총액</td><td>합계</td><td>1,380만 원</td></tr>
+<tr><td>1일 평균임금</td><td>1,380만 원 ÷ 92일</td><td>150,000원</td></tr>
+<tr><td>법정 퇴직금</td><td>150,000원 × 30 × 4,045/365</td><td>49,869,863원</td></tr>
+</tbody></table></div>
+<p>여기서 두 가지를 확인해야 합니다. 첫째, <strong>평균임금이 통상임금보다 낮으면 통상임금을 기준으로 합니다</strong>.</p>
+<p>무급휴가·병가로 급여가 줄어든 달이 3개월 안에 있으면 낮게 계산되므로 회사에 재계산을 요구할 수 있습니다. 최저임금(2027년 시급 <strong>10,700원</strong>)보다 낮게 계산할 수는 없습니다.</p>
+<p>둘째, 1년에서 하루 모자라면 법정 퇴직금이 없습니다. 아르바이트도 주 <strong>15시간</strong>을 넘기면 같은 기준이 적용되고, 계약직·단기간 반복 근무로 계속근로관계가 인정되면 기간을 합산합니다.</p>
+<h2>🧾 근속연수가 세금을 결정합니다</h2>
+<p>퇴직소득세는 다섯 단계로 계산합니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>단계</th><th>계산</th><th>4,986만 원·근속 12년 예시</th></tr></thead><tbody>
+<tr><td>① 근속연수공제</td><td>5년≤100만×n, 10년≤500만+200만×(n−5), 20년≤1,500만+250만×(n−10), 20년&gt;4,000만+300만×(n−20)</td><td>2,000만 원</td></tr>
+<tr><td>② 환산급여</td><td>(퇴직금 − 근속연수공제) ÷ 근속연수 × 12</td><td>2,986만 9,863원</td></tr>
+<tr><td>③ 환산급여공제</td><td>800만≤전액, 7,000만≤800만+60%, 1억≤4,520만+55%, 3억≤6,170만+45%, 3억&gt;1억 5,170만+35%</td><td>2,112만 1,918원</td></tr>
+<tr><td>④ 과세표준·세율</td><td>(환산급여 − 환산급여공제)에 6~45% 기본세율</td><td>874만 7,945원 → 52만 4,876원</td></tr>
+<tr><td>⑤ 최종 세액</td><td>④의 환산산출세액 × 근속연수 ÷ 12, 지방소득세는 그 10%</td><td>52만 4,876원 + 5만 2,480원</td></tr>
+</tbody></table></div>
+<p><strong>근속연수는 1년 미만</strong> 끝수를 1년으로 올립니다. 2016년 1월 4일 입사, 2027년 1월 31일 퇴사면 11년 27일이라 12년, 8년 6개월이면 9년입니다.</p>
+<p>이 올림으로 공제가 늘고 환산급여가 낮아지므로, 퇴사일을 며칠 조정해 1년을 채우는 것이 실제로 세금을 바꿉니다.</p>
+<p>2027년에 그만두는 경우를 몇 가지로 계산해 보면, 실효세율은 어느 경우든 0.9~1.4% 사이에 머뭅니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>사례</th><th>근속</th><th>퇴직금</th><th>퇴직소득세+지방소득세</th><th>실수령액</th><th>실효세율</th></tr></thead><tbody>
+<tr><td>월 350만 원</td><td>2년</td><td>6,847,800원</td><td>92,777원</td><td>6,755,023원</td><td>1.35%</td></tr>
+<tr><td>월 300만 원, 상여 240만 원, 연차수당 60만 원</td><td>8년</td><td>25,434,720원</td><td>240,273원</td><td>25,194,447원</td><td>0.94%</td></tr>
+<tr><td>월 400만 원, 상여 600만 원</td><td>12년</td><td>49,869,863원</td><td>577,356원</td><td>49,292,507원</td><td>1.16%</td></tr>
+<tr><td>월 500만 원, 상여 1,000만 원</td><td>21년</td><td>114,677,399원</td><td>1,522,677원</td><td>113,154,722원</td><td>1.33%</td></tr>
+</tbody></table></div>
+<p><strong>1억 1,467만 원</strong>을 받고 세금이 152만 원이면 1.33%입니다. 근속 21년이면 근속연수공제만 4,300만 원이라, 남은 7,167만 원을 21년으로 나눠 12개월치로 환산한 4,096만 원에서 환산급여공제 2,777만 원을 빼면 과세표준은 1,318만 원으로 6% 구간까지 내려갑니다.</p>
+<h2>🏦 300만 원을 넘으면 IRP로 받아 세금을 미루거나 줄이세요</h2>
+<p>퇴직금 <strong>300만 원</strong>을 넘으면 회사는 근로자가 지정한 IRP 계정으로 이전하는 방법으로 지급해야 합니다(근로자퇴직급여 보장법 제9조 제2항).</p>
+<p>예외는 55세 이후 퇴직, 급여 <strong>300만 원 이하</strong>(고용노동부고시 제2026-65호), 사망, 외국인 출국, 법령상 공제 다섯 가지입니다.</p>
+<p>IRP로 들어가면 <strong>퇴직소득세를 그때 떼지 않습니다</strong>. 연금 외 방식으로 찾기 전까지 미루는 것을 과세이연이라고 합니다.</p>
+<p>세금을 떼고 일반 계좌로 받았더라도 받은 날부터 <strong>60일 안</strong>에 IRP에 넣고 과세이연계좌신고서를 내면 뗀 세금을 돌려받습니다. 60일은 퇴직일이 아니라 돈이 들어온 날부터 셉니다.</p>
+<p>가장 흔한 오해가 "IRP로 옮기면 <strong>30%</strong> 감면"입니다. 옮기는 것만으로는 줄지 않고, 해지하면 일시금과 같은 세금을 냅니다.</p>
+<p>세금은 만 55세 이후 연금으로 나눠 받을 때만 줄어듭니다. 연금 실제 수령 1~10년차는 일시금 세율의 <strong>70%</strong>(30% 감면), 11~20년차는 60%(40%), 21년차부터는 50%(50% 감면)입니다.</p>
+<p>50% 구간은 2025년 12월 23일 개정(법률 제21221호)으로 생겨 <strong>2026년 1월 1일 이후</strong> 수령분부터 적용됩니다. "최대 40% 감면"이 적힌 2025년 이전 자료와 숫자가 다릅니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>나눠 받는 기간</th><th>세금</th><th>일시금 대비 절세</th><th>매년 받는 금액</th></tr></thead><tbody>
+<tr><td>10년</td><td>404,140원</td><td>173,210원</td><td>4,986,986원</td></tr>
+<tr><td>20년</td><td>375,280원</td><td>202,070원</td><td>2,493,493원</td></tr>
+<tr><td>25년</td><td>357,960원</td><td>219,390원</td><td>1,994,795원</td></tr>
+<tr><td>30년</td><td>346,410원</td><td>230,940원</td><td>1,662,329원</td></tr>
+</tbody></table></div>
+<p>퇴직금 <strong>1억 1,467만 원</strong>을 20년에 나누면 98만 9,740원으로 53만 2,930원이 줄고, 30년으로 늘리면 매년 받는 금액이 380만 원대로 줄어 생활비로는 부족합니다.</p>
+<p>연금은 <strong>55세</strong>부터 연금수령한도 안에서 받아야 감면되므로 목돈이 급하면 일부는 연금 외로 찾아야 합니다.</p>
+<h2>🔄 2027년에 달라지는 것</h2>
+<p>퇴직금 계산과 퇴직소득세 구조는 그대로이고, 제도 환경만 바뀝니다.</p>
+<ul>
+<li><strong>2027년 1월 1일부터</strong> 중소기업퇴직연금기금(푸른씨앗) 가입 대상이 상시 100명 미만 사업장으로 넓어졌습니다(법률 제21475호 부칙 제2조). 사업장 규모 요건만 넓어진 것이라 자동 가입은 아니고, 근로자대표 동의와 공단 계약이 필요합니다.</li>
+<li><strong>2027년 1월 1일부터</strong> 만 15~34세(군 복무 최대 6년 제외) 청년이 IRP·DC형 퇴직연금계좌에 직접 넣은 돈은 소득과 관계없이 15% 세액공제(지방소득세 포함 16.5%)를 받습니다(소득세법 제59조의3, 법률 제22151호). 다만 청년 연령 기준은 시행령 사항이라 2027년 1월 2일 현재 공포 전이고, 회사가 넣어 준 부담금과 IRP로 옮긴 퇴직금은 세액공제 대상이 아닙니다.</li>
+<li><strong>2026년 10월 29일</strong> 정부가 발표한 퇴직연금 기능강화 방안은 2026년 12월 16일 근로자퇴직급여 보장법 전부개정안(의안 2224028)으로 국회에 발의돼 심사 중입니다. 통과되면 2028년 100인 이상, 2029년 10~99인, 2030년 10인 미만 사업장 순으로 사외적립이 의무화되고, 의무화 전 근로기간의 퇴직금은 퇴직할 때 받습니다(2027년 1월 2일 현재 국회 통과 전).</li>
+</ul>
+<h2>✅ 퇴직 전후 체크리스트</h2>
+<ul>
+<li class="check">☐ 입사일과 퇴사일을 근로계약서·급여명세서로 확인 (1년 미만이면 퇴직금 없음)</li>
+<li class="check">☐ 퇴직 전 3개월 무급휴가·병가 여부 확인, 통상임금 기준 재계산 요구</li>
+<li class="check">☐ 퇴직금 300만 원 초과면 IRP 계정을 미리 개설해 회사에 알리기</li>
+<li class="check">☐ 일반 계좌로 받았다면 지급일부터 60일 안에 IRP 입금과 과세이연계좌신고서 제출</li>
+</ul>
+<p>퇴직은 새로운 출발인 만큼, 받을 수 있는 돈은 빠짐없이 챙기시길 바라겠습니다.</p>
+<div class="rel-box">
+<p class="rel-box-title">🧮 함께 보면 좋은 생활 계산기</p>
+<ul>
+<li><a href="/posts/severance-unemployment-calculator-2027.html">2027년 실업급여, 하루 얼마를 며칠 받을까?</a> — 퇴직금과 2027년 구직급여 하한 68,480원·소정급여일수</li>
+<li><a href="/posts/salary-net-pay-calculator-2027.html">2027 월급 실수령액, 4대보험 오르면 얼마 빠질까?</a> — 국민연금 10%·장기요양 13.90% 반영한 실수령액</li>
+<li><a href="/posts/national-pension-early-delayed-calculator-2026.html">국민연금 조기수령·연기, 몇 살까지 살아야 이득일까?</a> — 76.7세·83.9세 손익분기, 연금 2,000만 원 피부양자 기준</li>
+<li><a href="/tools.html">계산기 모음</a> — 퇴직금·월급 실수령·국민연금·자동차세·전기요금 계산기</li>
+</ul>
+</div>
+<h2>📚 참고 자료</h2>
+<ul>
+<li>근로자퇴직급여 보장법(법률 제21475호, 2026.3.17. 일부개정) 제8조·제9조·제10조·부칙 제2조, 같은 법 시행령(대통령령 제37053호, 2027.1.1. 시행) 제3조의2, 고용노동부고시 제2026-65호(2026.9.1. 일부개정) — https://www.law.go.kr</li>
+<li>소득세법(법률 제22151호, 2026.12.22. 공포, 2027.1.1. 시행) 제48조·제55조·제59조의3·제129조·제146조, 같은 법 시행령(대통령령 제37050호, 2026.12.31. 시행) 제105조·제187조의3·제202조의2·제202조의3, 지방세법 제103조의13, 소득세법 개정(법률 제21221호, 2026.1.1. 시행) — https://www.law.go.kr</li>
+<li>국세청 「퇴직소득세 계산방법」·「퇴직소득세의 이연」 — https://nts.go.kr</li>
+<li>고용노동부 「2027년부터 이렇게 달라집니다」(2026.12.31.)·「퇴직연금 기능강화 방안」(2026.10.29.)·「근로자퇴직급여 보장법 전부개정안 입법토론회」(2026.12.23.), 2027년 최저임금 고시(고용노동부고시 제2026-60호, 2026.8.5.) — https://www.moel.go.kr</li>
+<li>근로자퇴직급여 보장법 전부개정법률안(의안 2224028, 2026.12.16. 발의) — https://likms.assembly.go.kr</li>
+</ul>
+    </div>
+    <!-- 애드센스 자리: mid / build.py 의 SITE["adsense_client"], SITE["adsense_slots"]["mid"] 채우면 활성화 -->
+<div class="ad-slot" data-ad-position="mid" hidden></div>
+    <h2 id="faq">자주 묻는 질문(FAQ)</h2>
+<h3>퇴직금은 어떻게 계산되나요?</h3>
+<p>1일 평균임금에 30일과 재직일수/365를 곱합니다. 1일 평균임금은 퇴직 전 3개월 동안 받은 임금총액을 그 3개월의 역일수로 나눈 값이고, 여기에 최근 1년 상여금 총액과 연차수당 총액의 3개월분(×3/12)을 더합니다. 월급 400만 원, 상여 600만 원, 연차수당 120만 원, 2016년 1월 4일 입사·2027년 1월 31일 퇴사라면 3개월 임금총액이 1,380만 원(1,200만+150만+30만), 92일로 나눈 1일 평균임금이 15만 원, 여기에 30과 4,045/365를 곱해 4,986만 9,863원이 됩니다. 이렇게 나온 평균임금이 통상임금보다 적으면 통상임금을 기준으로 하므로, 무급휴가나 병가가 많았던 해는 회사에 통상임금 기준 재계산을 요구할 수 있습니다.</p>
+<h3>퇴직소득세가 왜 이렇게 적나요?</h3>
+<p>퇴직소득을 한 해의 소득이 아니라 근속기간 전체에 걸쳐 쌓인 소득으로 보기 때문입니다. 퇴직급여에서 근속연수공제를 빼고, 그 금액을 근속연수로 나눠 12개월치로 환산한 뒤 환산급여공제와 기본세율을 적용하고, 다시 근속연수를 곱해 최종 세액을 냅니다. 1억 원·근속 11년이면 근속연수공제 1,750만 원을 빼고 11년으로 나눠 12를 곱한 환산급여 9,000만 원에서 환산급여공제 5,620만 원을 뺀 3,380만 원에 15%를 매겨 381만 원, 여기에 11/12를 곱해 349만 2,500원이 됩니다. 지방소득세 34만 9,250원을 더해도 384만 1,750원으로 3.84%입니다.</p>
+<h3>퇴직금을 꼭 IRP로 받아야 하나요?</h3>
+<p>300만 원을 넘으면 원칙적으로 IRP 계정으로 이전받아야 합니다. 근로자퇴직급여 보장법 제9조 제2항이 그렇게 정하고 있고, 예외는 55세 이후 퇴직, 급여 300만 원 이하(고용노동부고시 제2026-65호), 사망, 취업활동 체류자격 외국인의 출국, 다른 법령에 따른 공제 다섯 가지입니다. 다만 예외에 해당해 일반 계좌로 받았더라도 지급받은 날부터 60일 안에 IRP에 넣고 과세이연계좌신고서를 내면 이미 뗀 퇴직소득세를 환급받을 수 있습니다. 60일은 퇴직일이 아니라 돈을 받은 날부터 셉니다.</p>
+<h3>연금으로 받으면 얼마나 줄어드나요?</h3>
+<p>나눠 받는 기간에 따라 다릅니다. 실제 연금 수령연차 10년까지는 일시금 세율의 70%, 10년 초과 20년 이하 60%, 20년 초과 50%가 적용됩니다. 퇴직금 4,986만 9,863원(세금 57만 7,356원)을 10년에 나누면 40만 4,140원, 20년이면 37만 5,280원, 25년이면 35만 7,960원, 30년이면 34만 6,410원이 됩니다. 30년으로 늘려도 세금이 0이 되지는 않습니다. 50% 구간은 2026년 1월 1일 이후 연금 수령분부터 생긴 것으로, 그 전에 받은 연금에는 적용되지 않습니다.</p>
+
+    
+    <!-- 애드센스 자리: bottom / build.py 의 SITE["adsense_client"], SITE["adsense_slots"]["bottom"] 채우면 활성화 -->
+<div class="ad-slot" data-ad-position="bottom" hidden></div>
+    <div class="post-foot">
+      <p class="tags"><span class="tag">퇴직금 계산</span><span class="tag">퇴직소득세</span><span class="tag">IRP 과세이연</span><span class="tag">평균임금</span><span class="tag">근속연수공제</span><span class="tag">2027 퇴직</span></p>
+      <p class="notice">이 글은 2027년 1월 2일 확인한 자료로 정리했습니다. 근거는 근로자퇴직급여 보장법(법률 제21475호, 2026.3.17. 일부개정) 제8조·제9조·제10조와 같은 법 시행령(대통령령 제37053호, 2027.1.1. 시행) 제3조의2, 소득세법(법률 제22151호, 2026.12.22. 공포, 2027.1.1. 시행) 제48조·제55조·제129조·제146조와 같은 법 시행령(대통령령 제37050호, 2026.12.31. 시행) 제105조·제187조의3·제202조의2, 지방세법 제103조의13, 고용노동부고시 제2026-65호(2026.9.1. 일부개정, IRP 이전 예외 금액 300만 원), 고용노동부고시 제2026-60호(2027년 최저임금 10,700원)입니다. 퇴직금은 최근 3개월 급여와 상여·연차수당만으로 계산했고, 통상임금과의 비교, 중간정산, 임원 퇴직금 한도, 비과세 퇴직소득, 2곳 이상 근속 합산은 반영하지 않았습니다. 세액은 원 단위로 버림한 추정치이므로 실제 금액은 회사가 발급하는 퇴직소득 원천징수영수증과 국세청 홈택스 모의계산으로 확인하세요.</p>
+      <p><a class="btn" href="/posts.html">다른 글 더 보기</a></p>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand"><strong>생활과 패밀리카 노트</strong> — 40대 직장인·가족 생활·자동차·가전 정보관</p>
+    <nav class="footer-nav" aria-label="바닥 메뉴">
+      <a href="/">홈</a><a href="/posts.html">글 전체</a><a href="/tools.html">계산기 모음</a><a href="/about.html">블로그 소개</a>
+      <a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/disclaimer.html">면책조항</a><a href="/rss.xml">RSS</a>
+    </nav>
+    <p class="footer-note">본 블로그의 글은 공식 자료와 제조사 안내를 확인해 정리한 정보이며, 차량·가전의 최종 판단은 차종별 취급설명서와 전문 정비사 확인을 우선하세요.</p>
+    <p class="copy">© 2027 생활과 패밀리카 노트. All rights reserved.</p>
+  </div>
+</footer>
+<script src="/assets/js/calc-tools.js?v=20261219" defer></script>
+</body>
+</html>
